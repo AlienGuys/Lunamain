@@ -217,23 +217,407 @@
     }
     .hud-btn-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
-    #pointer-hint {
+    /* Top Center RPG Compass Bar */
+    .compass-wrap {
       position: fixed;
-      bottom: 22px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 8px 16px;
+      width: min(360px, 56vw);
+      background: rgba(11, 17, 32, 0.80);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 11px;
+      padding: 6px 12px 5px;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .compass-track {
+      position: relative;
+      height: 22px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .compass-center-tick {
+      position: absolute;
+      top: 0; left: 50%;
+      width: 2px; height: 22px;
+      background: #fde047;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+    .compass-marker {
+      position: absolute;
+      top: 2px;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #cbd5e1;
+    }
+    .compass-marker.cardinal { color: #fde68a; font-size: 12px; }
+    .compass-marker.poi { color: #38bdf8; font-size: 10.5px; }
+    .compass-nearest {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #94a3b8;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bottom Voxel Hotbar */
+    .hotbar-wrap {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      pointer-events: auto;
+    }
+    .selected-block-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(11, 17, 32, 0.84);
+      padding: 4px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(6px);
+    }
+    .hotbar {
+      display: flex;
+      gap: 5px;
+      padding: 6px;
+      background: rgba(11, 17, 32, 0.88);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .hotbar-slot {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: rgba(30, 41, 66, 0.85);
+      border: 2px solid rgba(255,255,255,0.14);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .hotbar-slot.active {
+      border-color: #fde047;
+      background: rgba(245, 158, 11, 0.28);
+      transform: translateY(-3px);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+    }
+    .slot-num {
+      position: absolute;
+      top: 2px; left: 4px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #cbd5e1;
+    }
+    .slot-qty {
+      position: absolute;
+      bottom: 2px; right: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 2px #000;
+    }
+    .block-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      border: 2px solid rgba(0,0,0,0.45);
+      image-rendering: pixelated;
+      background-size: cover;
+    }
+
+    /* Mobile Touch Controls */
+    #mobile-controls {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      display: none;
+    }
+    #mobile-controls.show { display: block; }
+    .joy-zone {
+      position: fixed;
+      bottom: 94px; left: 16px;
+      width: 112px; height: 112px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.55);
+      border: 2px solid rgba(255,255,255,0.28);
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .joy-knob {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 44px; height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.85);
+      border: 2px solid #fff;
+    }
+    .mob-actions {
+      position: fixed;
+      bottom: 94px; right: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .mob-btn {
+      width: 62px; height: 50px;
       border-radius: 10px;
-      background: rgba(11, 17, 32, 0.86);
-      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: rgba(15, 23, 42, 0.82);
+      border: 2px solid rgba(255,255,255,0.28);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      touch-action: manipulation;
+    }
+
+    #pointer-hint {
+      position: fixed;
+      bottom: 98px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 14px;
+      border-radius: 9px;
+      background: rgba(11, 17, 32, 0.84);
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
       color: #e0f2fe;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       pointer-events: none;
       text-align: center;
       max-width: 92vw;
     }
     #pointer-hint.hidden { display: none; }
+
+    /* HUD Quest, Cores, XP & Interact Prompt */
+    .core-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .core-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(15,23,42,0.7);
+      color: #64748b;
+    }
+    .core-pill.active {
+      border-color: #fde047;
+      background: rgba(245,158,11,0.28);
+      color: #fef08a;
+      box-shadow: 0 0 10px rgba(245,158,11,0.4);
+    }
+    .xp-wrap { margin-top: 7px; }
+    .xp-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #cbd5e1; margin-bottom: 3px; font-family: var(--font-mono); }
+    .xp-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #a855f7, #f59e0b); transition: width 0.35s ease; }
+    .quest-label { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: #38bdf8; text-transform: uppercase; margin-bottom: 3px; }
+    .quest-text { font-size: 12px; color: #f1f5f9; line-height: 1.45; }
+
+    #interact-prompt {
+      position: fixed;
+      bottom: 136px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.96);
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(11, 17, 32, 0.92);
+      border: 2px solid #fde047;
+      color: #fef08a;
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: auto;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      z-index: 26;
+      transition: transform 0.15s;
+    }
+    #interact-prompt.show { display: inline-flex; transform: translateX(-50%) scale(1); }
+    .key-cap {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; padding: 0 6px;
+      border-radius: 6px; background: #fde047; color: #0b1020;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+    }
+
+    /* Educational UI Components */
+    .math-box {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: #e0f2fe;
+      line-height: 1.6;
+    }
+    .explain-box {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #d1fae5;
+      line-height: 1.65;
+    }
+    .explain-box.wrong-box {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #ffe4e6;
+    }
+    .vec-input-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0;
+    }
+    .vec-field {
+      display: flex; flex-direction: column; gap: 3px; min-width: 78px; flex: 1;
+    }
+    .vec-field label { font-size: 11px; color: #94a3b8; font-weight: 700; font-family: var(--font-mono); }
+    .vec-input, .text-input, .text-area {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(8, 13, 26, 0.92);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .text-input, .text-area { font-family: var(--font-sans); font-weight: 500; font-size: 13.5px; }
+    .text-area { min-height: 68px; resize: vertical; line-height: 1.5; }
+    .vec-input:focus, .text-input:focus, .text-area:focus { outline: none; border-color: #38bdf8; }
+
+    /* PG (A-E) Option Cards */
+    .pg-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .pg-opt {
+      display: flex; align-items: center; gap: 11px;
+      width: 100%; text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.16);
+      background: rgba(23, 33, 56, 0.88);
+      color: #f8fafc;
+      font-size: 13.5px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pg-opt:hover:not(:disabled) { border-color: #38bdf8; background: rgba(34, 50, 82, 0.95); }
+    .pg-opt.selected { border-color: #fde047; background: rgba(245, 158, 11, 0.2); }
+    .pg-opt.correct { border-color: #34d399; background: rgba(16, 185, 129, 0.24); }
+    .pg-opt.wrong { border-color: #fb7185; background: rgba(244, 63, 94, 0.24); }
+    .pg-badge {
+      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.1);
+      font-family: var(--font-mono); font-weight: 800; font-size: 13px; color: #fde68a;
+    }
+
+    /* Tabs, Lab, Badges, Boss, Reflection */
+    .tab-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.05); color: #cbd5e1;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { border-color: #38bdf8; background: rgba(56,189,248,0.22); color: #fff; }
+
+    .lab-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: start; }
+    #lab-canvas-wrap {
+      width: 100%; height: 340px; border-radius: 12px; overflow: hidden;
+      border: 2px solid rgba(56,189,248,0.4); background: #070d1a; position: relative;
+      cursor: grab;
+    }
+    #lab-canvas-wrap:active { cursor: grabbing; }
+    #lab-canvas { width: 100%; height: 100%; display: block; }
+    .lab-legend {
+      position: absolute; bottom: 8px; left: 8px;
+      display: flex; gap: 8px; flex-wrap: wrap;
+      background: rgba(9,14,28,0.82); padding: 5px 9px; border-radius: 7px; font-size: 11px; font-family: var(--font-mono);
+    }
+
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 9px; }
+    .badge-card {
+      padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      background: rgba(15,23,42,0.65); opacity: 0.55;
+    }
+    .badge-card.unlocked {
+      opacity: 1; border-color: #fde047; background: rgba(245,158,11,0.14);
+    }
+    .badge-card strong { display: block; font-size: 12.5px; color: #fde68a; margin-bottom: 2px; }
+    .badge-card span { font-size: 11px; color: #cbd5e1; line-height: 1.4; display: block; }
+
+    .boss-shields { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .shield-pill {
+      flex: 1; min-width: 120px; text-align: center;
+      padding: 7px 10px; border-radius: 9px;
+      border: 1.5px solid #c084fc; background: rgba(168,85,247,0.22);
+      font-size: 12px; font-weight: 800; color: #f3e8ff;
+    }
+    .shield-pill.broken {
+      border-color: #34d399; background: rgba(16,185,129,0.2); color: #a7f3d0;
+    }
+
+    .conf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .conf-pill {
+      padding: 10px 12px; border-radius: 9px; text-align: center;
+      border: 2px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05);
+      color: #e2e8f0; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .conf-pill.selected { border-color: #fde047; background: rgba(245,158,11,0.24); color: #fef08a; }
+
+    .save-strip {
+      margin: 10px 0 14px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12px; color: #bae6fd;
+      display: none;
+    }
+    .save-strip.show { display: block; }
+
+    @media (max-width: 820px) {
+      .compass-wrap { display: none; }
+      .hotbar-slot { width: 35px; height: 35px; }
+      .block-swatch { width: 18px; height: 18px; }
+      .lab-grid { grid-template-columns: 1fr; }
+      #lab-canvas-wrap { height: 250px; }
+      .conf-grid { grid-template-columns: 1fr; }
+      .hud-top-left { max-width: 210px; }
+      .mob-actions { grid-template-columns: repeat(3, 1fr); }
+      .mob-btn { width: 56px; height: 46px; font-size: 10px; }
+    }
 
     /* Modals */
     .modal-bg {
@@ -336,15 +720,21 @@
       <div class="pixel-subtitle">THE LOST DIMENSION</div>
       <p class="menu-desc">
         Petualangan 3D Voxel Matematika SMA — <strong>VEKTOR</strong>.<br/>
-        <em>Rework Edition (Phase 1: Vibrant 3D Engine, Dynamic Biome Sky, Real Shadows &amp; 4 Rich Regions)</em>
+        Jelajahi 4 dimensi, bangun dunia blok, pecahkan puzzle vektor 3D, dan kalahkan The Dimensional Guardian!
       </p>
+      <div id="menu-save-info" class="save-strip"></div>
       <div class="menu-btns">
-        <button class="vbtn vbtn-gold" onclick="Game.startExplore()">▶ JELAJAHI DUNIA (PHASE 1)</button>
-        <button class="vbtn vbtn-cyan" onclick="UI.openTravel()">✦ KUNJUNGI 4 BIOMA</button>
-        <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ PENGATURAN VISUAL</button>
+        <button id="btn-continue" class="vbtn vbtn-emerald" style="display:none;" onclick="Game.continueAdventure()">⏯ LANJUTKAN PETUALANGAN</button>
+        <button class="vbtn vbtn-gold" onclick="Game.openObjectivesBeforeStart()">▶ PETUALANGAN BARU</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="vbtn vbtn-cyan" onclick="Journal.open(0)">📘 JURNAL VEKTOR</button>
+          <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 LAB 3D VEKTOR</button>
+        </div>
+        <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ PENGATURAN VISUAL &amp; AUDIO</button>
+        <button id="btn-menu-reset" class="vbtn vbtn-rose vbtn-sm" style="display:none;" onclick="SaveSystem.confirmReset('btn-menu-reset')">↺ RESET DATA SIMPANAN</button>
       </div>
       <div class="menu-note">
-        WASD jalan • Spasi lompat • Shift lari • Mouse lihat sekitar • V ganti 1st/3rd Person • T teleport bioma • ESC pause
+        WASD jalan • Spasi lompat • F interaksi • J jurnal • G lab 3D • Klik Kiri pecah • Klik Kanan/Q pasang • E tas • T bioma • V kamera
       </div>
     </div>
   </div>
@@ -358,23 +748,250 @@
         <div class="region-title" id="hud-region">GREENFIELD</div>
         <div class="coord-line" id="hud-coords">X: 0   Y: 2   Z: 0</div>
         <div class="biome-mood" id="hud-biome-desc">Desa Lembah Hijau • Cahaya Pagi Cerah</div>
+        <div class="core-row">
+          <span class="core-pill" id="hud-core-1">◆ Core 1</span>
+          <span class="core-pill" id="hud-core-2">◆ Core 2</span>
+          <span class="core-pill" id="hud-core-3">◆ Core 3</span>
+          <span class="core-pill active" id="hud-crystals">✦ 0/8</span>
+        </div>
+        <div class="xp-wrap">
+          <div class="xp-meta">
+            <span id="hud-xp-lbl">0 XP • Evaluasi 0/12</span>
+            <span id="hud-puz-lbl">Puzzle 0/5</span>
+          </div>
+          <div class="xp-track"><div class="xp-fill" id="hud-xp-fill"></div></div>
+        </div>
       </div>
+
+      <div class="hud-card" id="hud-quest-card">
+        <div class="quest-label">✦ Misi Aktif</div>
+        <div class="quest-text" id="hud-quest-text">Temui Pak Bima di dekat air mancur Greenfield [F]</div>
+      </div>
+    </div>
+
+    <div class="compass-wrap">
+      <div class="compass-track" id="compass-track">
+        <div class="compass-center-tick"></div>
+      </div>
+      <div class="compass-nearest" id="compass-nearest">Menghadap Utara • Greenfield</div>
     </div>
 
     <div class="hud-top-right">
       <div class="hud-btn-row">
-        <button class="vbtn vbtn-sm vbtn-cyan" onclick="UI.openTravel()">✦ Peta 4 Bioma [T]</button>
-        <button class="vbtn vbtn-sm" onclick="Player.toggleCameraMode()">◉ Kamera [V]</button>
+        <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(0)">📘 Jurnal [J]</button>
+        <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.open()">🧪 Lab [G]</button>
+        <button class="vbtn vbtn-sm" onclick="UI.openInventory()">▣ Tas [E]</button>
+        <button class="vbtn vbtn-sm" onclick="UI.openTravel()">✦ Bioma [T]</button>
+        <button class="vbtn vbtn-sm" onclick="Player.toggleCameraMode()">◉ [V]</button>
         <button class="vbtn vbtn-sm vbtn-gold" onclick="Game.pauseGame()">❚❚ Pause</button>
       </div>
     </div>
 
-    <div id="pointer-hint">Klik layar untuk Mouse Look • WASD jalan • Spasi lompat • Shift lari • [T] Teleport 4 Bioma • [V] 1st/3rd Person • ESC Pause</div>
+    <div id="interact-prompt" onclick="Interact.triggerCurrent()">
+      <span class="key-cap">F</span>
+      <span id="interact-prompt-text">Berinteraksi</span>
+    </div>
+
+    <div id="pointer-hint">Klik layar untuk Mouse Look • [F] Interaksi • [J] Jurnal • [G] Lab 3D • Klik Kiri: Pecah • Klik Kanan/[Q]: Pasang</div>
+
+    <div class="hotbar-wrap">
+      <div class="selected-block-label" id="hud-block-name">Rumput (1)</div>
+      <div class="hotbar" id="hotbar"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div id="mobile-controls">
+    <div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
+    <div class="mob-actions">
+      <button class="mob-btn" id="mob-interact" style="border-color:#fde047;color:#fef08a;">AKSI [F]</button>
+      <button class="mob-btn" id="mob-jump">LOMPAT</button>
+      <button class="mob-btn" id="mob-inv" style="border-color:#38bdf8;color:#bae6fd;">TAS</button>
+      <button class="mob-btn" id="mob-break" style="border-color:#f43f5e;color:#fecdd3;">PECAH</button>
+      <button class="mob-btn" id="mob-place" style="border-color:#10b981;color:#a7f3d0;">PASANG</button>
+      <button class="mob-btn" id="mob-journal" style="border-color:#c084fc;color:#e9d5ff;">JURNAL</button>
+    </div>
   </div>
 
   <div id="toast">Notifikasi</div>
 
   <!-- ==================== MODALS ==================== -->
+  <!-- Pre-Adventure Tujuan Pembelajaran Modal -->
+  <div id="modal-objectives" class="modal-bg">
+    <div class="modal-card" style="max-width:700px;">
+      <div class="modal-head">
+        <h3>🎯 Tujuan Pembelajaran — Matematika SMA (VEKTOR)</h3>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-objectives')">Tutup ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="subcard">
+          <h4>7 Kompetensi Vektor yang Akan Kamu Kuasai di VECTORIA:</h4>
+          <ol style="padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:#e2e8f0;">
+            <li>Memahami pengertian vektor sebagai besaran berarah serta representasinya pada bidang (<strong>ℝ²</strong>) dan ruang (<strong>ℝ³</strong>).</li>
+            <li>Menghitung panjang (modulus/magnitudo) vektor serta menentukan vektor posisi, vektor satuan, vektor nol, vektor sama, dan vektor berlawanan.</li>
+            <li>Melakukan operasi penjumlahan, pengurangan, dan perkalian skalar vektor secara aljabar maupun geometris (aturan segitiga &amp; jajargenjang).</li>
+            <li>Menentukan koordinat titik pembagi ruas garis menggunakan rumus perbandingan vektor secara <strong>internal</strong> maupun <strong>eksternal</strong>.</li>
+            <li>Menghitung hasil kali titik (<em>dot product</em>) dua vektor di <strong>ℝ²</strong> dan <strong>ℝ³</strong>.</li>
+            <li>Menentukan besar sudut antara dua vektor dan mengidentifikasi syarat dua vektor yang saling tegak lurus (<strong>u · v = 0</strong>).</li>
+            <li>Menghitung <strong>proyeksi skalar ortogonal</strong> (<strong>comp<sub>b</sub>(a)</strong>) dan <strong>proyeksi vektor ortogonal</strong> (<strong>proj<sub>b</sub>(a)</strong>) dalam ruang 3D.</li>
+          </ol>
+        </div>
+        <div class="subcard">
+          <h4>Alur Petualangan &amp; Kontrol Singkat</h4>
+          <p style="font-size:13px;color:#cbd5e1;">
+            Kumpulkan <strong>3 Vector Core</strong> dengan memecahkan puzzle 3D di Crystal Canyon, Frostbound Peak, dan Sky Temple, selesaikan <strong>12 soal Evaluasi Wilayah</strong>, lalu kalahkan <strong>The Dimensional Guardian</strong> untuk membuka Portal Dimensi &amp; mengunduh Sertifikat/Laporan belajarmu!
+          </p>
+          <p style="font-size:12px;color:#94a3b8;margin-top:6px;">
+            Kontrol: <strong>WASD</strong> jalan • <strong>Spasi</strong> lompat • <strong>F</strong> bicara/puzzle/kuis • <strong>J</strong> Jurnal • <strong>G</strong> Lab 3D • <strong>Klik Kiri</strong> pecah blok • <strong>Klik Kanan / Q</strong> pasang blok.
+          </p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+          <button class="vbtn" onclick="UI.closeModal('modal-objectives')">Batal</button>
+          <button class="vbtn vbtn-gold" onclick="Game.startNewAdventure()">🚀 MULAI PETUALANGAN!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NPC Dialogue Modal -->
+  <div id="modal-dialogue" class="modal-bg">
+    <div class="modal-card" style="max-width:620px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="dlg-title">NPC</h3>
+          <div id="dlg-role" style="font-size:12px;color:#7dd3fc;">Pemandu</div>
+        </div>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-dialogue')">Tutup ✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="dlg-body" style="font-size:14.5px;color:#e2e8f0;line-height:1.7;"></div>
+        <div id="dlg-actions" style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 3D Vector Puzzle Modal -->
+  <div id="modal-puzzle" class="modal-bg">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-head">
+        <h3 id="puz-title">Puzzle Vektor 3D</h3>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-puzzle')">Tutup ✕</button>
+      </div>
+      <div class="modal-body" id="puz-body"></div>
+    </div>
+  </div>
+
+  <!-- Regional Assessment (PG A-E) & Boss Battle Modal -->
+  <div id="modal-quiz" class="modal-bg">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="modal-head">
+        <h3 id="quiz-title">Evaluasi Wilayah</h3>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-quiz')">Tutup ✕</button>
+      </div>
+      <div class="modal-body" id="quiz-body"></div>
+    </div>
+  </div>
+
+  <!-- Mathematics Journal Modal -->
+  <div id="modal-journal" class="modal-bg">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="modal-head">
+        <h3>📘 Jurnal Matematika SMA — VEKTOR</h3>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-journal')">Tutup ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-row" id="journal-tabs"></div>
+        <div id="journal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 3D Vector Visualizer Lab Modal -->
+  <div id="modal-lab" class="modal-bg">
+    <div class="modal-card" style="max-width:860px;">
+      <div class="modal-head">
+        <h3>🧪 Laboratorium Visualisasi Vektor 3D Interaktif</h3>
+        <button class="vbtn vbtn-sm" onclick="VectorLab.close()">Tutup ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-row" id="lab-mode-tabs">
+          <button class="tab-btn active" id="lab-tab-add" onclick="VectorLab.setMode('add')">a + b (Jajargenjang)</button>
+          <button class="tab-btn" id="lab-tab-sub" onclick="VectorLab.setMode('sub')">a − b (Selisih)</button>
+          <button class="tab-btn" id="lab-tab-angle" onclick="VectorLab.setMode('angle')">Sudut θ &amp; Dot Product</button>
+          <button class="tab-btn" id="lab-tab-proj" onclick="VectorLab.setMode('proj')">Proyeksi proj_b(a)</button>
+        </div>
+        <div class="lab-grid">
+          <div>
+            <div id="lab-canvas-wrap">
+              <canvas id="lab-canvas"></canvas>
+              <div class="lab-legend">
+                <span style="color:#38bdf8;">■ a</span>
+                <span style="color:#f59e0b;">■ b</span>
+                <span style="color:#34d399;">■ Hasil</span>
+                <span style="color:#c084fc;">┆ Garis Bantu</span>
+              </div>
+            </div>
+            <div style="font-size:11.5px;color:#94a3b8;margin-top:6px;">
+              Seret mouse / sentuh pada kanvas 3D untuk memutar sudut pandang • Sumbu: <span style="color:#f87171;">X</span>, <span style="color:#4ade80;">Y</span>, <span style="color:#60a5fa;">Z</span>
+            </div>
+          </div>
+          <div>
+            <div class="subcard" style="margin-bottom:10px;">
+              <h4 style="color:#38bdf8;">Vektor a = (ax, ay, az)</h4>
+              <div class="vec-input-row" style="margin:6px 0 0;">
+                <div class="vec-field"><label>ax</label><input id="lab-ax" type="number" step="0.5" value="3" class="vec-input" oninput="VectorLab.updateFromInputs()" /></div>
+                <div class="vec-field"><label>ay</label><input id="lab-ay" type="number" step="0.5" value="2" class="vec-input" oninput="VectorLab.updateFromInputs()" /></div>
+                <div class="vec-field"><label>az</label><input id="lab-az" type="number" step="0.5" value="1" class="vec-input" oninput="VectorLab.updateFromInputs()" /></div>
+              </div>
+            </div>
+            <div class="subcard" style="margin-bottom:10px;">
+              <h4 style="color:#f59e0b;">Vektor b = (bx, by, bz)</h4>
+              <div class="vec-input-row" style="margin:6px 0 0;">
+                <div class="vec-field"><label>bx</label><input id="lab-bx" type="number" step="0.5" value="1" class="vec-input" oninput="VectorLab.updateFromInputs()" /></div>
+                <div class="vec-field"><label>by</label><input id="lab-by" type="number" step="0.5" value="3" class="vec-input" oninput="VectorLab.updateFromInputs()" /></div>
+                <div class="vec-field"><label>bz</label><input id="lab-bz" type="number" step="0.5" value="2" class="vec-input" oninput="VectorLab.updateFromInputs()" /></div>
+              </div>
+            </div>
+            <div class="math-box" id="lab-output" style="margin:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Learning Reflection Modal -->
+  <div id="modal-reflection" class="modal-bg">
+    <div class="modal-card" style="max-width:740px;">
+      <div class="modal-head">
+        <h3>📝 Refleksi Pembelajaran VEKTOR</h3>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-reflection')">Tutup ✕</button>
+      </div>
+      <div class="modal-body" id="reflection-body"></div>
+    </div>
+  </div>
+
+  <!-- Completion & PNG Report Modal -->
+  <div id="modal-completion" class="modal-bg">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="modal-head">
+        <h3>🏆 Laporan Akhir &amp; Sertifikat VECTORIA</h3>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-completion')">Tutup ✕</button>
+      </div>
+      <div class="modal-body" id="completion-body"></div>
+    </div>
+  </div>
+
+  <!-- Inventory Modal -->
+  <div id="modal-inventory" class="modal-bg">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="modal-head">
+        <h3>▣ Inventaris, Vector Cores &amp; Lencana</h3>
+        <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-inventory')">Tutup ✕</button>
+      </div>
+      <div class="modal-body" id="inventory-body"></div>
+    </div>
+  </div>
+
   <!-- Fast Travel 4 Biomes -->
   <div id="modal-travel" class="modal-bg">
     <div class="modal-card" style="max-width:580px;">
@@ -388,28 +1005,52 @@
 
   <!-- Pause Menu -->
   <div id="modal-pause" class="modal-bg">
-    <div class="modal-card" style="max-width:440px;">
+    <div class="modal-card" style="max-width:460px;">
       <div class="modal-head">
         <h3>❚❚ PAUSE MENU</h3>
         <button class="vbtn vbtn-sm vbtn-gold" onclick="Game.resumeGame()">Lanjut</button>
       </div>
-      <div class="modal-body" style="display:flex;flex-direction:column;gap:9px;">
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:8px;">
         <button class="vbtn vbtn-gold" onclick="Game.resumeGame()">▶ Lanjutkan Eksplorasi</button>
-        <button class="vbtn vbtn-cyan" onclick="UI.openTravel()">✦ Teleport ke 4 Bioma</button>
-        <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ Pengaturan Visual &amp; Kamera</button>
-        <button class="vbtn vbtn-rose" onclick="Game.returnToMenu()">⌂ Kembali ke Menu Utama</button>
+        <button class="vbtn vbtn-emerald" onclick="SaveSystem.save(true)">💾 Simpan Progres Sekarang</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="vbtn vbtn-cyan" onclick="Journal.open(0)">📘 Jurnal Vektor</button>
+          <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 Lab 3D</button>
+        </div>
+        <button class="vbtn" onclick="UI.openTravel()">✦ Teleport ke 4 Bioma</button>
+        <button class="vbtn" onclick="Reflection.open()">📝 Refleksi &amp; Laporan Akhir</button>
+        <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ Pengaturan Visual &amp; Audio</button>
+        <button id="btn-pause-reset" class="vbtn vbtn-rose vbtn-sm" onclick="SaveSystem.confirmReset('btn-pause-reset')">↺ Reset Game (Mulai dari Awal)</button>
+        <button class="vbtn vbtn-sm" onclick="Game.returnToMenu()">⌂ Kembali ke Menu Utama</button>
       </div>
     </div>
   </div>
 
-  <!-- Visual & Controls Settings -->
+  <!-- Visual, Audio & Controls Settings -->
   <div id="modal-settings" class="modal-bg">
-    <div class="modal-card" style="max-width:500px;">
+    <div class="modal-card" style="max-width:520px;">
       <div class="modal-head">
-        <h3>⚙ Pengaturan Visual &amp; Kontrol</h3>
+        <h3>⚙ Pengaturan Visual, Audio &amp; Kontrol</h3>
         <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-settings')">Tutup ✕</button>
       </div>
-      <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:13px;">
+        <div>
+          <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+            <span>Volume Musik Latar (BGM)</span><span id="set-bgm-lbl">45%</span>
+          </label>
+          <input id="set-bgm" type="range" min="0" max="100" value="45" style="width:100%;" oninput="Settings.set('bgmVol', +this.value)" />
+        </div>
+        <div>
+          <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+            <span>Volume Efek Suara (SFX)</span><span id="set-sfx-lbl">70%</span>
+          </label>
+          <input id="set-sfx" type="range" min="0" max="100" value="70" style="width:100%;" oninput="Settings.set('sfxVol', +this.value)" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:700;">Audio (Musik &amp; SFX)</span>
+          <button id="set-mute-btn" class="vbtn vbtn-sm vbtn-emerald" onclick="Settings.toggle('muted')">AKTIF</button>
+        </div>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.12);" />
         <div>
           <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
             <span>Sensitivitas Mouse</span><span id="set-sens-lbl">5</span>
@@ -428,6 +1069,14 @@
           <span style="font-size:13px;font-weight:700;">Kamera (1st / 3rd Person)</span>
           <button id="set-cam-btn" class="vbtn vbtn-sm" onclick="Player.toggleCameraMode()">1st Person</button>
         </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:700;">Preview Blok Transparan (Ghost Block)</span>
+          <button id="set-ghost-btn" class="vbtn vbtn-sm vbtn-emerald" onclick="Settings.toggle('ghostPreview')">AKTIF</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:700;">Kontrol Layar Sentuh (Mobile)</span>
+          <button id="set-mob-btn" class="vbtn vbtn-sm" onclick="Settings.cycleMobile()">AUTO</button>
+        </div>
       </div>
     </div>
   </div>
@@ -437,16 +1086,18 @@
        VECTORIA: THE LOST DIMENSION — REWORK PHASE 1
        Vibrant Indie-Voxel Engine: Shadows, 4 Dynamic Biomes, Handcrafted Art
        ========================================================================= */
-    const CFG_KEY = 'vectoria_rework_cfg_v2';
+    const CFG_KEY = 'vectoria_rework_cfg_v3';
+    const SAVE_KEY = 'vectoria_save_v3';
 
     const SafeStore = {
       mem: {},
       get(k) { try { return window.localStorage.getItem(k); } catch (e) { return this.mem[k] ?? null; } },
-      set(k, v) { this.mem[k] = String(v); try { window.localStorage.setItem(k, v); } catch (e) {} }
+      set(k, v) { this.mem[k] = String(v); try { window.localStorage.setItem(k, v); } catch (e) {} },
+      remove(k) { delete this.mem[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
     };
 
     const Settings = {
-      data: { sensitivity: 5, shadows: true, pixelated: false },
+      data: { sensitivity: 5, shadows: true, pixelated: false, ghostPreview: true, mobileMode: 'auto', bgmVol: 45, sfxVol: 70, muted: false },
       load() {
         try {
           const s = JSON.parse(SafeStore.get(CFG_KEY) || 'null');
@@ -457,14 +1108,212 @@
       save() { SafeStore.set(CFG_KEY, JSON.stringify(this.data)); },
       set(k, v) { this.data[k] = v; this.apply(); this.save(); },
       toggle(k) { this.data[k] = !this.data[k]; this.apply(); this.save(); },
+      cycleMobile() {
+        const ord = ['auto', 'on', 'off'];
+        this.data.mobileMode = ord[(ord.indexOf(this.data.mobileMode) + 1) % ord.length];
+        this.apply();
+        this.save();
+      },
       apply() {
         const sl = document.getElementById('set-sens');
         if (sl) { sl.value = this.data.sensitivity; document.getElementById('set-sens-lbl').textContent = this.data.sensitivity; }
+        const bgm = document.getElementById('set-bgm');
+        if (bgm) { bgm.value = this.data.bgmVol; document.getElementById('set-bgm-lbl').textContent = this.data.bgmVol + '%'; }
+        const sfx = document.getElementById('set-sfx');
+        if (sfx) { sfx.value = this.data.sfxVol; document.getElementById('set-sfx-lbl').textContent = this.data.sfxVol + '%'; }
+        const muteBtn = document.getElementById('set-mute-btn');
+        if (muteBtn) {
+          muteBtn.textContent = this.data.muted ? 'BISU (MUTE)' : 'AKTIF';
+          muteBtn.className = 'vbtn vbtn-sm ' + (this.data.muted ? 'vbtn-rose' : 'vbtn-emerald');
+        }
         const sb = document.getElementById('set-shadow-btn');
         if (sb) sb.textContent = this.data.shadows ? 'AKTIF' : 'MATI';
         const pb = document.getElementById('set-pixel-btn');
         if (pb) pb.textContent = this.data.pixelated ? 'RETRO PIXEL' : 'CRISP HD';
+        const gb = document.getElementById('set-ghost-btn');
+        if (gb) gb.textContent = this.data.ghostPreview ? 'AKTIF' : 'MATI';
+        const mb = document.getElementById('set-mob-btn');
+        if (mb) mb.textContent = this.data.mobileMode.toUpperCase();
+
+        const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+        const showMob = (this.data.mobileMode === 'on') || (this.data.mobileMode === 'auto' && isTouch);
+        const mobEl = document.getElementById('mobile-controls');
+        if (mobEl) mobEl.classList.toggle('show', showMob && Game.mode === 'playing');
+
+        if (typeof AudioFX !== 'undefined') AudioFX.updateGains();
         World.applyRenderSettings();
+      }
+    };
+
+    /* =========================================================================
+       0A. REUSABLE VECTOR MATHEMATICS LIBRARY (STRICTLY SMA VEKTOR)
+       ========================================================================= */
+    const VecMath = {
+      add(a, b) { return a.map((v, i) => v + (b[i] || 0)); },
+      sub(a, b) { return a.map((v, i) => v - (b[i] || 0)); },
+      scale(a, s) { return a.map(v => v * s); },
+      dot(a, b) { return a.reduce((acc, v, i) => acc + v * (b[i] || 0), 0); },
+      mag(a) { return Math.sqrt(this.dot(a, a)); },
+      unit(a) { const m = this.mag(a); return m > 1e-9 ? this.scale(a, 1 / m) : a.map(() => 0); },
+      angleDeg(a, b) {
+        const ma = this.mag(a), mb = this.mag(b);
+        if (ma < 1e-9 || mb < 1e-9) return 0;
+        const c = Math.max(-1, Math.min(1, this.dot(a, b) / (ma * mb)));
+        return Math.acos(c) * 180 / Math.PI;
+      },
+      scalarProj(a, b) {
+        const mb = this.mag(b);
+        return mb > 1e-9 ? this.dot(a, b) / mb : 0;
+      },
+      vectorProj(a, b) {
+        const bb = this.dot(b, b);
+        return bb > 1e-9 ? this.scale(b, this.dot(a, b) / bb) : b.map(() => 0);
+      },
+      sectionInternal(a, b, m, n) {
+        return a.map((v, i) => (m * b[i] + n * v) / (m + n));
+      },
+      sectionExternal(a, b, m, n) {
+        return a.map((v, i) => (m * b[i] - n * v) / (m - n));
+      },
+      fmtNum(n) {
+        if (!isFinite(n)) return '0';
+        const r = Math.round(n * 100) / 100;
+        return Math.abs(r) < 1e-9 ? '0' : String(r);
+      },
+      fmtVec(v) { return '(' + v.map(x => this.fmtNum(x)).join(', ') + ')'; },
+      eqNum(a, b, eps = 0.05) { return isFinite(a) && Math.abs(a - b) <= eps; },
+      eqVec(a, b, eps = 0.05) { return a.length === b.length && a.every((v, i) => this.eqNum(v, b[i], eps)); }
+    };
+
+    /* =========================================================================
+       0B. PROCEDURAL WEB AUDIO ENGINE (BIOME BGM + MATERIAL FOOTSTEPS + SFX)
+       ========================================================================= */
+    const AudioFX = {
+      ctx: null,
+      bgmGain: null,
+      sfxGain: null,
+      bgmTimer: null,
+      bgmStep: 0,
+      scales: {
+        GREENFIELD:        [261.63, 293.66, 329.63, 392.00, 440.00, 523.25], // C Major Pentatonic
+        'CRYSTAL CANYON':  [293.66, 329.63, 369.99, 415.30, 440.00, 554.37], // D Lydian warm desert
+        'FROSTBOUND PEAK': [329.63, 392.00, 440.00, 493.88, 587.33, 659.25], // E Minor crystalline
+        'THE SKY TEMPLE':  [220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 493.88] // A Dorian mystical
+      },
+
+      ensure() {
+        if (this.ctx) {
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return true;
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        try {
+          this.ctx = new AC();
+          this.bgmGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+          this.bgmGain.connect(this.ctx.destination);
+          this.sfxGain.connect(this.ctx.destination);
+          this.updateGains();
+          this.startBGM();
+          return true;
+        } catch (e) { return false; }
+      },
+
+      updateGains() {
+        if (!this.ctx || !this.bgmGain || !this.sfxGain) return;
+        const m = Settings.data.muted ? 0 : 1;
+        this.bgmGain.gain.setTargetAtTime((Settings.data.bgmVol / 100) * 0.16 * m, this.ctx.currentTime, 0.08);
+        this.sfxGain.gain.setTargetAtTime((Settings.data.sfxVol / 100) * 0.35 * m, this.ctx.currentTime, 0.05);
+      },
+
+      startBGM() {
+        if (this.bgmTimer) return;
+        this.bgmTimer = setInterval(() => {
+          if (!this.ctx || this.ctx.state !== 'running' || Settings.data.muted || Settings.data.bgmVol <= 0) return;
+          const reg = Game.mode === 'menu' ? 'GREENFIELD' : (Game.currentRegion || 'GREENFIELD');
+          const notes = this.scales[reg] || this.scales.GREENFIELD;
+          const idx = (this.bgmStep * 2 + (this.bgmStep % 3)) % notes.length;
+          const freq = notes[idx];
+          this.bgmStep++;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = reg === 'FROSTBOUND PEAK' ? 'triangle' : (reg === 'THE SKY TEMPLE' ? 'sine' : 'sine');
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.24, now + 0.18);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+          osc.connect(g); g.connect(this.bgmGain);
+          osc.start(now); osc.stop(now + 1.5);
+          if (this.bgmStep % 4 === 0) {
+            const pad = this.ctx.createOscillator();
+            const pg = this.ctx.createGain();
+            pad.type = 'triangle';
+            pad.frequency.setValueAtTime(notes[0] * 0.5, now);
+            pg.gain.setValueAtTime(0.001, now);
+            pg.gain.linearRampToValueAtTime(0.16, now + 0.4);
+            pg.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+            pad.connect(pg); pg.connect(this.bgmGain);
+            pad.start(now); pad.stop(now + 2.5);
+          }
+        }, 1150);
+      },
+
+      tone(freq, dur, type = 'sine', vol = 0.35, slideTo = null, delay = 0) {
+        if (!this.ensure() || Settings.data.muted || Settings.data.sfxVol <= 0) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), now + dur);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g); g.connect(this.sfxGain);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      },
+
+      noise(dur, filterFreq, vol = 0.25) {
+        if (!this.ensure() || Settings.data.muted || Settings.data.sfxVol <= 0) return;
+        const now = this.ctx.currentTime;
+        const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const flt = this.ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.value = filterFreq;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(flt); flt.connect(g); g.connect(this.sfxGain);
+        src.start(now);
+      },
+
+      playFootstep(blockType) {
+        if (blockType === 'snow' || blockType === 'ice') this.noise(0.09, 2600, 0.16);
+        else if (blockType === 'stone' || blockType === 'temple') { this.tone(240 + Math.random() * 50, 0.045, 'triangle', 0.16, 120); }
+        else if (blockType === 'planks' || blockType === 'log' || blockType === 'bridge') { this.tone(175 + Math.random() * 30, 0.06, 'sine', 0.2, 95); }
+        else if (blockType === 'sand') this.noise(0.08, 1200, 0.15);
+        else this.noise(0.07, 650, 0.18); // grass / dirt
+      },
+      playBreak() { this.noise(0.12, 900, 0.35); this.tone(160, 0.09, 'square', 0.14, 70); },
+      playPlace() { this.tone(220, 0.07, 'triangle', 0.28, 310); this.noise(0.05, 1100, 0.14); },
+      playClick() { this.tone(540, 0.045, 'sine', 0.18, 660); },
+      playCrystal() { this.tone(784, 0.16, 'sine', 0.32, 1046, 0); this.tone(1046, 0.24, 'triangle', 0.26, 1568, 0.08); },
+      playSuccess() { this.tone(523.25, 0.14, 'triangle', 0.3, null, 0); this.tone(659.25, 0.16, 'triangle', 0.3, null, 0.1); this.tone(783.99, 0.28, 'triangle', 0.34, null, 0.2); },
+      playError() { this.tone(210, 0.16, 'sawtooth', 0.22, 150, 0); this.tone(160, 0.22, 'sawtooth', 0.2, 120, 0.12); },
+      playFanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.32, 'triangle', 0.34, null, i * 0.11));
+      },
+      playBossShatter() {
+        this.noise(0.35, 1600, 0.45);
+        this.tone(440, 0.25, 'sawtooth', 0.24, 110, 0);
+        this.tone(880, 0.35, 'triangle', 0.3, 1320, 0.15);
       }
     };
 
@@ -530,6 +1379,8 @@
       bridge:    { name: 'Blok Vektor',  solid: true,  color: '#38bdf8', emissive: '#0284c7', emInt: 0.55 },
       water:     { name: 'Air',          solid: false, color: '#1ea7e8', transparent: true, opacity: 0.76 }
     };
+
+    const HOTBAR_KEYS = ['grass', 'dirt', 'stone', 'planks', 'roof', 'sand', 'ice', 'crystal', 'glowstone'];
 
     function paintTile(kind) {
       const c = document.createElement('canvas');
@@ -694,6 +1545,7 @@
       butterflies: [],
       snowflakes: [],
       fountainDrops: [],
+      particles: [],
       animatedProps: [],
       playerAvatar: null,
 
@@ -738,7 +1590,8 @@
         this.scene = new THREE.Scene();
         this.scene.fog = new THREE.Fog(this.curFog, 48, 138);
 
-        this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 190);
+        this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.08, 190);
+        this.scene.add(this.camera); // Required so First-Person 3D Viewmodel attached to camera renders!
 
         // Warm Hemisphere + Shadow-Casting Directional Sun
         this.hemiLight = new THREE.HemisphereLight(0xeef9ff, 0x4b6b45, 0.86);
@@ -779,6 +1632,8 @@
         this.createClouds();
         this.createEnvironmentDetails();
         this.createRegionLandmarksAndNPCs();
+        Viewmodel.init();
+        Builder.init();
 
         this.applyRenderSettings();
         window.addEventListener('resize', () => this.onResize());
@@ -1243,28 +2098,179 @@
         }
       },
 
+      createVectorArrow(origin, vec, colorHex, radius = 0.08) {
+        const grp = new THREE.Group();
+        const v = new THREE.Vector3(vec[0], vec[1], vec[2]);
+        const len = v.length();
+        if (len < 0.05) return grp;
+        const headLen = Math.min(0.55, len * 0.32);
+        const shaftLen = Math.max(0.05, len - headLen);
+        const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, shaftLen, 8), mat);
+        shaft.position.y = shaftLen / 2;
+        const head = new THREE.Mesh(new THREE.ConeGeometry(radius * 2.4, headLen, 10), mat);
+        head.position.y = shaftLen + headLen / 2;
+        grp.add(shaft, head);
+        grp.position.set(origin[0], origin[1], origin[2]);
+        grp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize());
+        return grp;
+      },
+
+      createDashedLine(p1, p2, colorHex) {
+        const geo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(p1[0], p1[1], p1[2]),
+          new THREE.Vector3(p2[0], p2[1], p2[2])
+        ]);
+        const mat = new THREE.LineDashedMaterial({ color: colorHex, dashSize: 0.28, gapSize: 0.16 });
+        const line = new THREE.Line(geo, mat);
+        line.computeLineDistances();
+        return line;
+      },
+
+      createPedestal(pos, label, borderCol, orbCol) {
+        const g = new THREE.Group();
+        const base = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.05, 0.92), new THREE.MeshLambertMaterial({ color: 0x334155 }));
+        base.position.y = 0.525;
+        base.castShadow = true;
+        const orb = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.36, 0),
+          new THREE.MeshLambertMaterial({ color: orbCol, emissive: orbCol, emissiveIntensity: 0.55 })
+        );
+        orb.position.y = 1.55;
+        const lbl = this.createSignSprite(label, borderCol);
+        lbl.scale.set(2.5, 0.5, 1);
+        lbl.position.y = 2.45;
+        g.add(base, orb, lbl);
+        g.position.set(pos[0] + 0.5, pos[1], pos[2] + 0.5);
+        this.scene.add(g);
+        this.animatedProps.push({ type: 'float', mesh: orb, baseY: 1.55, speed: 2.4, spin: 1.4 });
+        return { group: g, orb, lbl };
+      },
+
+      animateBlocks(coords, type, delayMs = 45) {
+        coords.forEach(([x, y, z], idx) => {
+          setTimeout(() => {
+            this.setBlock(x, y, z, type, true);
+            this.rebuildDirtyMeshes();
+            this.spawnBreakParticles(x, y, z, BLOCK_DEFS[type].color, 5);
+            if (idx % 3 === 0) AudioFX.tone(320 + idx * 22, 0.08, 'triangle', 0.18);
+          }, idx * delayMs);
+        });
+      },
+
       createRegionLandmarksAndNPCs() {
-        // 4 Voxel NPCs (Phase 3 will wire full interactive dialogues & quests)
-        const placeNPC = (name, pos, shirt, hat, pants, col) => {
+        this.crystalMeshes = {};
+        this.puzzleVisuals = {};
+        this.bossRings = [];
+        this.finalPortalCurtain = null;
+
+        // 4 Voxel NPCs
+        const placeNPC = (id, name, pos, shirt, hat, pants, col) => {
           const npc = this.createHumanoid(shirt, hat, pants);
           npc.position.set(pos[0] + 0.5, pos[1], pos[2] + 0.5);
           const lbl = this.createSignSprite(name, col);
-          lbl.scale.set(2.3, 0.48, 1);
+          lbl.scale.set(2.4, 0.5, 1);
           lbl.position.y = 2.85;
           npc.add(lbl);
           this.scene.add(npc);
-          this.animatedProps.push({ type: 'npc', mesh: npc });
+          this.animatedProps.push({ type: 'npc', mesh: npc, id });
         };
-        placeNPC('Pak Bima • Pemandu', [3, 1, -4], 0x10b981, 0x92400e, 0x334155, '#4ade80');
-        placeNPC('Lyra • Peneliti Kristal', [21, 1, -4], 0x06b6d4, 0xf59e0b, 0x1e293b, '#22d3ee');
-        placeNPC('Rendra • Penjelajah', [-4, 1, -23], 0xe11d48, 0xe2e8f0, 0x1e293b, '#93c5fd');
-        placeNPC('Penjaga Aethel', [-4, 13, 27], 0x7e22ce, 0xfde047, 0x1e1b4b, '#c084fc');
+        placeNPC('bima',   'Pak Bima • Pemandu',      [3, 1, -4],   0x10b981, 0x92400e, 0x334155, '#4ade80');
+        placeNPC('lyra',   'Lyra • Peneliti Kristal', [21, 1, -4],  0x06b6d4, 0xf59e0b, 0x1e293b, '#22d3ee');
+        placeNPC('rendra', 'Rendra • Penjelajah',     [-4, 1, -23], 0xe11d48, 0xe2e8f0, 0x1e293b, '#93c5fd');
+        placeNPC('aethel', 'Penjaga Aethel',          [-4, 13, 27], 0x7e22ce, 0xfde047, 0x1e1b4b, '#c084fc');
+
+        // Holo-Console for 3D Vector Visualizer Lab in Greenfield [5, 1, 4]
+        this.createPedestal([5, 1, 4], '🧪 Lab Vektor 3D [F]', '#38bdf8', 0x38bdf8);
+
+        // 5 In-World 3D Vector Puzzle Pedestals + Live 3D Vector Arrows/Beams
+        this.createPedestal([24, 1, 2],   '⚡ Puzzle 01: Jembatan',  '#38bdf8', 0x38bdf8);
+        this.createPedestal([43, 2, -2],  '💎 Puzzle 02: Kristal',   '#22d3ee', 0x22d3ee);
+        this.createPedestal([3, 1, -28],  '❄ Puzzle 03: Rasio',      '#93c5fd', 0x60a5fa);
+        this.createPedestal([6, 13, 30],  '☀ Puzzle 04: Sudut',      '#fde047', 0xfbbf24);
+        this.createPedestal([-6, 13, 41], '✦ Puzzle 05: Proyeksi',   '#c084fc', 0xa855f7);
+
+        // Live 3D Vector Visuals for Puzzles
+        // P1: Displacement arrow across Canyon chasm
+        const p1Arrow = this.createVectorArrow([25.5, 2.2, 0.5], [7.2, 0.4, 0], 0x38bdf8, 0.11);
+        this.scene.add(p1Arrow);
+        this.puzzleVisuals.p1 = p1Arrow;
+
+        // P2: Crystal Alignment beams in East Canyon
+        const p2Grp = new THREE.Group();
+        p2Grp.add(this.createVectorArrow([43.5, 4.2, -1.5], [3.2, -0.8, 1.6], 0x38bdf8, 0.09));
+        p2Grp.add(this.createVectorArrow([43.5, 4.2, -1.5], [0.8, 3.5, -3.2], 0xf59e0b, 0.09));
+        const p2SolvedBeam = this.createVectorArrow([46.7, 3.4, 0.1], [-2.4, 4.3, -4.8], 0x34d399, 0.12);
+        p2SolvedBeam.visible = false;
+        p2Grp.add(p2SolvedBeam);
+        this.scene.add(p2Grp);
+        this.puzzleVisuals.p2Solved = p2SolvedBeam;
+
+        // P3: Divided Path segment beam across Frost chasm + glowing P marker
+        const p3Grp = new THREE.Group();
+        p3Grp.add(this.createVectorArrow([0.5, 2.5, -29.5], [0, 0.3, -6.5], 0x60a5fa, 0.09));
+        const p3Node = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+        p3Node.position.set(0.5, 2.6, -31.7);
+        p3Grp.add(p3Node);
+        this.scene.add(p3Grp);
+        this.puzzleVisuals.p3Node = p3Node;
+
+        // P4: Angle of Light two 3D beams in Sky Temple (aligns on solve)
+        const p4Grp = new THREE.Group();
+        p4Grp.add(this.createVectorArrow([0.5, 14.8, 30.5], [3.5, 3.5, 0], 0xfde047, 0.1));
+        const p4Beam2 = this.createVectorArrow([0.5, 14.8, 30.5], [-2.5, 2.5, 3.0], 0xf43f5e, 0.1);
+        const p4BeamAligned = this.createVectorArrow([0.5, 14.8, 30.5], [0, 3.5, 3.5], 0x34d399, 0.11);
+        p4BeamAligned.visible = false;
+        p4Grp.add(p4Beam2, p4BeamAligned);
+        this.scene.add(p4Grp);
+        this.puzzleVisuals.p4Raw = p4Beam2;
+        this.puzzleVisuals.p4Aligned = p4BeamAligned;
+
+        // P5: Crystal Projection laser + perpendicular drop-line
+        const p5Grp = new THREE.Group();
+        p5Grp.add(this.createVectorArrow([-5.5, 14.6, 41.5], [4.0, 5.0, 0], 0x38bdf8, 0.09));
+        p5Grp.add(this.createVectorArrow([-5.5, 14.6, 41.5], [2.0, 2.0, 1.0], 0xf59e0b, 0.09));
+        const p5ProjGroup = new THREE.Group();
+        p5ProjGroup.add(this.createVectorArrow([-5.5, 14.6, 41.5], [4.0, 4.0, 2.0], 0x34d399, 0.12));
+        p5ProjGroup.add(this.createDashedLine([-1.5, 19.6, 41.5], [-1.5, 18.6, 43.5], 0xc084fc));
+        p5ProjGroup.visible = false;
+        p5Grp.add(p5ProjGroup);
+        this.scene.add(p5Grp);
+        this.puzzleVisuals.p5Solved = p5ProjGroup;
+
+        // 4 Regional Assessment Checkpoints (12 Mandatory PG Questions: 3 per region)
+        this.createPedestal([-4, 1, -6],  '📜 Evaluasi Greenfield',  '#fde047', 0xf59e0b);
+        this.createPedestal([46, 2, 4],   '📜 Evaluasi Canyon',      '#fde047', 0xf59e0b);
+        this.createPedestal([0, 3, -45],  '📜 Evaluasi Frostbound',  '#fde047', 0xf59e0b);
+        this.createPedestal([6, 13, 41],  '📜 Evaluasi Sky Temple',  '#fde047', 0xf59e0b);
+
+        // 8 Collectible Floating Vector Crystals (2 per region)
+        const crystalSpots = [
+          ['c1', [-8, 2.5, 0]],
+          ['c2', [8, 2.5, -7]],
+          ['c3', [22, 2.5, 5]],
+          ['c4', [41, 3.5, -5]],
+          ['c5', [-8, 2.5, -24]],
+          ['c6', [-4, 4.5, -47]],
+          ['c7', [-5, 14.5, 31]],
+          ['c8', [8, 14.5, 43]]
+        ];
+        crystalSpots.forEach(([cid, pos]) => {
+          const m = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.42, 0),
+            new THREE.MeshLambertMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 0.7 })
+          );
+          m.position.set(pos[0] + 0.5, pos[1], pos[2] + 0.5);
+          this.scene.add(m);
+          this.crystalMeshes[cid] = m;
+          this.animatedProps.push({ type: 'float', mesh: m, baseY: pos[1], speed: 2.6, spin: 1.8 });
+        });
 
         // Region Archway Signboards
         [
           ['CRYSTAL CANYON →', [16.5, 8.2, 0.5], '#f59e0b'],
           ['↑ FROSTBOUND PEAK', [0.5, 8.2, -16.5], '#93c5fd'],
-          ['✦ PORTAL SKY TEMPLE', [0.5, 5.2, 13.5], '#c084fc']
+          ['✦ PORTAL SKY TEMPLE [F]', [0.5, 5.2, 13.5], '#c084fc']
         ].forEach(([txt, pos, col]) => {
           const sp = this.createSignSprite(txt, col);
           sp.position.set(pos[0], pos[1], pos[2]);
@@ -1281,13 +2287,75 @@
         this.scene.add(ring);
         this.animatedProps.push({ type: 'float', mesh: ring, baseY: 2.5, speed: 2.0, spin: 0.9 });
 
-        // Floating Dimensional Guardian Preview at Sky Temple Peak
+        // Floating Dimensional Guardian Boss at Sky Temple Peak with 3 Orbiting Shield Rings
         const boss = new THREE.Group();
-        boss.add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 2.2), new THREE.MeshLambertMaterial({ color: 0x7e22ce, emissive: 0x9333ea, emissiveIntensity: 0.6 })));
-        boss.add(new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.18, 8, 24), new THREE.MeshBasicMaterial({ color: 0xfde047 })));
+        const bossCore = new THREE.Mesh(
+          new THREE.BoxGeometry(2.2, 2.2, 2.2),
+          new THREE.MeshLambertMaterial({ color: 0x7e22ce, emissive: 0x9333ea, emissiveIntensity: 0.7 })
+        );
+        boss.add(bossCore);
+        const ringCols = [0x38bdf8, 0xfde047, 0xf43f5e];
+        ringCols.forEach((col, i) => {
+          const rMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(2.4 + i * 0.45, 0.14, 8, 28),
+            new THREE.MeshBasicMaterial({ color: col })
+          );
+          rMesh.rotation.set(i * 0.65, i * 0.9, i * 0.4);
+          boss.add(rMesh);
+          this.bossRings.push(rMesh);
+        });
+        const bossLbl = this.createSignSprite('⚔ The Dimensional Guardian [F]', '#f43f5e');
+        bossLbl.scale.set(3.6, 0.7, 1);
+        bossLbl.position.y = 3.6;
+        boss.add(bossLbl);
         boss.position.set(0.5, 17, 52.5);
         this.scene.add(boss);
-        this.animatedProps.push({ type: 'float', mesh: boss, baseY: 17, speed: 1.5, spin: 0.8 });
+        this.bossMesh = boss;
+        this.animatedProps.push({ type: 'float', mesh: boss, baseY: 17, speed: 1.5, spin: 0.55 });
+
+        // Final Dimensional Portal Curtain at z = 56 (ignites when Boss is defeated!)
+        const portalMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, side: THREE.DoubleSide });
+        this.finalPortalCurtain = new THREE.Mesh(new THREE.PlaneGeometry(9, 8), portalMat);
+        this.finalPortalCurtain.position.set(0.5, 17, 56.5);
+        this.finalPortalCurtain.visible = false;
+        this.scene.add(this.finalPortalCurtain);
+      },
+
+      syncWorldState() {
+        // Apply solved Puzzle 01 bridge
+        if (Progress.data.solvedPuzzles.includes('p1')) {
+          for (let x = 26; x <= 32; x++) for (let z = -1; z <= 1; z++) this.setBlock(x, 0, z, 'bridge', true);
+        }
+        // Apply solved Puzzle 02 beam
+        if (this.puzzleVisuals.p2Solved) this.puzzleVisuals.p2Solved.visible = Progress.data.solvedPuzzles.includes('p2');
+        // Apply solved Puzzle 03 bridge
+        if (Progress.data.solvedPuzzles.includes('p3')) {
+          for (let z = -35; z <= -30; z++) for (let x = -2; x <= 2; x++) this.setBlock(x, 0, z, 'bridge', true);
+        }
+        // Apply solved Puzzle 04 aligned beam
+        const p4ok = Progress.data.solvedPuzzles.includes('p4');
+        if (this.puzzleVisuals.p4Raw) this.puzzleVisuals.p4Raw.visible = !p4ok;
+        if (this.puzzleVisuals.p4Aligned) this.puzzleVisuals.p4Aligned.visible = p4ok;
+        // Apply solved Puzzle 05 projection laser
+        if (this.puzzleVisuals.p5Solved) this.puzzleVisuals.p5Solved.visible = Progress.data.solvedPuzzles.includes('p5');
+        // Collected Crystals
+        Object.keys(this.crystalMeshes || {}).forEach(cid => {
+          this.crystalMeshes[cid].visible = !Progress.data.crystals.includes(cid);
+        });
+        // Boss Shield Rings & Portal
+        this.bossRings.forEach((r, idx) => {
+          r.visible = !Progress.data.bossStages.includes('b' + (idx + 1));
+        });
+        if (this.finalPortalCurtain) {
+          this.finalPortalCurtain.visible = !!Progress.data.bossDefeated;
+        }
+        // Apply player block diffs
+        const diffs = Progress.data.blockDiffs || {};
+        Object.keys(diffs).forEach(k => {
+          const [x, y, z] = k.split(',').map(Number);
+          this.setBlock(x, y, z, diffs[k], true);
+        });
+        this.rebuildDirtyMeshes();
       },
 
       getRegionName(x, y, z) {
@@ -1310,7 +2378,38 @@
         this.hemiLight.groundColor.lerp(b.hemiGnd, t);
       },
 
+      spawnBreakParticles(x, y, z, colorHex, count = 9) {
+        const mat = new THREE.MeshLambertMaterial({ color: colorHex });
+        const geo = new THREE.BoxGeometry(0.19, 0.19, 0.19);
+        for (let i = 0; i < count; i++) {
+          const p = new THREE.Mesh(geo, mat);
+          p.position.set(x + 0.3 + Math.random() * 0.4, y + 0.3 + Math.random() * 0.4, z + 0.3 + Math.random() * 0.4);
+          this.scene.add(p);
+          this.particles.push({
+            mesh: p,
+            vel: [(Math.random() - 0.5) * 4.5, 2.2 + Math.random() * 3.2, (Math.random() - 0.5) * 4.5],
+            spin: [(Math.random() - 0.5) * 9, (Math.random() - 0.5) * 9],
+            life: 0.48
+          });
+        }
+      },
+
       updateAnimations(dt, time) {
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.life -= dt;
+          p.vel[1] -= 13 * dt;
+          p.mesh.position.x += p.vel[0] * dt;
+          p.mesh.position.y += p.vel[1] * dt;
+          p.mesh.position.z += p.vel[2] * dt;
+          p.mesh.rotation.x += p.spin[0] * dt;
+          p.mesh.rotation.y += p.spin[1] * dt;
+          p.mesh.scale.setScalar(Math.max(0.01, p.life / 0.48));
+          if (p.life <= 0) {
+            this.scene.remove(p.mesh);
+            this.particles.splice(i, 1);
+          }
+        }
         this.clouds.forEach(c => {
           c.position.x += dt * 0.55;
           if (c.position.x > 75) c.position.x = -50;
@@ -1352,12 +2451,292 @@
     };
 
     /* =========================================================================
-       4. PLAYER PHYSICS & CAMERA (ROCK-SOLID NO-ROLL CAMERA + SMOOTH MOVEMENT)
+       4. FIRST-PERSON 3D VIEWMODEL, DDA BUILDER & RPG COMPASS (PHASE 2)
+       ========================================================================= */
+    const Viewmodel = {
+      group: null,
+      blockMesh: null,
+      swingT: 0,
+      walkPhase: 0,
+      basePos: new THREE.Vector3(0.46, -0.39, -0.74),
+
+      init() {
+        this.group = new THREE.Group();
+        // Cute voxel forearm + held block
+        const arm = new THREE.Mesh(
+          new THREE.BoxGeometry(0.16, 0.42, 0.16),
+          new THREE.MeshLambertMaterial({ color: 0x38bdf8 })
+        );
+        arm.position.set(0.11, -0.22, 0.14);
+        arm.rotation.set(0.45, 0.2, -0.22);
+
+        const hand = new THREE.Mesh(
+          new THREE.BoxGeometry(0.15, 0.14, 0.15),
+          new THREE.MeshLambertMaterial({ color: 0xf3cab0 })
+        );
+        hand.position.set(0.06, -0.05, 0.04);
+
+        this.blockMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.28, 0.28, 0.28),
+          World.materials.grass
+        );
+        this.blockMesh.position.set(-0.04, 0.07, -0.04);
+        this.blockMesh.rotation.set(0.22, 0.62, 0.08);
+
+        this.group.add(arm, hand, this.blockMesh);
+        this.group.position.copy(this.basePos);
+        this.group.visible = false;
+        World.camera.add(this.group);
+      },
+
+      setBlockType(type) {
+        if (!this.blockMesh || !World.materials[type]) return;
+        this.blockMesh.material = World.materials[type];
+      },
+
+      triggerSwing() {
+        this.swingT = 1.0;
+      },
+
+      update(dt, isMoving, isSprinting) {
+        if (!this.group) return;
+        this.group.visible = (Game.mode === 'playing' && !Player.thirdPerson && !UI.hasOpenModal());
+        if (!this.group.visible) return;
+
+        if (isMoving) {
+          this.walkPhase += dt * (isSprinting ? 12.5 : 8.8);
+        } else {
+          this.walkPhase += dt * 1.4;
+        }
+        const bobAmp = isMoving ? 0.028 : 0.006;
+        const bx = Math.cos(this.walkPhase) * bobAmp;
+        const by = Math.abs(Math.sin(this.walkPhase)) * bobAmp * 1.25;
+
+        let sx = 0, sy = 0, sz = 0, sRot = 0;
+        if (this.swingT > 0) {
+          this.swingT = Math.max(0, this.swingT - dt * 5.8);
+          const curve = Math.sin(this.swingT * Math.PI);
+          sx = -curve * 0.14;
+          sy = curve * 0.07;
+          sz = -curve * 0.2;
+          sRot = -curve * 0.85;
+        }
+
+        this.group.position.set(this.basePos.x + bx + sx, this.basePos.y - by + sy, this.basePos.z + sz);
+        this.group.rotation.set(sRot, 0, -sRot * 0.35);
+      }
+    };
+
+    const Builder = {
+      targetOutline: null,
+      ghostMesh: null,
+      ghostMatOk: null,
+      ghostMatBad: null,
+      targeted: null,
+
+      init() {
+        const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.015, 1.015, 1.015));
+        this.targetOutline = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0xfde047 }));
+        this.targetOutline.visible = false;
+        World.scene.add(this.targetOutline);
+
+        this.ghostMatOk = new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.34, depthWrite: false });
+        this.ghostMatBad = new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.34, depthWrite: false });
+        this.ghostMesh = new THREE.Mesh(new THREE.BoxGeometry(0.99, 0.99, 0.99), this.ghostMatOk);
+        this.ghostMesh.visible = false;
+        World.scene.add(this.ghostMesh);
+      },
+
+      raycastDDA() {
+        const ox = Player.pos.x, oy = Player.pos.y + Player.eyeHeight, oz = Player.pos.z;
+        const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(Player.pitch, Player.yaw, 0, 'YXZ')).normalize();
+        const dx = dir.x, dy = dir.y, dz = dir.z;
+
+        let x = Math.floor(ox), y = Math.floor(oy), z = Math.floor(oz);
+        const stepX = dx >= 0 ? 1 : -1;
+        const stepY = dy >= 0 ? 1 : -1;
+        const stepZ = dz >= 0 ? 1 : -1;
+
+        const tDeltaX = dx !== 0 ? Math.abs(1 / dx) : 1e9;
+        const tDeltaY = dy !== 0 ? Math.abs(1 / dy) : 1e9;
+        const tDeltaZ = dz !== 0 ? Math.abs(1 / dz) : 1e9;
+
+        let tMaxX = dx !== 0 ? ((dx > 0 ? (x + 1 - ox) : (ox - x)) * tDeltaX) : 1e9;
+        let tMaxY = dy !== 0 ? ((dy > 0 ? (y + 1 - oy) : (oy - y)) * tDeltaY) : 1e9;
+        let tMaxZ = dz !== 0 ? ((dz > 0 ? (z + 1 - oz) : (oz - z)) * tDeltaZ) : 1e9;
+
+        let normal = [0, 1, 0];
+        let dist = 0;
+        const maxDist = 6.5;
+
+        for (let i = 0; i < 42; i++) {
+          if (tMaxX < tMaxY && tMaxX < tMaxZ) {
+            x += stepX; dist = tMaxX; tMaxX += tDeltaX; normal = [-stepX, 0, 0];
+          } else if (tMaxY < tMaxZ) {
+            y += stepY; dist = tMaxY; tMaxY += tDeltaY; normal = [0, -stepY, 0];
+          } else {
+            z += stepZ; dist = tMaxZ; tMaxZ += tDeltaZ; normal = [0, 0, -stepZ];
+          }
+          if (dist > maxDist) break;
+          const t = World.getBlock(x, y, z);
+          if (t && BLOCK_DEFS[t].solid) {
+            return { block: [x, y, z], normal, type: t };
+          }
+        }
+        return null;
+      },
+
+      canPlaceAt(tx, ty, tz) {
+        if (ty < 0 || ty > 29) return false;
+        if (World.getBlock(tx, ty, tz)) return false;
+        const type = HOTBAR_KEYS[Game.hotbarIdx];
+        if ((Game.inventory[type] || 0) <= 0) return false;
+        const r = Player.radius - 0.02;
+        const hitX = (tx + 1 > Player.pos.x - r) && (tx < Player.pos.x + r);
+        const hitY = (ty + 1 > Player.pos.y + 0.05) && (ty < Player.pos.y + Player.height);
+        const hitZ = (tz + 1 > Player.pos.z - r) && (tz < Player.pos.z + r);
+        return !(hitX && hitY && hitZ);
+      },
+
+      update() {
+        this.targeted = this.raycastDDA();
+        if (this.targeted && Game.mode === 'playing' && !UI.hasOpenModal()) {
+          const [bx, by, bz] = this.targeted.block;
+          const [nx, ny, nz] = this.targeted.normal;
+          const tx = bx + nx, ty = by + ny, tz = bz + nz;
+          this.targetOutline.position.set(bx + 0.5, by + 0.5, bz + 0.5);
+          this.targetOutline.visible = true;
+
+          if (Settings.data.ghostPreview) {
+            this.ghostMesh.position.set(tx + 0.5, ty + 0.5, tz + 0.5);
+            this.ghostMesh.material = this.canPlaceAt(tx, ty, tz) ? this.ghostMatOk : this.ghostMatBad;
+            this.ghostMesh.visible = true;
+          } else {
+            this.ghostMesh.visible = false;
+          }
+        } else {
+          this.targetOutline.visible = false;
+          this.ghostMesh.visible = false;
+        }
+      },
+
+      breakTargeted() {
+        if (!this.targeted) return;
+        const [bx, by, bz] = this.targeted.block;
+        const t = this.targeted.type;
+        Viewmodel.triggerSwing();
+        if (by <= -1 || t === 'temple' || t === 'bridge') {
+          AudioFX.playError();
+          UI.toast('Blok fondasi / struktur kuno tidak bisa dihancurkan!');
+          return;
+        }
+        AudioFX.playBreak();
+        World.setBlock(bx, by, bz, null, true);
+        World.rebuildDirtyMeshes();
+        World.spawnBreakParticles(bx, by, bz, BLOCK_DEFS[t].color, 10);
+        Progress.data.blockDiffs[World.key(bx, by, bz)] = null;
+        const drop = (t === 'log') ? 'planks' : t;
+        if (HOTBAR_KEYS.includes(drop)) {
+          Game.inventory[drop] = (Game.inventory[drop] || 0) + 1;
+          UI.renderHotbar();
+        }
+        SaveSystem.saveDebounced();
+      },
+
+      placeTargeted() {
+        if (!this.targeted) return;
+        const [bx, by, bz] = this.targeted.block;
+        const [nx, ny, nz] = this.targeted.normal;
+        const tx = bx + nx, ty = by + ny, tz = bz + nz;
+        const type = HOTBAR_KEYS[Game.hotbarIdx];
+        if ((Game.inventory[type] || 0) <= 0) {
+          AudioFX.playError();
+          UI.toast('Stok blok ini habis! Buka Tas [E] untuk isi ulang atau pilih slot lain.');
+          return;
+        }
+        if (!this.canPlaceAt(tx, ty, tz)) {
+          AudioFX.playError();
+          UI.toast('Mundur sedikit agar blok tidak menimpa tubuhmu!');
+          return;
+        }
+        Viewmodel.triggerSwing();
+        AudioFX.playPlace();
+        World.setBlock(tx, ty, tz, type, true);
+        World.rebuildDirtyMeshes();
+        World.spawnBreakParticles(tx, ty, tz, BLOCK_DEFS[type].color, 4);
+        Progress.data.blockDiffs[World.key(tx, ty, tz)] = type;
+        Game.inventory[type]--;
+        UI.renderHotbar();
+        SaveSystem.saveDebounced();
+      }
+    };
+
+    const Compass = {
+      pois: [
+        { label: '◆ Desa', pos: [0.5, -1.5], col: '#4ade80' },
+        { label: '◆ Canyon', pos: [26, 0.5], col: '#f59e0b' },
+        { label: '◆ Salju', pos: [0.5, -28], col: '#93c5fd' },
+        { label: '✦ SkyPad', pos: [0.5, 13.5], col: '#c084fc' },
+        { label: '⚔ Boss', pos: [0.5, 52.5], col: '#f43f5e' }
+      ],
+      cardinals: [
+        { label: 'U', deg: 0 },
+        { label: 'TL', deg: 45 },
+        { label: 'T', deg: 90 },
+        { label: 'TG', deg: 135 },
+        { label: 'S', deg: 180 },
+        { label: 'BD', deg: 225 },
+        { label: 'B', deg: 270 },
+        { label: 'BL', deg: 315 }
+      ],
+
+      update() {
+        const track = document.getElementById('compass-track');
+        if (!track) return;
+        let heading = ((-Player.yaw * 180 / Math.PI) % 360 + 360) % 360;
+        const fovDeg = 130;
+        const normDiff = (a, b) => ((a - b + 540) % 360) - 180;
+
+        let html = '<div class="compass-center-tick"></div>';
+        this.cardinals.forEach(c => {
+          const diff = normDiff(c.deg, heading);
+          if (Math.abs(diff) <= fovDeg / 2) {
+            const pct = 50 + (diff / fovDeg) * 100;
+            const isMain = c.label.length === 1;
+            html += `<span class="compass-marker ${isMain ? 'cardinal' : ''}" style="left:${pct.toFixed(1)}%;">${c.label}</span>`;
+          }
+        });
+
+        let nearestTxt = '';
+        let bestD = 999;
+        this.pois.forEach(p => {
+          if (p.label === '⚔ Boss' && Player.pos.y < 9) return;
+          const dx = p.pos[0] - Player.pos.x;
+          const dz = p.pos[1] - Player.pos.z;
+          const dist = Math.round(Math.hypot(dx, dz));
+          const poiDeg = ((Math.atan2(dx, -dz) * 180 / Math.PI) + 360) % 360;
+          const diff = normDiff(poiDeg, heading);
+          if (dist < bestD) { bestD = dist; nearestTxt = `${p.label} (${dist} blok)`; }
+          if (Math.abs(diff) <= fovDeg / 2 && dist > 4) {
+            const pct = 50 + (diff / fovDeg) * 100;
+            html += `<span class="compass-marker poi" style="left:${pct.toFixed(1)}%;color:${p.col};">${p.label}</span>`;
+          }
+        });
+
+        track.innerHTML = html;
+        const dirNames = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+        const dirWord = dirNames[Math.round(heading / 45) % 8];
+        document.getElementById('compass-nearest').textContent = `Arah: ${dirWord} (${Math.round(heading)}°) • Terdekat: ${nearestTxt}`;
+      }
+    };
+
+    /* =========================================================================
+       5. PLAYER PHYSICS & CAMERA (ROCK-SOLID NO-ROLL CAMERA + MOBILE + AUDIO)
        ========================================================================= */
     const Player = {
       pos: new THREE.Vector3(0.5, 2.2, 4.2),
       vel: new THREE.Vector3(0, 0, 0),
-      yaw: 0,       // 0 = looking straight North (-Z) at village fountain & Pak Bima
+      yaw: 0,
       pitch: -0.05,
       onGround: false,
       thirdPerson: false,
@@ -1365,38 +2744,71 @@
       height: 1.72,
       eyeHeight: 1.56,
       bobTime: 0,
+      stepTimer: 0,
       keys: {},
+      joyVec: { x: 0, y: 0 },
       pointerLocked: false,
       draggingLook: false,
+      dragMoved: false,
       lastMouse: { x: 0, y: 0 },
 
       initControls() {
         const canvas = document.getElementById('game-canvas');
+        const unlockAudio = () => AudioFX.ensure();
+        window.addEventListener('pointerdown', unlockAudio, { once: true });
+        window.addEventListener('keydown', unlockAudio, { once: true });
 
         window.addEventListener('keydown', (e) => {
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
           if (e.code === 'Escape') {
             if (UI.hasOpenModal()) UI.closeAllModals();
             else if (Game.mode === 'playing') Game.pauseGame();
             return;
           }
-          if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          if (typing || Game.mode !== 'playing' || UI.hasOpenModal()) return;
           this.keys[e.code] = true;
           if (e.code === 'Space') e.preventDefault();
+          if (e.code === 'KeyF') { e.preventDefault(); Interact.triggerCurrent(); }
+          if (e.code === 'KeyJ') { e.preventDefault(); Journal.open(0); }
+          if (e.code === 'KeyG') { e.preventDefault(); VectorLab.open(); }
+          if (e.code === 'KeyE') { e.preventDefault(); UI.openInventory(); }
+          if (e.code === 'KeyQ') { e.preventDefault(); Builder.placeTargeted(); }
           if (e.code === 'KeyT') { e.preventDefault(); UI.openTravel(); }
           if (e.code === 'KeyV') { e.preventDefault(); this.toggleCameraMode(); }
+          if (e.code.startsWith('Digit')) {
+            const n = parseInt(e.code.replace('Digit', ''), 10);
+            if (n >= 1 && n <= HOTBAR_KEYS.length) Game.selectHotbar(n - 1);
+          }
         });
 
         window.addEventListener('keyup', (e) => { this.keys[e.code] = false; });
 
         canvas.addEventListener('mousedown', (e) => {
+          AudioFX.ensure();
           if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
-          if (!this.pointerLocked && e.button === 0) {
-            if (canvas.requestPointerLock) { try { canvas.requestPointerLock(); } catch (err) {} }
-            this.draggingLook = true;
-            this.lastMouse = { x: e.clientX, y: e.clientY };
+          if (e.button === 2) {
+            e.preventDefault();
+            Builder.placeTargeted();
+            return;
+          }
+          if (e.button === 0) {
+            if (this.pointerLocked) {
+              Builder.breakTargeted();
+            } else {
+              if (canvas.requestPointerLock) { try { canvas.requestPointerLock(); } catch (err) {} }
+              this.draggingLook = true;
+              this.dragMoved = false;
+              this.lastMouse = { x: e.clientX, y: e.clientY };
+            }
           }
         });
-        window.addEventListener('mouseup', () => { this.draggingLook = false; });
+        window.addEventListener('mouseup', (e) => {
+          if (this.draggingLook && !this.dragMoved && !this.pointerLocked && e.button === 0 && Game.mode === 'playing' && !UI.hasOpenModal()) {
+            Builder.breakTargeted();
+          }
+          this.draggingLook = false;
+        });
         canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
         document.addEventListener('pointerlockchange', () => {
@@ -1413,14 +2825,76 @@
           } else if (this.draggingLook) {
             const dx = e.clientX - this.lastMouse.x;
             const dy = e.clientY - this.lastMouse.y;
+            if (Math.hypot(dx, dy) > 3) this.dragMoved = true;
             this.lastMouse = { x: e.clientX, y: e.clientY };
             this.yaw -= dx * sens * 1.4;
             this.pitch = Math.max(-1.42, Math.min(1.42, this.pitch - dy * sens * 1.4));
           }
         });
+
+        window.addEventListener('wheel', (e) => {
+          if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          const dir = e.deltaY > 0 ? 1 : -1;
+          Game.selectHotbar((Game.hotbarIdx + dir + HOTBAR_KEYS.length) % HOTBAR_KEYS.length);
+        }, { passive: true });
+
+        this.initMobileControls();
+      },
+
+      initMobileControls() {
+        const zone = document.getElementById('joy-zone');
+        const knob = document.getElementById('joy-knob');
+        let active = false;
+        const moveJoy = (t) => {
+          const r = zone.getBoundingClientRect();
+          let dx = t.clientX - (r.left + r.width / 2);
+          let dy = t.clientY - (r.top + r.height / 2);
+          const maxR = 36, d = Math.hypot(dx, dy);
+          if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+          knob.style.transform = `translate(${dx}px, ${dy}px)`;
+          this.joyVec.x = dx / maxR;
+          this.joyVec.y = dy / maxR;
+        };
+        zone.addEventListener('touchstart', (e) => { AudioFX.ensure(); active = true; moveJoy(e.touches[0]); }, { passive: true });
+        zone.addEventListener('touchmove', (e) => { if (active) moveJoy(e.touches[0]); }, { passive: true });
+        const stopJoy = () => { active = false; this.joyVec.x = 0; this.joyVec.y = 0; knob.style.transform = 'translate(0,0)'; };
+        zone.addEventListener('touchend', stopJoy);
+        zone.addEventListener('touchcancel', stopJoy);
+
+        const canvas = document.getElementById('game-canvas');
+        let tid = null, lx = 0, ly = 0;
+        canvas.addEventListener('touchstart', (e) => {
+          if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          for (const t of e.changedTouches) {
+            if (t.clientX > window.innerWidth * 0.35 && tid === null) { tid = t.identifier; lx = t.clientX; ly = t.clientY; }
+          }
+        }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => {
+          if (tid === null) return;
+          for (const t of e.changedTouches) {
+            if (t.identifier === tid) {
+              const s = Settings.data.sensitivity * 0.0012;
+              this.yaw -= (t.clientX - lx) * s;
+              this.pitch = Math.max(-1.4, Math.min(1.4, this.pitch - (t.clientY - ly) * s));
+              lx = t.clientX; ly = t.clientY;
+            }
+          }
+        }, { passive: true });
+        const endT = (e) => { for (const t of e.changedTouches) if (t.identifier === tid) tid = null; };
+        canvas.addEventListener('touchend', endT);
+        canvas.addEventListener('touchcancel', endT);
+
+        document.getElementById('mob-jump').addEventListener('touchstart', (e) => { e.preventDefault(); this.keys.Space = true; });
+        document.getElementById('mob-jump').addEventListener('touchend', () => { this.keys.Space = false; });
+        document.getElementById('mob-interact').addEventListener('click', () => Interact.triggerCurrent());
+        document.getElementById('mob-inv').addEventListener('click', () => UI.openInventory());
+        document.getElementById('mob-break').addEventListener('click', () => Builder.breakTargeted());
+        document.getElementById('mob-place').addEventListener('click', () => Builder.placeTargeted());
+        document.getElementById('mob-journal').addEventListener('click', () => Journal.open(0));
       },
 
       toggleCameraMode() {
+        AudioFX.playClick();
         this.thirdPerson = !this.thirdPerson;
         if (World.playerAvatar) World.playerAvatar.visible = this.thirdPerson;
         const btn = document.getElementById('set-cam-btn');
@@ -1454,6 +2928,8 @@
         if (this.keys.KeyS || this.keys.ArrowDown) forward -= 1;
         if (this.keys.KeyD || this.keys.ArrowRight) strafe += 1;
         if (this.keys.KeyA || this.keys.ArrowLeft) strafe -= 1;
+        forward -= this.joyVec.y;
+        strafe += this.joyVec.x;
         const len = Math.hypot(forward, strafe);
         if (len > 1) { forward /= len; strafe /= len; }
 
@@ -1466,6 +2942,7 @@
         if (this.keys.Space && this.onGround) {
           this.vel.y = 8.6;
           this.onGround = false;
+          AudioFX.tone(240, 0.08, 'sine', 0.14, 380);
         }
         this.vel.y = Math.max(-22, this.vel.y - 23.0 * dt);
 
@@ -1487,7 +2964,6 @@
           this.vel.y = 0;
         }
 
-        // Fall rescue
         if (this.pos.y < -8) {
           if (this.pos.z >= 18) this.teleport(0.5, 14.5, 25.5, Math.PI);
           else if (this.pos.x >= 17) this.teleport(21.5, 2.2, 0.5, -Math.PI / 2);
@@ -1500,7 +2976,18 @@
         this.bobTime = moving ? this.bobTime + dt * (sprint ? 13 : 9.5) : 0;
         const bob = moving ? Math.sin(this.bobTime) * 0.05 : 0;
 
-        // ALWAYS zero roll (z = 0) so camera is NEVER sideways!
+        // Material-aware footsteps
+        if (moving) {
+          this.stepTimer -= dt;
+          if (this.stepTimer <= 0) {
+            const under = World.getBlock(this.pos.x, this.pos.y - 0.3, this.pos.z) || 'grass';
+            AudioFX.playFootstep(under);
+            this.stepTimer = sprint ? 0.28 : 0.42;
+          }
+        } else {
+          this.stepTimer = 0.08;
+        }
+
         World.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
 
         if (this.thirdPerson) {
@@ -1516,11 +3003,15 @@
           World.camera.position.set(this.pos.x, this.pos.y + this.eyeHeight + bob, this.pos.z);
         }
 
-        // Keep sun shadow frustum centered near player for crisp shadows in every region!
+        Viewmodel.update(dt, moving, sprint);
+        Builder.update();
+        Compass.update();
+        Interact.update();
+        Interact.checkCrystals();
+
         World.sunLight.position.set(this.pos.x + 28, this.pos.y + 48, this.pos.z + 20);
         World.sunLight.target.position.set(this.pos.x, this.pos.y, this.pos.z);
 
-        // HUD Coords & Biome
         document.getElementById('hud-coords').textContent = `X: ${Math.floor(this.pos.x)}   Y: ${Math.floor(this.pos.y)}   Z: ${Math.floor(this.pos.z)}`;
         const reg = World.getRegionName(this.pos.x, this.pos.y, this.pos.z);
         if (Game.currentRegion !== reg) {
@@ -1533,7 +3024,1462 @@
     };
 
     /* =========================================================================
-       5. UI & GAME LOOP CONTROLLER
+       6. PROGRESS, BADGES & SAVE SYSTEM (PHASE 5)
+       ========================================================================= */
+    const BADGE_DEFS = [
+      { id: 'first_steps',         name: 'First Steps',         icon: '🌱', desc: 'Memulai petualangan & berbicara dengan Pak Bima di Greenfield.' },
+      { id: 'crystal_explorer',    name: 'Crystal Explorer',    icon: '💎', desc: 'Mengumpulkan seluruh 8 Kristal Vektor di 4 wilayah.' },
+      { id: 'vector_apprentice',   name: 'Vector Apprentice',   icon: '📐', desc: 'Menyelesaikan ≥3 puzzle vektor 3D & ≥6 jawaban benar Evaluasi.' },
+      { id: 'geometry_master',     name: 'Geometry Master',     icon: '👑', desc: 'Menyelesaikan 5/5 puzzle 3D & ≥10/12 jawaban benar Evaluasi.' },
+      { id: 'dimensional_pioneer', name: 'Dimensional Pioneer', icon: '🌌', desc: 'Mengalahkan The Dimensional Guardian & membuka Portal Dimensi.' }
+    ];
+
+    const Progress = {
+      data: null,
+      defaultData() {
+        return {
+          talkedNPCs: [],
+          solvedPuzzles: [],
+          crystals: [],
+          quizResults: {},
+          bossStages: [],
+          bossDefeated: false,
+          xp: 0,
+          badges: [],
+          blockDiffs: {},
+          reflection: {
+            studentName: '',
+            q1: '', q2: '', q3: '', q4: '', q5: '',
+            confidence: '',
+            submitted: false
+          }
+        };
+      },
+      init() {
+        this.data = this.defaultData();
+      },
+      getCoreCount() {
+        let c = 0;
+        if (this.data.solvedPuzzles.includes('p2')) c++;
+        if (this.data.solvedPuzzles.includes('p3')) c++;
+        if (this.data.solvedPuzzles.includes('p5')) c++;
+        return c;
+      },
+      getCorrectQuizCount() {
+        return Object.values(this.data.quizResults || {}).filter(r => r && r.correct).length;
+      },
+      addXP(amount) {
+        this.data.xp = (this.data.xp || 0) + amount;
+        this.evaluateBadges();
+        UI.updateHUD();
+      },
+      unlockBadge(id) {
+        if (!this.data.badges.includes(id)) {
+          this.data.badges.push(id);
+          const def = BADGE_DEFS.find(b => b.id === id);
+          if (def) {
+            AudioFX.playFanfare();
+            UI.toast(`🏅 Lencana Terbuka: ${def.icon} ${def.name}!`);
+          }
+        }
+      },
+      evaluateBadges() {
+        if (this.data.talkedNPCs.includes('bima')) this.unlockBadge('first_steps');
+        if (this.data.crystals.length >= 8) this.unlockBadge('crystal_explorer');
+        const pCount = this.data.solvedPuzzles.length;
+        const qOk = this.getCorrectQuizCount();
+        if (pCount >= 3 && qOk >= 6) this.unlockBadge('vector_apprentice');
+        if (pCount >= 5 && qOk >= 10) this.unlockBadge('geometry_master');
+        if (this.data.bossDefeated) this.unlockBadge('dimensional_pioneer');
+      },
+      getActiveQuestText() {
+        const d = this.data;
+        if (!d.talkedNPCs.includes('bima')) return 'Temui Pak Bima di dekat air mancur Greenfield [F].';
+        if (!d.solvedPuzzles.includes('p1')) return 'Pergi ke Timur (Crystal Canyon) & selesaikan Puzzle 01 Jembatan.';
+        if (!d.solvedPuzzles.includes('p2')) return 'Seberangi jembatan Canyon & selesaikan Puzzle 02 (Vector Core 1).';
+        if (!d.solvedPuzzles.includes('p3')) return 'Jelajahi Utara (Frostbound Peak) & selesaikan Puzzle 03 (Vector Core 2).';
+        if (this.getCoreCount() >= 2 && !d.solvedPuzzles.includes('p4')) return 'Aktifkan Portal Sky Temple (Selatan Desa) & selesaikan Puzzle 04 Sudut.';
+        if (!d.solvedPuzzles.includes('p5')) return 'Selesaikan Puzzle 05 Proyeksi di Sky Temple untuk Vector Core 3.';
+        if (!d.bossDefeated) return 'Hadapi The Dimensional Guardian (3 Vector Core siap!) di puncak Sky Temple.';
+        if (!d.reflection.submitted) return 'Masuki Portal Dimensi di belakang Boss [F] untuk Refleksi & Sertifikat PNG!';
+        return 'Semua misi utama tuntas! Selesaikan 12 Evaluasi & 8 Kristal atau unduh Laporan PNG.';
+      }
+    };
+
+    const SaveSystem = {
+      _timer: null,
+      _resetArm: {},
+
+      hasSave() {
+        return !!SafeStore.get(SAVE_KEY);
+      },
+
+      saveDebounced() {
+        clearTimeout(this._timer);
+        this._timer = setTimeout(() => this.save(false), 700);
+      },
+
+      save(notify = false) {
+        const payload = {
+          v: 3,
+          savedAt: new Date().toISOString(),
+          player: {
+            x: Player.pos.x, y: Player.pos.y, z: Player.pos.z,
+            yaw: Player.yaw, region: Game.currentRegion
+          },
+          hotbarIdx: Game.hotbarIdx,
+          inventory: Game.inventory,
+          progress: Progress.data
+        };
+        SafeStore.set(SAVE_KEY, JSON.stringify(payload));
+        UI.refreshMenuSaveBanner();
+        if (notify) {
+          AudioFX.playSuccess();
+          UI.toast('💾 Progres permainan berhasil disimpan!');
+        }
+      },
+
+      load() {
+        try {
+          const raw = SafeStore.get(SAVE_KEY);
+          if (!raw) return false;
+          const s = JSON.parse(raw);
+          if (!s || !s.progress) return false;
+          Progress.data = Object.assign(Progress.defaultData(), s.progress);
+          Progress.data.reflection = Object.assign(Progress.defaultData().reflection, s.progress.reflection || {});
+          Progress.data.blockDiffs = s.progress.blockDiffs || {};
+          Progress.data.quizResults = s.progress.quizResults || {};
+          if (s.inventory) Game.inventory = Object.assign({}, Game.defaultInventory(), s.inventory);
+          if (typeof s.hotbarIdx === 'number') Game.hotbarIdx = s.hotbarIdx;
+          if (s.player) {
+            Player.teleport(s.player.x, s.player.y, s.player.z, s.player.yaw || 0);
+            Game.currentRegion = s.player.region || World.getRegionName(s.player.x, s.player.y, s.player.z);
+          }
+          World.buildWorld();
+          World.rebuildAllMeshes();
+          World.syncWorldState();
+          Progress.evaluateBadges();
+          UI.renderHotbar();
+          UI.updateHUD();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      },
+
+      confirmReset(btnId) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        if (!this._resetArm[btnId]) {
+          this._resetArm[btnId] = true;
+          btn.dataset.orig = btn.textContent;
+          btn.textContent = '⚠ KLIK SEKALI LAGI UNTUK KONFIRMASI RESET!';
+          AudioFX.playClick();
+          setTimeout(() => {
+            if (this._resetArm[btnId]) {
+              this._resetArm[btnId] = false;
+              btn.textContent = btn.dataset.orig || '↺ Reset Game';
+            }
+          }, 4000);
+          return;
+        }
+        this._resetArm[btnId] = false;
+        btn.textContent = btn.dataset.orig || '↺ Reset Game';
+        this.resetAll();
+      },
+
+      resetAll() {
+        SafeStore.remove(SAVE_KEY);
+        Progress.init();
+        Game.inventory = Game.defaultInventory();
+        Game.hotbarIdx = 0;
+        Game.currentRegion = 'GREENFIELD';
+        World.buildWorld();
+        World.rebuildAllMeshes();
+        World.syncWorldState();
+        Player.teleport(0.5, 2.2, 4.2, 0);
+        UI.renderHotbar();
+        UI.updateHUD();
+        UI.refreshMenuSaveBanner();
+        AudioFX.playSuccess();
+        UI.toast('Data permainan berhasil direset ke awal!');
+        if (Game.mode !== 'menu') Game.returnToMenu();
+      }
+    };
+
+    /* =========================================================================
+       7. PROXIMITY INTERACTION SYSTEM & 8 FLOATING VECTOR CRYSTALS (PHASE 3)
+       ========================================================================= */
+    const Interact = {
+      current: null,
+      items: [
+        { id: 'bima',        label: 'Bicara dengan Pak Bima',              pos: [3.5, 1.8, -3.5],  range: 4.3, fn: () => Quests.openNPC('bima') },
+        { id: 'lyra',        label: 'Bicara dengan Lyra',                  pos: [21.5, 1.8, -3.5], range: 4.3, fn: () => Quests.openNPC('lyra') },
+        { id: 'rendra',      label: 'Bicara dengan Rendra',                pos: [-3.5, 1.8, -22.5],range: 4.3, fn: () => Quests.openNPC('rendra') },
+        { id: 'aethel',      label: 'Bicara dengan Penjaga Aethel',        pos: [-3.5, 13.8, 27.5],range: 4.3, fn: () => Quests.openNPC('aethel') },
+        { id: 'hololab',     label: 'Buka Lab Visualisasi Vektor 3D',      pos: [5.5, 1.8, 4.5],   range: 4.2, fn: () => VectorLab.open() },
+        { id: 'skypad',      label: 'Aktifkan Portal Sky Temple',          pos: [0.5, 2.2, 13.5],  range: 4.2, fn: () => Quests.activateSkyPortal() },
+        { id: 'p1',          label: 'Puzzle 01: The Displacement Bridge',  pos: [24.5, 1.8, 2.5],  range: 4.3, fn: () => Quests.openPuzzle('p1') },
+        { id: 'p2',          label: 'Puzzle 02: Crystal Alignment',        pos: [43.5, 2.8, -1.5], range: 4.3, fn: () => Quests.openPuzzle('p2') },
+        { id: 'p3',          label: 'Puzzle 03: The Divided Path',         pos: [3.5, 1.8, -27.5], range: 4.3, fn: () => Quests.openPuzzle('p3') },
+        { id: 'p4',          label: 'Puzzle 04: The Angle of Light',       pos: [6.5, 13.8, 30.5], range: 4.3, fn: () => Quests.openPuzzle('p4') },
+        { id: 'p5',          label: 'Puzzle 05: The Crystal Projection',   pos: [-5.5, 13.8, 41.5],range: 4.3, fn: () => Quests.openPuzzle('p5') },
+        { id: 'cp_green',    label: 'Evaluasi Wilayah: Greenfield (3 PG)', pos: [-3.5, 1.8, -5.5], range: 4.3, fn: () => Assessments.openRegion('greenfield') },
+        { id: 'cp_canyon',   label: 'Evaluasi Wilayah: Crystal Canyon',    pos: [46.5, 2.8, 4.5],  range: 4.3, fn: () => Assessments.openRegion('canyon') },
+        { id: 'cp_frost',    label: 'Evaluasi Wilayah: Frostbound Peak',   pos: [0.5, 3.8, -44.5], range: 4.3, fn: () => Assessments.openRegion('frost') },
+        { id: 'cp_sky',      label: 'Evaluasi Wilayah: Sky Temple',        pos: [6.5, 13.8, 41.5], range: 4.3, fn: () => Assessments.openRegion('sky') },
+        { id: 'boss',        label: 'Tantang The Dimensional Guardian',    pos: [0.5, 15.0, 52.5], range: 7.2, fn: () => Assessments.openBoss() },
+        { id: 'finalportal', label: 'Masuki Portal Dimensi (Refleksi)',    pos: [0.5, 14.5, 56.2], range: 5.5, fn: () => Reflection.open(), cond: () => Progress.data.bossDefeated }
+      ],
+
+      update() {
+        let best = null, bestD = 999;
+        for (const it of this.items) {
+          if (it.cond && !it.cond()) continue;
+          const dx = Player.pos.x - it.pos[0];
+          const dy = (Player.pos.y + 1.0) - it.pos[1];
+          const dz = Player.pos.z - it.pos[2];
+          const d = Math.hypot(dx, dy, dz);
+          if (d <= it.range && d < bestD) { bestD = d; best = it; }
+        }
+        this.current = best;
+        const el = document.getElementById('interact-prompt');
+        if (best && Game.mode === 'playing' && !UI.hasOpenModal()) {
+          document.getElementById('interact-prompt-text').textContent = best.label;
+          el.classList.add('show');
+        } else {
+          el.classList.remove('show');
+        }
+      },
+
+      triggerCurrent() {
+        if (!this.current) return;
+        AudioFX.playClick();
+        this.current.fn();
+      },
+
+      checkCrystals() {
+        const meshes = World.crystalMeshes || {};
+        Object.keys(meshes).forEach(cid => {
+          if (Progress.data.crystals.includes(cid)) return;
+          const m = meshes[cid];
+          if (!m || !m.visible) return;
+          const d = Math.hypot(Player.pos.x - m.position.x, (Player.pos.y + 1.0) - m.position.y, Player.pos.z - m.position.z);
+          if (d <= 2.2) {
+            m.visible = false;
+            Progress.data.crystals.push(cid);
+            World.spawnBreakParticles(m.position.x - 0.5, m.position.y - 0.5, m.position.z - 0.5, '#22d3ee', 12);
+            AudioFX.playCrystal();
+            Progress.addXP(25);
+            UI.toast(`✦ Kristal Vektor ditemukan (${Progress.data.crystals.length}/8)! +25 XP`);
+            SaveSystem.saveDebounced();
+          }
+        });
+      }
+    };
+
+    /* =========================================================================
+       8. NPC DIALOGUES & 5 IN-WORLD 3D VECTOR PUZZLES (PHASE 3)
+       ========================================================================= */
+    const Quests = {
+      npcs: {
+        bima: {
+          name: 'Pak Bima',
+          role: 'Pemandu Desa Greenfield • Dasar-Dasar Vektor',
+          chapter: 0,
+          text: `
+            <p>Selamat datang di <strong>VECTORIA</strong>, Petualang! Dimensi kita retak karena <strong>The Dimensional Guardian</strong> di Sky Temple mengacaukan keseimbangan vektor ruang 3D.</p>
+            <p style="margin-top:8px;">Di Greenfield, perhatikan bahwa setiap blok dan langkahmu memiliki koordinat <strong>(x, y, z)</strong>. Vektor adalah besaran yang memiliki <strong>panjang (magnitudo)</strong> dan <strong>arah</strong>.</p>
+            <p style="margin-top:8px;">Tugasmu: jelajahi <strong>Crystal Canyon</strong> (Timur) dan <strong>Frostbound Peak</strong> (Utara) untuk mengumpulkan minimal <strong>2 Vector Core</strong> agar Portal Sky Temple di Selatan desa terbuka, lalu raih Core ke-3 di Sky Temple! Jangan lupa coba <strong>Lab Vektor 3D [G]</strong> dan kerjakan <strong>Evaluasi Greenfield</strong> di barat air mancur.</p>
+          `
+        },
+        lyra: {
+          name: 'Lyra',
+          role: 'Peneliti Kristal • Operasi Vektor & Perpindahan',
+          chapter: 1,
+          text: `
+            <p>Halo! Aku Lyra. Jembatan menuju sisi timur Crystal Canyon hancur akibat badai gravitasi vektor!</p>
+            <p style="margin-top:8px;">Untuk membangun kembali <strong>Jembatan Perpindahan (Puzzle 01)</strong>, ingat konsep penjumlahan posisi dan vektor perpindahan: jika titik awal <strong>A</strong> digeser oleh vektor <strong>v</strong>, maka posisi akhir <strong>B = A + v</strong>.</p>
+            <p style="margin-top:8px;">Setelah menyeberang, selaraskan kristal raksasa pada <strong>Puzzle 02</strong> menggunakan pengurangan vektor <strong>u = b − a</strong> untuk memperoleh <strong>Vector Core 1</strong>!</p>
+          `
+        },
+        rendra: {
+          name: 'Rendra',
+          role: 'Penjelajah Pegunungan • Perbandingan Vektor (Rasio)',
+          chapter: 1,
+          text: `
+            <p>Brrr... selamat datang di <strong>Frostbound Peak</strong>! Jurang es di depan memutus jalan menuju reruntuhan kuno tempat <strong>Evaluasi Frostbound</strong> berada.</p>
+            <p style="margin-top:8px;">Untuk mengaktifkan jembatan kristal pada <strong>Puzzle 03</strong>, kita perlu menempatkan titik penopang <strong>P</strong> yang membagi ruas garis <strong>AB</strong> dengan perbandingan internal <strong>m : n</strong> menggunakan rumus <strong>P = (m·B + n·A) / (m + n)</strong>.</p>
+            <p style="margin-top:8px;">Selesaikan Puzzle 03 untuk mendapatkan <strong>Vector Core 2</strong> dan membuka jalan menuju reruntuhan puncak!</p>
+          `
+        },
+        aethel: {
+          name: 'Penjaga Aethel',
+          role: 'Penjaga Kuil Langit • Sudut & Proyeksi Ortogonal',
+          chapter: 2,
+          text: `
+            <p>Luar biasa! Kamu berhasil mencapai <strong>The Sky Temple</strong>. Di sini, kekuatan kuno bekerja berdasarkan <strong>perkalian titik (dot product)</strong>, <strong>sudut antar vektor</strong>, dan <strong>proyeksi ortogonal</strong>.</p>
+            <p style="margin-top:8px;">Selaraskan dua berkas cahaya pada <strong>Puzzle 04</strong> dengan menghitung sudut θ melalui <strong>cos θ = (u · v) / (|u| |v|)</strong>. Lalu aktifkan laser proyeksi pada <strong>Puzzle 05</strong> untuk meraih <strong>Vector Core 3</strong>.</p>
+            <p style="margin-top:8px;">Dengan 3 Vector Core lengkap, hadapi <strong>The Dimensional Guardian</strong> di ujung kuil untuk memulihkan Portal Dimensi!</p>
+          `
+        }
+      },
+
+      openNPC(id) {
+        const npc = this.npcs[id];
+        if (!npc) return;
+        if (!Progress.data.talkedNPCs.includes(id)) {
+          Progress.data.talkedNPCs.push(id);
+          Progress.addXP(20);
+          SaveSystem.saveDebounced();
+        }
+        document.getElementById('dlg-title').textContent = npc.name;
+        document.getElementById('dlg-role').textContent = npc.role;
+        document.getElementById('dlg-body').innerHTML = npc.text;
+        document.getElementById('dlg-actions').innerHTML = `
+          <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(${npc.chapter})">📘 Buka Materi di Jurnal</button>
+          <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.open()">🧪 Coba di Lab 3D</button>
+          <button class="vbtn vbtn-sm vbtn-gold" onclick="UI.closeModal('modal-dialogue')">Siap, Mengerti!</button>
+        `;
+        UI.openModal('modal-dialogue');
+      },
+
+      activateSkyPortal() {
+        const cores = Progress.getCoreCount();
+        if (cores < 2) {
+          AudioFX.playError();
+          UI.toast(`Portal Sky Temple butuh 2 Vector Core! Saat ini: ${cores}/2 (Canyon & Frostbound).`);
+          return;
+        }
+        AudioFX.playFanfare();
+        Player.teleport(0.5, 14.5, 25.5, Math.PI);
+        UI.toast('✦ Portal Aktif! Selamat datang di THE SKY TEMPLE!');
+        SaveSystem.saveDebounced();
+      },
+
+      puzzles: {
+        p1: {
+          title: '⚡ Puzzle 01 — The Displacement Bridge (Crystal Canyon)',
+          region: 'CRYSTAL CANYON',
+          reward: 'Membangun Jembatan Vektor melintasi Ngarai + 60 XP',
+          prompt: `
+            <p>Titik pangkal jembatan berada di <strong>A = (2, 1, −3)</strong>. Untuk menghubungkan tepi barat ke tepi timur, berkas energi bergeser sebesar vektor perpindahan <strong>v = (5, 2, 4)</strong>.</p>
+            <div class="math-box">Diketahui: A = (2, 1, −3) dan v = (5, 2, 4)<br/>Tentukan koordinat titik tujuan <strong>B = A + v</strong>!</div>
+          `,
+          inputs: [
+            { id: 'p1x', label: 'Bx' }, { id: 'p1y', label: 'By' }, { id: 'p1z', label: 'Bz' }
+          ],
+          hint: 'Jumlahkan setiap komponen yang bersesuaian: B = (2+5, 1+2, −3+4).',
+          check() {
+            const ans = VecMath.add([2, 1, -3], [5, 2, 4]); // (7, 3, 1)
+            const got = [+$('p1x'), +$('p1y'), +$('p1z')];
+            return VecMath.eqVec(got, ans);
+          },
+          solution: 'B = A + v = (2 + 5, 1 + 2, −3 + 4) = <strong>(7, 3, 1)</strong>. Jembatan energi vektor aktif dan menghubungkan Crystal Canyon!',
+          onSolve() {
+            const coords = [];
+            for (let x = 26; x <= 32; x++) for (let z = -1; z <= 1; z++) coords.push([x, 0, z]);
+            World.animateBlocks(coords, 'bridge', 45);
+          }
+        },
+        p2: {
+          title: '💎 Puzzle 02 — Crystal Alignment (Crystal Canyon)',
+          region: 'CRYSTAL CANYON',
+          reward: 'Menyelaraskan Laser Kristal + VECTOR CORE 1 + 80 XP',
+          prompt: `
+            <p>Dua menara kristal memiliki vektor posisi <strong>a = (4, −1, 2)</strong> dan <strong>b = (1, 5, −4)</strong>.</p>
+            <div class="math-box">Tentukan vektor arah <strong>u = b − a</strong> dan panjangnya <strong>|u|</strong> untuk menyelaraskan kristal!</div>
+          `,
+          inputs: [
+            { id: 'p2x', label: 'ux' }, { id: 'p2y', label: 'uy' }, { id: 'p2z', label: 'uz' }, { id: 'p2m', label: '|u|' }
+          ],
+          hint: 'u = b − a = (1−4, 5−(−1), −4−2), lalu hitung |u| = √(ux² + uy² + uz²).',
+          check() {
+            const u = VecMath.sub([1, 5, -4], [4, -1, 2]); // (-3, 6, -6)
+            const m = VecMath.mag(u); // 9
+            const gotU = [+$('p2x'), +$('p2y'), +$('p2z')];
+            return VecMath.eqVec(gotU, u) && VecMath.eqNum(+$('p2m'), m);
+          },
+          solution: 'u = b − a = (1−4, 5+1, −4−2) = <strong>(−3, 6, −6)</strong>, dengan panjang |u| = √(9 + 36 + 36) = √81 = <strong>9</strong>. Kamu memperoleh <strong>Vector Core 1</strong>!',
+          onSolve() {
+            if (World.puzzleVisuals.p2Solved) World.puzzleVisuals.p2Solved.visible = true;
+            World.spawnBreakParticles(43, 4, -2, '#34d399', 16);
+          }
+        },
+        p3: {
+          title: '❄ Puzzle 03 — The Divided Path (Frostbound Peak)',
+          region: 'FROSTBOUND PEAK',
+          reward: 'Membangun Jembatan Es + VECTOR CORE 2 + 80 XP',
+          prompt: `
+            <p>Ruas garis penopang jurang es menghubungkan titik <strong>A(1, 2, 4)</strong> dan <strong>B(7, 8, −2)</strong>. Titik pilar <strong>P</strong> membagi ruas garis AB di dalam dengan perbandingan <strong>AP : PB = 1 : 2</strong>.</p>
+            <div class="math-box">Gunakan rumus pembagian internal: P = (m·B + n·A) / (m + n) dengan m = 1, n = 2.<br/>Tentukan koordinat <strong>P(x, y, z)</strong>!</div>
+          `,
+          inputs: [
+            { id: 'p3x', label: 'Px' }, { id: 'p3y', label: 'Py' }, { id: 'p3z', label: 'Pz' }
+          ],
+          hint: 'P = (1·(7, 8, −2) + 2·(1, 2, 4)) / 3 = (9, 12, 6) / 3.',
+          check() {
+            const p = VecMath.sectionInternal([1, 2, 4], [7, 8, -2], 1, 2); // (3, 4, 2)
+            const got = [+$('p3x'), +$('p3y'), +$('p3z')];
+            return VecMath.eqVec(got, p);
+          },
+          solution: 'P = (1·B + 2·A) / (1 + 2) = ((7+2)/3, (8+4)/3, (−2+8)/3) = <strong>(3, 4, 2)</strong>. Jembatan Frostbound aktif & kamu memperoleh <strong>Vector Core 2</strong>!',
+          onSolve() {
+            const coords = [];
+            for (let z = -35; z <= -30; z++) for (let x = -2; x <= 2; x++) coords.push([x, 0, z]);
+            World.animateBlocks(coords, 'bridge', 35);
+          }
+        },
+        p4: {
+          title: '☀ Puzzle 04 — The Angle of Light (The Sky Temple)',
+          region: 'THE SKY TEMPLE',
+          reward: 'Menyelaraskan 2 Berkas Cahaya 3D Kuil + 80 XP',
+          prompt: `
+            <p>Dua prisma cahaya di Sky Temple memancarkan berkas searah vektor <strong>u = (1, 1, 0)</strong> dan <strong>v = (0, 1, 1)</strong>.</p>
+            <div class="math-box">Hitung besar sudut <strong>θ (dalam derajat)</strong> antara vektor u dan v menggunakan cos θ = (u · v) / (|u| |v|)!</div>
+          `,
+          inputs: [
+            { id: 'p4deg', label: 'Sudut θ (derajat)' }
+          ],
+          hint: 'u · v = 1(0) + 1(1) + 0(1) = 1. |u| = √2 dan |v| = √2, sehingga cos θ = 1/2.',
+          check() {
+            const deg = VecMath.angleDeg([1, 1, 0], [0, 1, 1]); // 60
+            return VecMath.eqNum(+$('p4deg'), deg, 0.2);
+          },
+          solution: 'u · v = 1, |u| = √2, |v| = √2 ⇒ cos θ = 1 / (√2 · √2) = 1/2 ⇒ <strong>θ = 60°</strong>. Berkas cahaya kuil kini selaras sempurna!',
+          onSolve() {
+            if (World.puzzleVisuals.p4Raw) World.puzzleVisuals.p4Raw.visible = false;
+            if (World.puzzleVisuals.p4Aligned) World.puzzleVisuals.p4Aligned.visible = true;
+            World.spawnBreakParticles(0.5, 16, 30.5, '#fde047', 16);
+          }
+        },
+        p5: {
+          title: '✦ Puzzle 05 — The Crystal Projection (The Sky Temple)',
+          region: 'THE SKY TEMPLE',
+          reward: 'Menembakkan Laser Proyeksi 3D + VECTOR CORE 3 + 100 XP',
+          prompt: `
+            <p>Sinar kristal <strong>a = (4, 5, 0)</strong> diproyeksikan secara ortogonal ke arah vektor rel kuil <strong>b = (2, 2, 1)</strong>.</p>
+            <div class="math-box">Tentukan <strong>proyeksi skalar comp<sub>b</sub>(a)</strong> dan <strong>proyeksi vektor proj<sub>b</sub>(a) = (px, py, pz)</strong>!</div>
+          `,
+          inputs: [
+            { id: 'p5c', label: 'comp_b(a)' }, { id: 'p5x', label: 'proj x' }, { id: 'p5y', label: 'proj y' }, { id: 'p5z', label: 'proj z' }
+          ],
+          hint: 'a · b = 4(2)+5(2)+0(1) = 18 dan |b| = √(4+4+1) = 3. Maka comp = 18/3 = 6 dan proj = (18/9)·b = 2·b.',
+          check() {
+            const c = VecMath.scalarProj([4, 5, 0], [2, 2, 1]); // 6
+            const v = VecMath.vectorProj([4, 5, 0], [2, 2, 1]); // (4, 4, 2)
+            return VecMath.eqNum(+$('p5c'), c) && VecMath.eqVec([+$('p5x'), +$('p5y'), +$('p5z')], v);
+          },
+          solution: 'a · b = 18, |b| = 3 ⇒ comp<sub>b</sub>(a) = 18/3 = <strong>6</strong>, dan proj<sub>b</sub>(a) = (18/3²)(2,2,1) = 2(2,2,1) = <strong>(4, 4, 2)</strong>. Laser proyeksi aktif & kamu meraih <strong>Vector Core 3</strong>!',
+          onSolve() {
+            if (World.puzzleVisuals.p5Solved) World.puzzleVisuals.p5Solved.visible = true;
+            World.spawnBreakParticles(-5.5, 16, 41.5, '#c084fc', 18);
+          }
+        }
+      },
+
+      openPuzzle(pid) {
+        const p = this.puzzles[pid];
+        if (!p) return;
+        const solved = Progress.data.solvedPuzzles.includes(pid);
+        document.getElementById('puz-title').textContent = p.title;
+        document.getElementById('puz-body').innerHTML = `
+          <div class="subcard">
+            <div style="font-size:12px;color:#fde68a;font-weight:700;margin-bottom:6px;">✦ Hadiah: ${p.reward}</div>
+            ${p.prompt}
+          </div>
+          ${solved ? `
+            <div class="explain-box">
+              <strong>✓ PUZZLE SUDAH DISELESAIKAN!</strong><br/>${p.solution}
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+              <button class="vbtn vbtn-gold" onclick="UI.closeModal('modal-puzzle')">Tutup</button>
+            </div>
+          ` : `
+            <div class="vec-input-row">
+              ${p.inputs.map(inp => `
+                <div class="vec-field">
+                  <label>${inp.label}</label>
+                  <input id="${inp.id}" type="number" step="any" class="vec-input" placeholder="?" />
+                </div>
+              `).join('')}
+            </div>
+            <div id="puz-feedback"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="vbtn vbtn-sm" onclick="Quests.showHint('${pid}')">💡 Petunjuk</button>
+                <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(${pid === 'p4' || pid === 'p5' ? 2 : 1})">📘 Jurnal</button>
+              </div>
+              <button class="vbtn vbtn-gold" onclick="Quests.submitPuzzle('${pid}')">✓ Aktifkan Mekanisme</button>
+            </div>
+          `}
+        `;
+        UI.openModal('modal-puzzle');
+      },
+
+      showHint(pid) {
+        AudioFX.playClick();
+        const p = this.puzzles[pid];
+        document.getElementById('puz-feedback').innerHTML = `<div class="subcard" style="margin-top:8px;border-color:#fde047;"><strong>💡 Petunjuk:</strong> ${p.hint}</div>`;
+      },
+
+      submitPuzzle(pid) {
+        const p = this.puzzles[pid];
+        if (!p) return;
+        const missing = p.inputs.some(inp => document.getElementById(inp.id).value.trim() === '');
+        if (missing) {
+          AudioFX.playError();
+          document.getElementById('puz-feedback').innerHTML = `<div class="explain-box wrong-box">Isi semua kotak jawaban angka terlebih dahulu!</div>`;
+          return;
+        }
+        if (p.check()) {
+          if (!Progress.data.solvedPuzzles.includes(pid)) {
+            Progress.data.solvedPuzzles.push(pid);
+            Progress.addXP(pid === 'p5' ? 100 : (pid === 'p1' ? 60 : 80));
+            p.onSolve();
+            SaveSystem.save(false);
+          }
+          AudioFX.playFanfare();
+          UI.updateHUD();
+          this.openPuzzle(pid);
+          UI.toast(`✦ ${p.title.split('—')[0].trim()} berhasil dipecahkan!`);
+        } else {
+          AudioFX.playError();
+          document.getElementById('puz-feedback').innerHTML = `<div class="explain-box wrong-box"><strong>Belum tepat!</strong> Periksa kembali perhitungan komponen vektor atau tanda negatifnya. Klik <em>Petunjuk</em> jika butuh bantuan.</div>`;
+        }
+      }
+    };
+
+    function $(id) { return document.getElementById(id) ? document.getElementById(id).value : ''; }
+
+    /* =========================================================================
+       9. INTERACTIVE 3D VECTOR VISUALIZER LAB (PHASE 3)
+       ========================================================================= */
+    const VectorLab = {
+      inited: false,
+      mode: 'add',
+      scene: null,
+      camera: null,
+      renderer: null,
+      dynGroup: null,
+      theta: 0.72,
+      phi: 0.52,
+      radius: 11.5,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      rafId: null,
+
+      open() {
+        AudioFX.playClick();
+        UI.openModal('modal-lab');
+        if (!this.inited) this.initThree();
+        this.resize();
+        this.updateFromInputs();
+        this.startLoop();
+      },
+
+      close() {
+        if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+        UI.closeModal('modal-lab');
+      },
+
+      initThree() {
+        const canvas = document.getElementById('lab-canvas');
+        const wrap = document.getElementById('lab-canvas-wrap');
+        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.setClearColor(0x070d1a);
+
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(50, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+        this.scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+
+        const grid = new THREE.GridHelper(12, 12, 0x334155, 0x1e293b);
+        this.scene.add(grid);
+        this.scene.add(new THREE.AxesHelper(6));
+
+        this.dynGroup = new THREE.Group();
+        this.scene.add(this.dynGroup);
+
+        const onDown = (x, y) => { this.dragging = true; this.lastX = x; this.lastY = y; };
+        const onMove = (x, y) => {
+          if (!this.dragging) return;
+          this.theta -= (x - this.lastX) * 0.01;
+          this.phi = Math.max(0.12, Math.min(1.45, this.phi + (y - this.lastY) * 0.01));
+          this.lastX = x; this.lastY = y;
+        };
+        const onUp = () => { this.dragging = false; };
+
+        wrap.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+        window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', onUp);
+        wrap.addEventListener('touchstart', e => { if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        wrap.addEventListener('touchmove', e => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        wrap.addEventListener('touchend', onUp);
+
+        this.inited = true;
+      },
+
+      resize() {
+        const wrap = document.getElementById('lab-canvas-wrap');
+        if (!this.renderer || !wrap || wrap.clientWidth < 10) return;
+        this.camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+      },
+
+      setMode(m) {
+        AudioFX.playClick();
+        this.mode = m;
+        ['add', 'sub', 'angle', 'proj'].forEach(k => {
+          const el = document.getElementById('lab-tab-' + k);
+          if (el) el.classList.toggle('active', k === m);
+        });
+        this.updateFromInputs();
+      },
+
+      updateFromInputs() {
+        const a = [+( $('lab-ax') || 0 ), +( $('lab-ay') || 0 ), +( $('lab-az') || 0 )];
+        const b = [+( $('lab-bx') || 0 ), +( $('lab-by') || 0 ), +( $('lab-bz') || 0 )];
+        if (!this.dynGroup) return;
+        while (this.dynGroup.children.length) this.dynGroup.remove(this.dynGroup.children[0]);
+
+        // Draw vector a (cyan) & vector b (gold)
+        this.dynGroup.add(World.createVectorArrow([0, 0, 0], a, 0x38bdf8, 0.08));
+        this.dynGroup.add(World.createVectorArrow([0, 0, 0], b, 0xf59e0b, 0.08));
+
+        let out = `|a| = ${VecMath.fmtNum(VecMath.mag(a))}  |  |b| = ${VecMath.fmtNum(VecMath.mag(b))}<br/>`;
+
+        if (this.mode === 'add') {
+          const sum = VecMath.add(a, b);
+          this.dynGroup.add(World.createVectorArrow([0, 0, 0], sum, 0x34d399, 0.1));
+          this.dynGroup.add(World.createDashedLine(a, sum, 0xc084fc));
+          this.dynGroup.add(World.createDashedLine(b, sum, 0xc084fc));
+          out += `<strong>a + b = ${VecMath.fmtVec(sum)}</strong><br/>|a + b| = ${VecMath.fmtNum(VecMath.mag(sum))}<br/><em>Aturan Jajargenjang: diagonal dari (0,0,0) ke ujung a+b.</em>`;
+        } else if (this.mode === 'sub') {
+          const diff = VecMath.sub(a, b);
+          const negB = VecMath.scale(b, -1);
+          this.dynGroup.add(World.createVectorArrow([0, 0, 0], diff, 0x34d399, 0.1));
+          this.dynGroup.add(World.createDashedLine([0, 0, 0], negB, 0xc084fc));
+          this.dynGroup.add(World.createDashedLine(a, diff, 0xc084fc));
+          out += `<strong>a − b = ${VecMath.fmtVec(diff)}</strong><br/>|a − b| = ${VecMath.fmtNum(VecMath.mag(diff))}<br/><em>Selisih vektor a − b = a + (−b).</em>`;
+        } else if (this.mode === 'angle') {
+          const dot = VecMath.dot(a, b);
+          const deg = VecMath.angleDeg(a, b);
+          // Draw angle arc between unit(a) and unit(b)
+          const ua = VecMath.unit(a), ub = VecMath.unit(b);
+          if (VecMath.mag(a) > 0.05 && VecMath.mag(b) > 0.05) {
+            const pts = [];
+            for (let i = 0; i <= 16; i++) {
+              const t = i / 16;
+              const v = [ua[0]*(1-t)+ub[0]*t, ua[1]*(1-t)+ub[1]*t, ua[2]*(1-t)+ub[2]*t];
+              const m = VecMath.mag(v) || 1;
+              pts.push(new THREE.Vector3(v[0]/m*1.6, v[1]/m*1.6, v[2]/m*1.6));
+            }
+            const arcGeo = new THREE.BufferGeometry().setFromPoints(pts);
+            this.dynGroup.add(new THREE.Line(arcGeo, new THREE.LineBasicMaterial({ color: 0x34d399 })));
+          }
+          const ortho = Math.abs(dot) < 1e-6 ? ' (Tegak Lurus / Ortogonal!)' : '';
+          out += `<strong>a · b = ${VecMath.fmtNum(dot)}</strong>${ortho}<br/><strong>Sudut θ = ${VecMath.fmtNum(deg)}°</strong><br/>cos θ = (a · b) / (|a| |b|)`;
+        } else if (this.mode === 'proj') {
+          const comp = VecMath.scalarProj(a, b);
+          const proj = VecMath.vectorProj(a, b);
+          this.dynGroup.add(World.createVectorArrow([0, 0, 0], proj, 0x34d399, 0.11));
+          this.dynGroup.add(World.createDashedLine(a, proj, 0xc084fc));
+          out += `<strong>comp<sub>b</sub>(a) = ${VecMath.fmtNum(comp)}</strong><br/><strong>proj<sub>b</sub>(a) = ${VecMath.fmtVec(proj)}</strong><br/><em>Garis putus-putus ungu tegak lurus terhadap vektor b.</em>`;
+        }
+        document.getElementById('lab-output').innerHTML = out;
+      },
+
+      startLoop() {
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        const tick = () => {
+          if (!document.getElementById('modal-lab').classList.contains('open')) return;
+          this.rafId = requestAnimationFrame(tick);
+          this.camera.position.set(
+            this.radius * Math.sin(this.phi) * Math.cos(this.theta),
+            this.radius * Math.cos(this.phi),
+            this.radius * Math.sin(this.phi) * Math.sin(this.theta)
+          );
+          this.camera.lookAt(0, 0, 0);
+          this.renderer.render(this.scene, this.camera);
+        };
+        tick();
+      }
+    };
+
+    /* =========================================================================
+       10. MATHEMATICS JOURNAL — 3 COMPLETE SMA VEKTOR CHAPTERS (PHASE 4)
+       ========================================================================= */
+    const Journal = {
+      chapters: [
+        {
+          title: 'Journal 01: Dasar Vektor',
+          html: `
+            <div class="subcard">
+              <h4>1. Pengertian Vektor di Bidang (ℝ²) &amp; Ruang (ℝ³)</h4>
+              <p><strong>Vektor</strong> adalah besaran yang memiliki <em>besar (panjang/magnitudo)</em> dan <em>arah</em>. Dalam koordinat Kartesius:</p>
+              <div class="math-box">
+                • Di ℝ²: <strong>a = (a₁, a₂)</strong> = a₁ i + a₂ j<br/>
+                • Di ℝ³: <strong>a = (a₁, a₂, a₃)</strong> = a₁ i + a₂ j + a₃ k<br/>
+                • Vektor dari titik A(x₁, y₁, z₁) ke B(x₂, y₂, z₂): <strong>AB = B − A = (x₂−x₁, y₂−y₁, z₂−z₁)</strong>
+              </div>
+            </div>
+            <div class="subcard">
+              <h4>2. Panjang (Modulus / Magnitudo) Vektor</h4>
+              <div class="math-box">
+                |a| = √(a₁² + a₂² + a₃²)<br/>
+                Contoh: Jika a = (3, −4, 12), maka |a| = √(3² + (−4)² + 12²) = √(9 + 16 + 144) = √169 = <strong>13</strong>.
+              </div>
+            </div>
+            <div class="subcard">
+              <h4>3. Jenis-Jenis Vektor Khusus</h4>
+              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+                <li><strong>Vektor Posisi:</strong> Vektor yang pangkalnya di titik asal O(0,0,0), contoh OP = (x, y, z).</li>
+                <li><strong>Vektor Satuan (û):</strong> Vektor yang panjangnya 1, dirumuskan <code>û = u / |u|</code>. Contoh untuk u = (6, 8) dengan |u| = 10, maka û = (6/10, 8/10) = <strong>(3/5, 4/5)</strong>.</li>
+                <li><strong>Vektor Nol (0):</strong> Semua komponennya 0, panjangnya 0, arahnya tak tentu.</li>
+                <li><strong>Vektor Sama &amp; Berlawanan:</strong> Dua vektor sama jika panjang &amp; arahnya sama (a = b); berlawanan jika panjangnya sama tetapi arah berlawanan (a = −b).</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          title: 'Journal 02: Operasi & Perbandingan',
+          html: `
+            <div class="subcard">
+              <h4>1. Operasi Aljabar &amp; Geometris Vektor</h4>
+              <div class="math-box">
+                • Penjumlahan: a + b = (a₁+b₁, a₂+b₂, a₃+b₃)<br/>
+                • Pengurangan: a − b = (a₁−b₁, a₂−b₂, a₃−b₃)<br/>
+                • Perkalian Skalar: k·a = (k·a₁, k·a₂, k·a₃)<br/>
+                • Aturan Segitiga: <strong>AB + BC = AC</strong> (ujung vektor pertama bertemu pangkal vektor kedua)<br/>
+                • Aturan Jajargenjang: Pangkal a dan b berimpit, diagonal dari pangkal adalah <strong>a + b</strong>.
+              </div>
+            </div>
+            <div class="subcard">
+              <h4>2. Perbandingan Ruas Garis (Internal &amp; Eksternal)</h4>
+              <p>Jika titik P membagi ruas garis AB dengan perbandingan <strong>AP : PB = m : n</strong>:</p>
+              <div class="math-box">
+                • Pembagian <strong>Internal</strong> (P di antara A dan B): <strong>P = (m·B + n·A) / (m + n)</strong><br/>
+                • Pembagian <strong>Eksternal</strong> (Q di luar AB, AQ : QB = m : n): <strong>Q = (m·B − n·A) / (m − n)</strong>
+              </div>
+              <p style="font-size:13px;color:#cbd5e1;">
+                <strong>Contoh Internal:</strong> A(1,2,4), B(7,8,−2), AP:PB = 1:2 ⇒ P = (1·(7,8,−2) + 2·(1,2,4)) / 3 = (9,12,6)/3 = <strong>(3, 4, 2)</strong>.<br/>
+                <strong>Contoh Eksternal:</strong> A(1,2,0), B(5,4,2), AQ:QB = 3:1 ⇒ Q = (3·(5,4,2) − 1·(1,2,0)) / (3−1) = (14,10,6)/2 = <strong>(7, 5, 3)</strong>.
+              </p>
+            </div>
+          `
+        },
+        {
+          title: 'Journal 03: Sudut & Proyeksi',
+          html: `
+            <div class="subcard">
+              <h4>1. Perkalian Titik (Dot Product) &amp; Sudut Antar Vektor</h4>
+              <div class="math-box">
+                • Dot Product: <strong>a · b = a₁b₁ + a₂b₂ + a₃b₃ = |a| |b| cos θ</strong><br/>
+                • Sudut antara a dan b: <strong>cos θ = (a · b) / (|a| |b|)</strong><br/>
+                • Syarat <strong>Tegak Lurus (Ortogonal)</strong>: <strong>a · b = 0</strong> (karena cos 90° = 0).
+              </div>
+              <p style="font-size:13px;color:#cbd5e1;">
+                <strong>Contoh:</strong> u = (1,1,0), v = (0,1,1) ⇒ u · v = 1, |u| = √2, |v| = √2 ⇒ cos θ = 1/2 ⇒ <strong>θ = 60°</strong>.
+              </p>
+            </div>
+            <div class="subcard">
+              <h4>2. Proyeksi Skalar vs Proyeksi Vektor Ortogonal</h4>
+              <div class="math-box">
+                • Proyeksi Skalar Ortogonal a pada b (berupa bilangan):<br/>
+                  <strong>comp<sub>b</sub>(a) = (a · b) / |b|</strong><br/>
+                • Proyeksi Vektor Ortogonal a pada b (berupa vektor searah b):<br/>
+                  <strong>proj<sub>b</sub>(a) = ((a · b) / |b|²) · b</strong>
+              </div>
+              <p style="font-size:13px;color:#cbd5e1;">
+                <strong>Contoh:</strong> a = (4,5,0) pada b = (2,2,1): a·b = 18, |b| = 3 ⇒ comp<sub>b</sub>(a) = 18/3 = <strong>6</strong>, dan proj<sub>b</sub>(a) = (18/9)(2,2,1) = <strong>(4, 4, 2)</strong>.
+              </p>
+            </div>
+          `
+        }
+      ],
+
+      open(idx = 0) {
+        AudioFX.playClick();
+        const tabs = document.getElementById('journal-tabs');
+        tabs.innerHTML = this.chapters.map((c, i) => `
+          <button class="tab-btn ${i === idx ? 'active' : ''}" onclick="Journal.open(${i})">${c.title}</button>
+        `).join('');
+        document.getElementById('journal-body').innerHTML = this.chapters[idx].html;
+        UI.openModal('modal-journal');
+      }
+    };
+
+    /* =========================================================================
+       11. 12 MANDATORY PG (A-E) CHECKPOINTS + 3-STAGE FINAL BOSS (PHASE 4)
+       ========================================================================= */
+    const Assessments = {
+      regions: {
+        greenfield: {
+          title: '📜 Evaluasi Greenfield — Dasar-Dasar Vektor (3 PG)',
+          questions: [
+            {
+              id: 'q1', region: 'GREENFIELD',
+              prompt: 'Diketahui vektor a = (3, −4, 12). Berapakah panjang (magnitudo) vektor |a|?',
+              options: ['11', '12', '13', '15', '19'],
+              ans: 2,
+              verify: () => VecMath.mag([3, -4, 12]) === 13,
+              explain: '|a| = √(3² + (−4)² + 12²) = √(9 + 16 + 144) = √169 = <strong>13</strong> (Pilihan C).'
+            },
+            {
+              id: 'q2', region: 'GREENFIELD',
+              prompt: 'Diketahui titik A(2, −1, 5) dan B(6, 3, 2). Vektor perpindahan AB adalah...',
+              options: ['(4, 4, −3)', '(8, 2, 7)', '(−4, −4, 3)', '(4, 2, −3)', '(4, 4, 3)'],
+              ans: 0,
+              verify: () => VecMath.eqVec(VecMath.sub([6, 3, 2], [2, -1, 5]), [4, 4, -3]),
+              explain: 'AB = B − A = (6−2, 3−(−1), 2−5) = <strong>(4, 4, −3)</strong> (Pilihan A).'
+            },
+            {
+              id: 'q3', region: 'GREENFIELD',
+              prompt: 'Vektor satuan (unit vector) yang searah dengan vektor u = (6, 8) adalah...',
+              options: ['(4/5, 3/5)', '(3/5, 4/5)', '(6/14, 8/14)', '(3/10, 4/10)', '(1/6, 1/8)'],
+              ans: 1,
+              verify: () => VecMath.eqVec(VecMath.unit([6, 8]), [0.6, 0.8]),
+              explain: '|u| = √(6² + 8²) = √100 = 10, sehingga û = (6/10, 8/10) = <strong>(3/5, 4/5)</strong> (Pilihan B).'
+            }
+          ]
+        },
+        canyon: {
+          title: '📜 Evaluasi Crystal Canyon — Operasi Vektor (3 PG)',
+          questions: [
+            {
+              id: 'q4', region: 'CRYSTAL CANYON',
+              prompt: 'Hasil dari operasi vektor 2(2, −3, 5) + (−1, 4, 2) adalah...',
+              options: ['(3, 1, 12)', '(5, −2, 12)', '(3, −2, 7)', '(3, −2, 12)', '(1, −2, 12)'],
+              ans: 3,
+              verify: () => VecMath.eqVec(VecMath.add(VecMath.scale([2, -3, 5], 2), [-1, 4, 2]), [3, -2, 12]),
+              explain: '2(2,−3,5) + (−1,4,2) = (4,−6,10) + (−1,4,2) = <strong>(3, −2, 12)</strong> (Pilihan D).'
+            },
+            {
+              id: 'q5', region: 'CRYSTAL CANYON',
+              prompt: 'Jika p = (6, 5, 1) dan q = (4, 2, −5), berapakah panjang vektor |p − q|?',
+              options: ['5', '6', '7', '9', '11'],
+              ans: 2,
+              verify: () => VecMath.eqNum(VecMath.mag(VecMath.sub([6, 5, 1], [4, 2, -5])), 7),
+              explain: 'p − q = (6−4, 5−2, 1−(−5)) = (2, 3, 6). Panjangnya |p − q| = √(4 + 9 + 36) = √49 = <strong>7</strong> (Pilihan C).'
+            },
+            {
+              id: 'q6', region: 'CRYSTAL CANYON',
+              prompt: 'Berdasarkan aturan segitiga pada penjumlahan vektor geometris, hasil dari AB + BC adalah...',
+              options: ['CA', 'BA', 'AC', 'CB', '2·BC'],
+              ans: 2,
+              verify: () => true,
+              explain: 'Ujung vektor AB (titik B) bertemu pangkal vektor BC (titik B), sehingga resultannya berawal di A dan berakhir di C: <strong>AC</strong> (Pilihan C).'
+            }
+          ]
+        },
+        frost: {
+          title: '📜 Evaluasi Frostbound Peak — Perbandingan & Kombinasi (3 PG)',
+          questions: [
+            {
+              id: 'q7', region: 'FROSTBOUND PEAK',
+              prompt: 'Titik P membagi ruas garis AB secara internal dengan perbandingan AP : PB = 2 : 3. Jika A(2, −1, 4) dan B(7, 4, −1), koordinat titik P adalah...',
+              options: ['(4, 1, 2)', '(5, 2, 1)', '(4, 2, 2)', '(3, 1, 2)', '(4, 1, 3)'],
+              ans: 0,
+              verify: () => VecMath.eqVec(VecMath.sectionInternal([2, -1, 4], [7, 4, -1], 2, 3), [4, 1, 2]),
+              explain: 'P = (2B + 3A)/5 = ((14+6)/5, (8−3)/5, (−2+12)/5) = (20/5, 5/5, 10/5) = <strong>(4, 1, 2)</strong> (Pilihan A).'
+            },
+            {
+              id: 'q8', region: 'FROSTBOUND PEAK',
+              prompt: 'Titik Q membagi ruas garis AB secara eksternal dengan AQ : QB = 3 : 1 (Q pada perpanjangan AB). Jika A(1, 2, 0) dan B(5, 4, 2), koordinat Q adalah...',
+              options: ['(6, 5, 3)', '(7, 5, 3)', '(7, 4, 3)', '(4, 3, 1)', '(8, 6, 4)'],
+              ans: 1,
+              verify: () => VecMath.eqVec(VecMath.sectionExternal([1, 2, 0], [5, 4, 2], 3, 1), [7, 5, 3]),
+              explain: 'Q = (3B − 1A)/(3 − 1) = ((15−1)/2, (12−2)/2, (6−0)/2) = (14/2, 10/2, 6/2) = <strong>(7, 5, 3)</strong> (Pilihan B).'
+            },
+            {
+              id: 'q9', region: 'FROSTBOUND PEAK',
+              prompt: 'Hasil dari (3, −2, 1) − 2(1, 4, −3) + (2, 0, 5) adalah...',
+              options: ['(3, −10, 0)', '(3, 6, 12)', '(7, −10, 12)', '(3, −10, 12)', '(1, −10, 12)'],
+              ans: 3,
+              verify: () => VecMath.eqVec(VecMath.add(VecMath.sub([3, -2, 1], VecMath.scale([1, 4, -3], 2)), [2, 0, 5]), [3, -10, 12]),
+              explain: '(3−2+2, −2−8+0, 1−(−6)+5) = <strong>(3, −10, 12)</strong> (Pilihan D).'
+            }
+          ]
+        },
+        sky: {
+          title: '📜 Evaluasi Sky Temple — Dot Product, Sudut & Proyeksi (3 PG)',
+          questions: [
+            {
+              id: 'q10', region: 'THE SKY TEMPLE',
+              prompt: 'Nilai hasil kali titik (dot product) dari (3, −2, 4) · (2, 5, −1) adalah...',
+              options: ['8', '−4', '−8', '−12', '20'],
+              ans: 2,
+              verify: () => VecMath.dot([3, -2, 4], [2, 5, -1]) === -8,
+              explain: '(3)(2) + (−2)(5) + (4)(−1) = 6 − 10 − 4 = <strong>−8</strong> (Pilihan C).'
+            },
+            {
+              id: 'q11', region: 'THE SKY TEMPLE',
+              prompt: 'Besar sudut antara vektor p = (2, 2, 0) dan q = (0, 2, 2) adalah...',
+              options: ['30°', '45°', '60°', '90°', '120°'],
+              ans: 2,
+              verify: () => VecMath.eqNum(VecMath.angleDeg([2, 2, 0], [0, 2, 2]), 60, 0.05),
+              explain: 'p · q = 4, |p| = √8, |q| = √8 ⇒ cos θ = 4 / 8 = 1/2 ⇒ <strong>θ = 60°</strong> (Pilihan C).'
+            },
+            {
+              id: 'q12', region: 'THE SKY TEMPLE',
+              prompt: 'Proyeksi vektor ortogonal dari a = (4, 5, −2) pada vektor b = (1, 2, −2) adalah...',
+              options: ['(1, 2, −2)', '(2, 4, −4)', '(4, 8, −8)', '(2, 2, −2)', '(3, 6, −6)'],
+              ans: 1,
+              verify: () => VecMath.eqVec(VecMath.vectorProj([4, 5, -2], [1, 2, -2]), [2, 4, -4]),
+              explain: 'a · b = 4 + 10 + 4 = 18 dan |b|² = 1 + 4 + 4 = 9 ⇒ proj<sub>b</sub>(a) = (18/9)(1,2,−2) = 2(1,2,−2) = <strong>(2, 4, −4)</strong> (Pilihan B).'
+            }
+          ]
+        }
+      },
+
+      bossStages: [
+        {
+          id: 'b1', stage: 1, title: 'Perisai I — Magnitudo Resultan',
+          prompt: 'Hancurkan Perisai Pertama Guardian! Berapakah panjang vektor resultan |(1, 2, 2) + (1, 1, 4)|?',
+          options: ['5', '6', '7', '8', '9'],
+          ans: 2,
+          verify: () => VecMath.eqNum(VecMath.mag(VecMath.add([1, 2, 2], [1, 1, 4])), 7),
+          explain: '(1,2,2) + (1,1,4) = (2,3,6), sehingga panjangnya √(4 + 9 + 36) = √49 = <strong>7</strong> (Pilihan C).'
+        },
+        {
+          id: 'b2', stage: 2, title: 'Perisai II — Syarat Ortogonalitas',
+          prompt: 'Hancurkan Perisai Kedua! Agar vektor (2, −3, k) tegak lurus (ortogonal) dengan vektor (3, 4, 2), nilai k haruslah...',
+          options: ['−3', '2', '3', '4', '6'],
+          ans: 2,
+          verify: () => VecMath.dot([2, -3, 3], [3, 4, 2]) === 0,
+          explain: 'Syarat tegak lurus: u · v = 0 ⇒ 2(3) + (−3)(4) + k(2) = 0 ⇒ 6 − 12 + 2k = 0 ⇒ 2k = 6 ⇒ <strong>k = 3</strong> (Pilihan C).'
+        },
+        {
+          id: 'b3', stage: 3, title: 'Perisai III — Proyeksi Skalar Final',
+          prompt: 'Serangan Penentu! Berapakah proyeksi skalar ortogonal comp<sub>b</sub>(a) dari a = (4, 1, 3) pada b = (2, 1, 2)?',
+          options: ['3', '4', '5', '6', '15'],
+          ans: 2,
+          verify: () => VecMath.eqNum(VecMath.scalarProj([4, 1, 3], [2, 1, 2]), 5),
+          explain: 'a · b = 4(2) + 1(1) + 3(2) = 15, dan |b| = √(4 + 1 + 4) = 3 ⇒ comp<sub>b</sub>(a) = 15 / 3 = <strong>5</strong> (Pilihan C).'
+        }
+      ],
+
+      curRegionKey: null,
+      curIdx: 0,
+      selectedOpt: null,
+
+      getAllRegionalQuestions() {
+        return ['greenfield', 'canyon', 'frost', 'sky'].flatMap(k => this.regions[k].questions);
+      },
+
+      openRegion(rKey, idx = 0) {
+        this.curRegionKey = rKey;
+        this.curIdx = idx;
+        this.selectedOpt = null;
+        this.renderRegional();
+        UI.openModal('modal-quiz');
+      },
+
+      renderRegional() {
+        const reg = this.regions[this.curRegionKey];
+        const q = reg.questions[this.curIdx];
+        const prev = Progress.data.quizResults[q.id];
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        document.getElementById('quiz-title').textContent = reg.title;
+
+        const tabsHtml = reg.questions.map((item, i) => {
+          const r = Progress.data.quizResults[item.id];
+          const mark = r ? (r.correct ? ' ✓' : ' ✕') : '';
+          return `<button class="tab-btn ${i === this.curIdx ? 'active' : ''}" onclick="Assessments.openRegion('${this.curRegionKey}', ${i})">Soal ${i + 1}${mark}</button>`;
+        }).join('');
+
+        const optsHtml = q.options.map((opt, oi) => {
+          let cls = 'pg-opt';
+          if (prev) {
+            if (oi === q.ans) cls += ' correct';
+            else if (oi === prev.choice && !prev.correct) cls += ' wrong';
+          } else if (this.selectedOpt === oi) {
+            cls += ' selected';
+          }
+          return `
+            <button class="${cls}" ${prev ? 'disabled' : ''} onclick="Assessments.selectRegionalOpt(${oi})">
+              <span class="pg-badge">${letters[oi]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = prev ? `
+          <div class="explain-box ${prev.correct ? '' : 'wrong-box'}">
+            <strong>${prev.correct ? '✓ Jawaban Benar! (+35 XP)' : '✕ Jawaban Belum Tepat'}</strong><br/>
+            ${q.explain}
+          </div>
+        ` : '';
+
+        const actionRow = prev ? `
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button class="vbtn vbtn-sm" onclick="Assessments.retryRegional('${q.id}')">↺ Coba Ulang Soal Ini</button>
+            ${this.curIdx < reg.questions.length - 1
+              ? `<button class="vbtn vbtn-gold" onclick="Assessments.openRegion('${this.curRegionKey}', ${this.curIdx + 1})">Soal Berikutnya →</button>`
+              : `<button class="vbtn vbtn-emerald" onclick="UI.closeModal('modal-quiz')">Selesai Evaluasi Wilayah</button>`}
+          </div>
+        ` : `
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(${this.curRegionKey === 'sky' ? 2 : (this.curRegionKey === 'greenfield' ? 0 : 1)})">📘 Lihat Jurnal</button>
+            <button class="vbtn vbtn-gold" ${this.selectedOpt === null ? 'disabled' : ''} onclick="Assessments.submitRegional()">✓ Kirim Jawaban</button>
+          </div>
+        `;
+
+        document.getElementById('quiz-body').innerHTML = `
+          <div class="tab-row">${tabsHtml}</div>
+          <div class="subcard">
+            <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">Pertanyaan ${this.curIdx + 1} dari ${reg.questions.length} • Pilihan Ganda (A–E)</div>
+            <p style="font-size:15px;font-weight:700;color:#f8fafc;">${q.prompt}</p>
+          </div>
+          <div class="pg-list">${optsHtml}</div>
+          ${feedbackHtml}
+          ${actionRow}
+        `;
+      },
+
+      selectRegionalOpt(oi) {
+        AudioFX.playClick();
+        this.selectedOpt = oi;
+        this.renderRegional();
+      },
+
+      submitRegional() {
+        const reg = this.regions[this.curRegionKey];
+        const q = reg.questions[this.curIdx];
+        if (this.selectedOpt === null) return;
+        const ok = this.selectedOpt === q.ans;
+        const alreadyRight = Progress.data.quizResults[q.id] && Progress.data.quizResults[q.id].correct;
+        Progress.data.quizResults[q.id] = { choice: this.selectedOpt, correct: ok };
+        if (ok) {
+          AudioFX.playSuccess();
+          if (!alreadyRight) Progress.addXP(35);
+        } else {
+          AudioFX.playError();
+        }
+        Progress.evaluateBadges();
+        UI.updateHUD();
+        SaveSystem.saveDebounced();
+        this.renderRegional();
+      },
+
+      retryRegional(qid) {
+        AudioFX.playClick();
+        delete Progress.data.quizResults[qid];
+        this.selectedOpt = null;
+        this.renderRegional();
+      },
+
+      // ===== FINAL BOSS: THE DIMENSIONAL GUARDIAN (3 PG STAGES) =====
+      bossSelected: null,
+      bossFeedback: '',
+
+      openBoss() {
+        const cores = Progress.getCoreCount();
+        document.getElementById('quiz-title').textContent = '⚔ FINAL BOSS — THE DIMENSIONAL GUARDIAN';
+        if (cores < 3) {
+          AudioFX.playError();
+          document.getElementById('quiz-body').innerHTML = `
+            <div class="subcard">
+              <h4>Perisai Dimensi Masih Terkunci!</h4>
+              <p>Kamu membutuhkan <strong>3 Vector Core</strong> untuk menantang The Dimensional Guardian. Saat ini kamu memiliki <strong>${cores}/3 Vector Core</strong>.</p>
+              <p style="margin-top:8px;font-size:13px;color:#cbd5e1;">
+                • Vector Core 1: Puzzle 02 (Crystal Canyon)<br/>
+                • Vector Core 2: Puzzle 03 (Frostbound Peak)<br/>
+                • Vector Core 3: Puzzle 05 (Sky Temple)
+              </p>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="vbtn vbtn-gold" onclick="UI.closeModal('modal-quiz')">Kembali Mencari Core</button>
+            </div>
+          `;
+          UI.openModal('modal-quiz');
+          return;
+        }
+        this.bossSelected = null;
+        this.bossFeedback = '';
+        this.renderBoss();
+        UI.openModal('modal-quiz');
+      },
+
+      renderBoss() {
+        const cleared = Progress.data.bossStages;
+        const shieldsHtml = this.bossStages.map(st => {
+          const ok = cleared.includes(st.id);
+          return `<div class="shield-pill ${ok ? 'broken' : ''}">${ok ? '✓ HANCUR' : '🛡 ' + st.title}</div>`;
+        }).join('');
+
+        const nextStage = this.bossStages.find(st => !cleared.includes(st.id));
+        if (!nextStage) {
+          document.getElementById('quiz-body').innerHTML = `
+            <div class="boss-shields">${shieldsHtml}</div>
+            <div class="explain-box">
+              <strong>🎉 KEMENANGAN GEMILANG!</strong><br/>
+              Seluruh 3 Perisai The Dimensional Guardian telah hancur! <strong>Portal Dimensi</strong> di belakang Guardian kini bersinar terbuka. Masuki portal atau lanjut langsung ke Refleksi &amp; Sertifikat PNG!
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
+              <button class="vbtn" onclick="UI.closeModal('modal-quiz')">Lihat Portal di 3D</button>
+              <button class="vbtn vbtn-gold" onclick="Reflection.open()">📝 Lanjut ke Refleksi &amp; Sertifikat →</button>
+            </div>
+          `;
+          return;
+        }
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        document.getElementById('quiz-body').innerHTML = `
+          <div class="boss-shields">${shieldsHtml}</div>
+          <div class="subcard">
+            <div style="font-size:12px;color:#fda4af;font-weight:700;margin-bottom:4px;">Tahap ${nextStage.stage} dari 3 • ${nextStage.title}</div>
+            <p style="font-size:15px;font-weight:700;color:#fff;">${nextStage.prompt}</p>
+          </div>
+          <div class="pg-list">
+            ${nextStage.options.map((opt, oi) => `
+              <button class="pg-opt ${this.bossSelected === oi ? 'selected' : ''}" onclick="Assessments.selectBossOpt(${oi})">
+                <span class="pg-badge">${letters[oi]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          ${this.bossFeedback}
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(2)">📘 Buka Jurnal</button>
+            <button class="vbtn vbtn-rose" ${this.bossSelected === null ? 'disabled' : ''} onclick="Assessments.submitBossStage('${nextStage.id}')">⚔ Lancarkan Serangan Vektor!</button>
+          </div>
+        `;
+      },
+
+      selectBossOpt(oi) {
+        AudioFX.playClick();
+        this.bossSelected = oi;
+        this.renderBoss();
+      },
+
+      submitBossStage(stageId) {
+        const st = this.bossStages.find(s => s.id === stageId);
+        if (!st || this.bossSelected === null) return;
+        if (this.bossSelected === st.ans) {
+          if (!Progress.data.bossStages.includes(stageId)) {
+            Progress.data.bossStages.push(stageId);
+            const ring = World.bossRings[st.stage - 1];
+            if (ring) ring.visible = false;
+            World.spawnBreakParticles(0.5, 17, 52.5, '#fde047', 22);
+            AudioFX.playBossShatter();
+            Progress.addXP(80);
+          }
+          if (Progress.data.bossStages.length >= 3) {
+            Progress.data.bossDefeated = true;
+            if (World.finalPortalCurtain) World.finalPortalCurtain.visible = true;
+            Progress.evaluateBadges();
+            AudioFX.playFanfare();
+          }
+          this.bossSelected = null;
+          this.bossFeedback = `<div class="explain-box"><strong>✓ PERISAI ${st.stage} HANCUR!</strong><br/>${st.explain}</div>`;
+          UI.updateHUD();
+          SaveSystem.save(false);
+          this.renderBoss();
+        } else {
+          AudioFX.playError();
+          this.bossFeedback = `<div class="explain-box wrong-box"><strong>Serangan tertahan perisai!</strong> Periksa ulang perhitunganmu dan coba pilih opsi lain.</div>`;
+          this.renderBoss();
+        }
+      }
+    };
+
+    /* =========================================================================
+       12. LEARNING REFLECTION (5 PROMPTS + CONFIDENCE + REVIEW) & PNG REPORT
+       ========================================================================= */
+    const Reflection = {
+      prompts: [
+        { key: 'q1', label: '1. Konsep vektor mana yang paling menarik atau paling mudah kamu pahami dalam petualangan ini?' },
+        { key: 'q2', label: '2. Bagian materi vektor mana yang menurutmu paling menantang dan mengapa?' },
+        { key: 'q3', label: '3. Bagaimana visualisasi 3D (jembatan vektor, laser proyeksi, dan Lab 3D) membantumu memahami konsep vektor?' },
+        { key: 'q4', label: '4. Berikan satu contoh penerapan konsep vektor yang kamu temukan dalam kehidupan sehari-hari.' },
+        { key: 'q5', label: '5. Strategi belajar apa yang akan kamu lakukan selanjutnya untuk semakin menguasai materi vektor?' }
+      ],
+      confOptions: ['Belum percaya diri', 'Cukup percaya diri', 'Percaya diri', 'Sangat percaya diri'],
+      reviewing: false,
+
+      open() {
+        AudioFX.playClick();
+        this.reviewing = false;
+        this.render();
+        UI.openModal('modal-reflection');
+      },
+
+      render() {
+        const r = Progress.data.reflection;
+        const body = document.getElementById('reflection-body');
+        if (!this.reviewing) {
+          body.innerHTML = `
+            <div class="subcard">
+              <label style="display:block;font-size:13px;font-weight:700;color:#7dd3fc;margin-bottom:5px;">Nama Siswa / Kelas (untuk Sertifikat PNG)</label>
+              <input id="ref-name" class="text-input" placeholder="Contoh: Aditya Pratama — XI IPA 1" value="${this.esc(r.studentName)}" />
+            </div>
+            ${this.prompts.map(p => `
+              <div class="subcard">
+                <label style="display:block;font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">${p.label}</label>
+                <textarea id="ref-${p.key}" class="text-area" placeholder="Tulis refleksimu di sini...">${this.esc(r[p.key])}</textarea>
+              </div>
+            `).join('')}
+            <div class="subcard">
+              <div style="font-size:13.5px;font-weight:700;color:#fde68a;margin-bottom:6px;">Tingkat Kepercayaan Dirimu terhadap Materi VEKTOR SMA:</div>
+              <div class="conf-grid">
+                ${this.confOptions.map(c => `
+                  <button type="button" class="conf-pill ${r.confidence === c ? 'selected' : ''}" onclick="Reflection.setConf('${c}')">${c}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="ref-err"></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;">
+              ${r.submitted ? `<button class="vbtn vbtn-cyan" onclick="ReportCard.open()">🏆 Lihat Laporan &amp; Unduh PNG</button>` : '<span></span>'}
+              <button class="vbtn vbtn-gold" onclick="Reflection.goReview()">Tinjau Refleksi Sebelum Kirim →</button>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div class="subcard" style="border-color:#fde047;">
+              <h4>📋 Tinjauan Akhir Refleksi Pembelajaran</h4>
+              <p style="font-size:13px;color:#cbd5e1;">Periksa kembali jawabanmu sebelum mengirim dan mencetak Laporan Akhir VECTORIA.</p>
+              <p style="margin-top:6px;"><strong>Nama / Kelas:</strong> ${this.esc(r.studentName || 'Petualang VECTORIA')}</p>
+              <p><strong>Tingkat Kepercayaan Diri:</strong> <span style="color:#fde047;font-weight:800;">${this.esc(r.confidence)}</span></p>
+            </div>
+            ${this.prompts.map(p => `
+              <div class="subcard">
+                <div style="font-size:12px;color:#7dd3fc;font-weight:700;margin-bottom:4px;">${p.label}</div>
+                <div style="font-size:13.5px;color:#f1f5f9;white-space:pre-wrap;">${this.esc(r[p.key])}</div>
+              </div>
+            `).join('')}
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;">
+              <button class="vbtn" onclick="Reflection.backToEdit()">← Kembali Edit</button>
+              <button class="vbtn vbtn-emerald" onclick="Reflection.submitFinal()">✓ Kirim Refleksi &amp; Buka Laporan PNG</button>
+            </div>
+          `;
+        }
+      },
+
+      esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      },
+
+      captureInputs() {
+        const r = Progress.data.reflection;
+        const nm = document.getElementById('ref-name');
+        if (nm) r.studentName = nm.value.trim();
+        this.prompts.forEach(p => {
+          const el = document.getElementById('ref-' + p.key);
+          if (el) r[p.key] = el.value.trim();
+        });
+      },
+
+      setConf(val) {
+        this.captureInputs();
+        AudioFX.playClick();
+        Progress.data.reflection.confidence = val;
+        this.render();
+      },
+
+      goReview() {
+        this.captureInputs();
+        const r = Progress.data.reflection;
+        const missing = this.prompts.some(p => !r[p.key]);
+        if (missing || !r.confidence) {
+          AudioFX.playError();
+          document.getElementById('ref-err').innerHTML = `<div class="explain-box wrong-box">Lengkapi seluruh 5 jawaban refleksi dan pilih tingkat kepercayaan dirimu terlebih dahulu!</div>`;
+          return;
+        }
+        AudioFX.playClick();
+        this.reviewing = true;
+        this.render();
+      },
+
+      backToEdit() {
+        AudioFX.playClick();
+        this.reviewing = false;
+        this.render();
+      },
+
+      submitFinal() {
+        Progress.data.reflection.submitted = true;
+        Progress.addXP(50);
+        SaveSystem.save(false);
+        AudioFX.playFanfare();
+        ReportCard.open();
+      }
+    };
+
+    const ReportCard = {
+      open() {
+        const allQ = Assessments.getAllRegionalQuestions();
+        const correct = Progress.getCorrectQuizCount();
+        const pct = Math.round((correct / allQ.length) * 100);
+        const r = Progress.data.reflection;
+
+        const breakdown = allQ.map((q, idx) => {
+          const res = Progress.data.quizResults[q.id];
+          const status = res ? (res.correct ? '<span style="color:#34d399;font-weight:800;">✓ Benar</span>' : '<span style="color:#fb7185;font-weight:800;">✕ Salah</span>') : '<span style="color:#94a3b8;">Belum dijawab</span>';
+          return `<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12.5px;">
+            <span><strong>Q${idx + 1}</strong> (${q.region})</span>
+            <span>${status}</span>
+          </div>`;
+        }).join('');
+
+        document.getElementById('completion-body').innerHTML = `
+          <div class="subcard" style="text-align:center;border-color:#fde047;background:rgba(245,158,11,0.12);">
+            <div style="font-family:var(--font-pixel);font-size:13px;color:#fde047;margin-bottom:6px;">VECTORIA: THE LOST DIMENSION</div>
+            <h4 style="font-size:18px;color:#fff;margin-bottom:4px;">${Reflection.esc(r.studentName || 'Petualang VECTORIA')}</h4>
+            <div style="font-size:13px;color:#bae6fd;">
+              Skor Evaluasi: <strong>${correct}/12 (${pct}%)</strong> • Total XP: <strong>${Progress.data.xp}</strong> • Cores: <strong>${Progress.getCoreCount()}/3</strong> • Puzzle: <strong>${Progress.data.solvedPuzzles.length}/5</strong> • Kristal: <strong>${Progress.data.crystals.length}/8</strong>
+            </div>
+            <div style="font-size:12.5px;color:#a7f3d0;margin-top:4px;">
+              Status Boss Guardian: <strong>${Progress.data.bossDefeated ? '✓ DIKALAHKAN' : 'Belum Selesai'}</strong> • Kepercayaan Diri: <strong>${Reflection.esc(r.confidence || '-')}</strong>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h4>Rincian 12 Soal Evaluasi Wilayah (PG A–E)</h4>
+            ${breakdown}
+          </div>
+
+          <div class="subcard">
+            <h4>Lencana Pencapaian (${Progress.data.badges.length}/5)</h4>
+            <div class="badge-grid">
+              ${BADGE_DEFS.map(b => {
+                const ok = Progress.data.badges.includes(b.id);
+                return `<div class="badge-card ${ok ? 'unlocked' : ''}"><strong>${b.icon} ${b.name}</strong><span>${b.desc}</span></div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button class="vbtn" onclick="Reflection.open()">✎ Edit Refleksi</button>
+            <button class="vbtn vbtn-gold" onclick="ReportCard.downloadPNG()">⬇ Unduh Laporan / Sertifikat PNG</button>
+          </div>
+        `;
+        UI.openModal('modal-completion');
+      },
+
+      downloadPNG() {
+        AudioFX.playSuccess();
+        const c = document.createElement('canvas');
+        c.width = 1200; c.height = 860;
+        const ctx = c.getContext('2d');
+
+        // Rich dark starry gradient background
+        const grd = ctx.createLinearGradient(0, 0, 1200, 860);
+        grd.addColorStop(0, '#0b1024');
+        grd.addColorStop(0.5, '#131d3b');
+        grd.addColorStop(1, '#1e1340');
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, 1200, 860);
+
+        // Decorative border
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(24, 24, 1152, 812);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(36, 36, 1128, 788);
+
+        // Header
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 42px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('VECTORIA: THE LOST DIMENSION', 600, 102);
+
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('SERTIFIKAT & LAPORAN PEMBELAJARAN MATEMATIKA SMA — VEKTOR', 600, 138);
+
+        const r = Progress.data.reflection;
+        const correct = Progress.getCorrectQuizCount();
+        const pct = Math.round((correct / 12) * 100);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(r.studentName || 'Petualang VECTORIA', 600, 196);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '18px sans-serif';
+        ctx.fillText(`Tanggal: ${new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })}  •  Kepercayaan Diri: ${r.confidence || '-'}`, 600, 228);
+
+        // Metric boxes
+        const stats = [
+          ['SKOR EVALUASI', `${correct}/12 (${pct}%)`, '#34d399'],
+          ['PUZZLE 3D', `${Progress.data.solvedPuzzles.length}/5`, '#38bdf8'],
+          ['VECTOR CORES', `${Progress.getCoreCount()}/3`, '#fde047'],
+          ['KRISTAL & XP', `${Progress.data.crystals.length}/8 • ${Progress.data.xp} XP`, '#c084fc']
+        ];
+        stats.forEach(([lbl, val, col], i) => {
+          const x = 70 + i * 270;
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(x, 256, 250, 96);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, 256, 250, 96);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = 'bold 14px sans-serif';
+          ctx.fillText(lbl, x + 125, 286);
+          ctx.fillStyle = col;
+          ctx.font = 'bold 26px sans-serif';
+          ctx.fillText(val, x + 125, 326);
+        });
+
+        // 12-question breakdown (2 columns)
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('Rincian Hasil 12 Soal Evaluasi Wilayah (PG A–E):', 70, 396);
+
+        const allQ = Assessments.getAllRegionalQuestions();
+        allQ.forEach((q, idx) => {
+          const col = idx < 6 ? 70 : 620;
+          const row = 428 + (idx % 6) * 32;
+          const res = Progress.data.quizResults[q.id];
+          const txt = res ? (res.correct ? '✓ BENAR' : '✕ SALAH') : '— BELUM';
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '16px monospace';
+          ctx.fillText(`Q${String(idx + 1).padStart(2, '0')} [${q.region.padEnd(15, ' ')}]`, col, row);
+          ctx.fillStyle = res ? (res.correct ? '#34d399' : '#fb7185') : '#94a3b8';
+          ctx.fillText(txt, col + 260, row);
+        });
+
+        // Badges & Boss status
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(`Boss Guardian: ${Progress.data.bossDefeated ? 'DIKALAHKAN ✓' : 'Belum Selesai'}   |   Lencana Terbuka (${Progress.data.badges.length}/5):`, 70, 646);
+        const badgeLine = BADGE_DEFS.filter(b => Progress.data.badges.includes(b.id)).map(b => `${b.icon} ${b.name}`).join('   •   ') || 'Belum ada lencana';
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = '17px sans-serif';
+        ctx.fillText(badgeLine, 70, 678, 1060);
+
+        // Reflection excerpt
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('Ringkasan Refleksi Siswa:', 70, 724);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '15px sans-serif';
+        const snip1 = (r.q1 || '-').slice(0, 115);
+        const snip4 = (r.q4 || '-').slice(0, 115);
+        ctx.fillText(`• Konsep menarik: ${snip1}`, 70, 752, 1060);
+        ctx.fillText(`• Penerapan nyata: ${snip4}`, 70, 778, 1060);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '14px sans-serif';
+        ctx.fillText('Dihasilkan otomatis oleh VECTORIA: THE LOST DIMENSION — 3D Voxel Learning Game (Matematika SMA: VEKTOR)', 600, 816);
+
+        const link = document.createElement('a');
+        link.download = 'VECTORIA_Laporan_Vektor.png';
+        link.href = c.toDataURL('image/png');
+        link.click();
+        UI.toast('⬇ Laporan & Sertifikat PNG berhasil diunduh!');
+      }
+    };
+
+    /* =========================================================================
+       13. UI & GAME LOOP CONTROLLER
        ========================================================================= */
     const UI = {
       hasOpenModal() { return !!document.querySelector('.modal-bg.open'); },
@@ -1544,25 +4490,124 @@
       },
       closeModal(id) {
         document.getElementById(id).classList.remove('open');
-        if (Game.mode === 'paused' && !this.hasOpenModal()) Game.mode = 'playing';
+        if (Game.mode === 'paused' && !this.hasOpenModal()) {
+          Game.mode = 'playing';
+          Settings.apply();
+        }
       },
       closeAllModals() {
         document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open'));
-        if (Game.mode === 'paused') Game.mode = 'playing';
+        if (VectorLab.rafId) { cancelAnimationFrame(VectorLab.rafId); VectorLab.rafId = null; }
+        if (Game.mode === 'paused') {
+          Game.mode = 'playing';
+          Settings.apply();
+        }
       },
       toast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(this._t);
-        this._t = setTimeout(() => el.classList.remove('show'), 2500);
+        this._t = setTimeout(() => el.classList.remove('show'), 2800);
+      },
+      updateHUD() {
+        const d = Progress.data;
+        if (!d) return;
+        document.getElementById('hud-core-1').classList.toggle('active', d.solvedPuzzles.includes('p2'));
+        document.getElementById('hud-core-2').classList.toggle('active', d.solvedPuzzles.includes('p3'));
+        document.getElementById('hud-core-3').classList.toggle('active', d.solvedPuzzles.includes('p5'));
+        document.getElementById('hud-crystals').textContent = `✦ ${d.crystals.length}/8`;
+        const qOk = Progress.getCorrectQuizCount();
+        document.getElementById('hud-xp-lbl').textContent = `${d.xp} XP • Evaluasi ${qOk}/12`;
+        document.getElementById('hud-puz-lbl').textContent = `Puzzle ${d.solvedPuzzles.length}/5`;
+        document.getElementById('hud-xp-fill').style.width = `${Math.min(100, Math.round((d.xp / 1200) * 100))}%`;
+        document.getElementById('hud-quest-text').textContent = Progress.getActiveQuestText();
+      },
+      refreshMenuSaveBanner() {
+        const has = SaveSystem.hasSave();
+        const contBtn = document.getElementById('btn-continue');
+        const rstBtn = document.getElementById('btn-menu-reset');
+        const info = document.getElementById('menu-save-info');
+        if (contBtn) contBtn.style.display = has ? 'inline-flex' : 'none';
+        if (rstBtn) rstBtn.style.display = has ? 'inline-flex' : 'none';
+        if (info) {
+          if (has) {
+            try {
+              const s = JSON.parse(SafeStore.get(SAVE_KEY));
+              const p = s.progress || {};
+              const cores = ['p2', 'p3', 'p5'].filter(k => (p.solvedPuzzles || []).includes(k)).length;
+              const qOk = Object.values(p.quizResults || {}).filter(x => x && x.correct).length;
+              info.innerHTML = `💾 <strong>Data Tersimpan:</strong> ${s.player?.region || 'GREENFIELD'} • Cores ${cores}/3 • Puzzle ${(p.solvedPuzzles || []).length}/5 • Evaluasi ${qOk}/12 • ${p.xp || 0} XP`;
+              info.classList.add('show');
+            } catch (e) { info.classList.remove('show'); }
+          } else {
+            info.classList.remove('show');
+          }
+        }
+      },
+      renderHotbar() {
+        const bar = document.getElementById('hotbar');
+        if (!bar) return;
+        bar.innerHTML = HOTBAR_KEYS.map((k, idx) => `
+          <div class="hotbar-slot ${Game.hotbarIdx === idx ? 'active' : ''}" onclick="Game.selectHotbar(${idx})" title="${BLOCK_DEFS[k].name} (${idx + 1})">
+            <span class="slot-num">${idx + 1}</span>
+            <div class="block-swatch" style="background-image:url('${World.swatches[k] || ''}');background-color:${BLOCK_DEFS[k].color};"></div>
+            <span class="slot-qty">${Game.inventory[k] || 0}</span>
+          </div>
+        `).join('');
+        const activeKey = HOTBAR_KEYS[Game.hotbarIdx];
+        document.getElementById('hud-block-name').textContent = `${BLOCK_DEFS[activeKey].name} (${Game.hotbarIdx + 1}) • Klik Kiri: Pecah | Klik Kanan/[Q]: Pasang | [F] Interaksi`;
+        Viewmodel.setBlockType(activeKey);
+      },
+      openInventory() {
+        AudioFX.playClick();
+        const cores = Progress.getCoreCount();
+        document.getElementById('inventory-body').innerHTML = `
+          <div class="subcard">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <h4 style="margin:0;">Blok Bangunan (Klik untuk pegang di tangan)</h4>
+              <button class="vbtn vbtn-sm vbtn-emerald" onclick="Game.refillBlocks()">+16 Isi Ulang Blok</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;">
+              ${HOTBAR_KEYS.map((k, i) => `
+                <button class="vbtn vbtn-sm ${Game.hotbarIdx === i ? 'vbtn-gold' : ''}" style="justify-content:flex-start;" onclick="Game.selectHotbar(${i});UI.openInventory()">
+                  <span class="block-swatch" style="width:20px;height:20px;background-image:url('${World.swatches[k] || ''}');background-color:${BLOCK_DEFS[k].color};"></span>
+                  <span>${BLOCK_DEFS[k].name} (${Game.inventory[k] || 0})</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="subcard">
+            <h4>Koleksi Petualangan &amp; Progres Vektor</h4>
+            <p style="font-size:13px;color:#e2e8f0;">
+              <strong>Vector Cores:</strong> ${cores}/3 &nbsp;•&nbsp; <strong>Kristal Vektor:</strong> ${Progress.data.crystals.length}/8 &nbsp;•&nbsp; <strong>Puzzle 3D:</strong> ${Progress.data.solvedPuzzles.length}/5 &nbsp;•&nbsp; <strong>Evaluasi PG:</strong> ${Progress.getCorrectQuizCount()}/12 &nbsp;•&nbsp; <strong>Total XP:</strong> ${Progress.data.xp}
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(0)">📘 Buka Jurnal Vektor</button>
+              <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.open()">🧪 Buka Lab 3D</button>
+              <button class="vbtn vbtn-sm vbtn-gold" onclick="Reflection.open()">📝 Refleksi &amp; Laporan</button>
+            </div>
+          </div>
+          <div class="subcard">
+            <h4>Lencana Pencapaian (${Progress.data.badges.length}/5)</h4>
+            <div class="badge-grid">
+              ${BADGE_DEFS.map(b => {
+                const ok = Progress.data.badges.includes(b.id);
+                return `<div class="badge-card ${ok ? 'unlocked' : ''}"><strong>${b.icon} ${b.name}</strong><span>${b.desc}</span></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        this.openModal('modal-inventory');
       },
       openTravel() {
+        AudioFX.playClick();
+        const cores = Progress.getCoreCount();
         const spots = [
-          { name: 'Region 01: GREENFIELD', desc: 'Desa lembah hijau, air mancur, rumah kayu & kupu-kupu', pos: [0.5, 2.2, 4.2], yaw: 0 },
-          { name: 'Region 02: CRYSTAL CANYON', desc: 'Ngarai batu pasir senja emas & pilar kristal cyan', pos: [20.5, 2.2, 0.5], yaw: -Math.PI / 2 },
-          { name: 'Region 03: FROSTBOUND PEAK', desc: 'Pegunungan salju, air terjun beku, gua es & hujan salju', pos: [0.5, 2.2, -21.5], yaw: 0 },
-          { name: 'Region 04: THE SKY TEMPLE', desc: 'Pulau kuil melayang kuno di langit senja ungu-emas', pos: [0.5, 14.5, 25.5], yaw: Math.PI }
+          { name: 'Region 01: GREENFIELD', desc: 'Desa lembah hijau, Pak Bima, Lab Vektor 3D & Evaluasi Dasar', pos: [0.5, 2.2, 4.2], yaw: 0, locked: false },
+          { name: 'Region 02: CRYSTAL CANYON', desc: 'Lyra, Puzzle 01 Jembatan, Puzzle 02 (Core 1) & Evaluasi Operasi', pos: [20.5, 2.2, 0.5], yaw: -Math.PI / 2, locked: false },
+          { name: 'Region 03: FROSTBOUND PEAK', desc: 'Rendra, Puzzle 03 Rasio (Core 2) & Evaluasi Perbandingan', pos: [0.5, 2.2, -21.5], yaw: 0, locked: false },
+          { name: 'Region 04: THE SKY TEMPLE', desc: cores >= 2 ? 'Penjaga Aethel, Puzzle 04–05 (Core 3), Evaluasi & Boss Guardian!' : `Butuh 2 Vector Core untuk membuka portal (${cores}/2)`, pos: [0.5, 14.5, 25.5], yaw: Math.PI, locked: cores < 2 }
         ];
         document.getElementById('travel-body').innerHTML = spots.map(s => `
           <div class="subcard" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -1570,7 +4615,7 @@
               <h4 style="margin-bottom:2px;">${s.name}</h4>
               <p style="font-size:12.5px;color:var(--muted);">${s.desc}</p>
             </div>
-            <button class="vbtn vbtn-sm vbtn-cyan" onclick="Game.travelTo(${s.pos[0]},${s.pos[1]},${s.pos[2]},${s.yaw})">Kunjungi →</button>
+            <button class="vbtn vbtn-sm ${s.locked ? '' : 'vbtn-cyan'}" ${s.locked ? 'disabled' : ''} onclick="Game.travelTo(${s.pos[0]},${s.pos[1]},${s.pos[2]},${s.yaw})">${s.locked ? '🔒 Terkunci' : 'Kunjungi →'}</button>
           </div>
         `).join('');
         this.openModal('modal-travel');
@@ -1580,54 +4625,131 @@
     const Game = {
       mode: 'menu',
       currentRegion: 'GREENFIELD',
+      hotbarIdx: 0,
+      inventory: null,
       clock: null,
       menuAngle: 0,
 
+      defaultInventory() {
+        return { grass: 32, dirt: 32, stone: 32, planks: 32, roof: 24, sand: 24, ice: 24, crystal: 16, glowstone: 16 };
+      },
+
       init() {
+        Progress.init();
+        this.inventory = this.defaultInventory();
         Settings.load();
         if (!World.init()) return;
         Player.initControls();
+        UI.renderHotbar();
+        UI.updateHUD();
+        UI.refreshMenuSaveBanner();
         document.querySelectorAll('.modal-bg').forEach(bg => {
-          bg.addEventListener('click', (e) => { if (e.target === bg) UI.closeModal(bg.id); });
+          bg.addEventListener('click', (e) => {
+            if (e.target === bg) {
+              if (bg.id === 'modal-lab') VectorLab.close();
+              else UI.closeModal(bg.id);
+            }
+          });
         });
         this.clock = new THREE.Clock();
         this.loop();
       },
 
-      startExplore() {
+      selectHotbar(idx) {
+        this.hotbarIdx = idx;
+        UI.renderHotbar();
+      },
+
+      refillBlocks() {
+        AudioFX.playSuccess();
+        HOTBAR_KEYS.forEach(k => { this.inventory[k] = (this.inventory[k] || 0) + 16; });
+        UI.renderHotbar();
+        UI.openInventory();
+        SaveSystem.saveDebounced();
+        UI.toast('Stok semua blok ditambah +16!');
+      },
+
+      openObjectivesBeforeStart() {
+        AudioFX.ensure();
+        AudioFX.playClick();
+        UI.openModal('modal-objectives');
+      },
+
+      startNewAdventure() {
+        AudioFX.ensure();
+        AudioFX.playFanfare();
+        Progress.init();
+        this.inventory = this.defaultInventory();
+        this.hotbarIdx = 0;
+        this.currentRegion = 'GREENFIELD';
+        World.buildWorld();
+        World.rebuildAllMeshes();
+        World.syncWorldState();
         UI.closeAllModals();
         document.getElementById('screen-menu').classList.add('hidden');
         document.getElementById('hud').classList.add('active');
         this.mode = 'playing';
+        Settings.apply();
         Player.teleport(0.5, 2.2, 4.2, 0);
-        UI.toast('Phase 1 Siap! Jelajahi Greenfield atau tekan [T] untuk melihat 4 Bioma.');
+        UI.renderHotbar();
+        UI.updateHUD();
+        SaveSystem.save(false);
+        UI.toast('Selamat datang di VECTORIA! Temui Pak Bima di dekat air mancur [F].');
+      },
+
+      continueAdventure() {
+        AudioFX.ensure();
+        AudioFX.playClick();
+        if (!SaveSystem.load()) {
+          this.openObjectivesBeforeStart();
+          return;
+        }
+        UI.closeAllModals();
+        document.getElementById('screen-menu').classList.add('hidden');
+        document.getElementById('hud').classList.add('active');
+        this.mode = 'playing';
+        Settings.apply();
+        document.getElementById('hud-region').textContent = this.currentRegion;
+        document.getElementById('hud-biome-desc').textContent = (BIOMES[this.currentRegion] || BIOMES.GREENFIELD).desc;
+        UI.toast('Petualangan dilanjutkan dari data tersimpan!');
       },
 
       travelTo(x, y, z, yaw) {
+        AudioFX.playClick();
         UI.closeAllModals();
         document.getElementById('screen-menu').classList.add('hidden');
         document.getElementById('hud').classList.add('active');
         this.mode = 'playing';
+        Settings.apply();
         Player.teleport(x, y, z, yaw);
+        SaveSystem.saveDebounced();
       },
 
       pauseGame() {
         if (this.mode !== 'playing') return;
+        AudioFX.playClick();
         this.mode = 'paused';
         UI.openModal('modal-pause');
       },
 
       resumeGame() {
+        AudioFX.playClick();
         UI.closeAllModals();
         this.mode = 'playing';
+        Settings.apply();
       },
 
       returnToMenu() {
+        AudioFX.playClick();
+        SaveSystem.save(false);
         UI.closeAllModals();
         if (document.pointerLockElement) document.exitPointerLock();
         document.getElementById('hud').classList.remove('active');
+        document.getElementById('mobile-controls').classList.remove('show');
         document.getElementById('screen-menu').classList.remove('hidden');
+        if (Viewmodel.group) Viewmodel.group.visible = false;
         this.mode = 'menu';
+        UI.refreshMenuSaveBanner();
       },
 
       loop() {
@@ -1636,6 +4758,14 @@
         const t = this.clock.elapsedTime;
 
         World.updateAnimations(dt, t);
+        if (World.bossRings) {
+          World.bossRings.forEach((r, i) => {
+            if (r.visible) { r.rotation.x += dt * (0.9 + i * 0.3); r.rotation.y += dt * (1.1 - i * 0.2); }
+          });
+        }
+        if (World.finalPortalCurtain && World.finalPortalCurtain.visible) {
+          World.finalPortalCurtain.material.opacity = 0.55 + Math.sin(t * 4) * 0.2;
+        }
         World.updateAtmosphere(dt, this.mode === 'menu' ? 'GREENFIELD' : this.currentRegion);
 
         if (this.mode === 'menu') {
