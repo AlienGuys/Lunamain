@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OFFSTAGE: The Numbers Behind the Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090b14;
+      --bg-panel: rgba(14, 18, 34, 0.88);
+      --bg-panel-solid: #111528;
+      --bg-card: rgba(24, 30, 56, 0.78);
+      --border-soft: rgba(255, 255, 255, 0.12);
+      --border-glow: rgba(245, 158, 11, 0.45);
+      --amber: #f59e0b;
+      --amber-soft: #fcd34d;
+      --rose: #f43f5e;
+      --rose-soft: #fda4af;
+      --cyan: #38bdf8;
+      --cyan-soft: #bae6fd;
+      --emerald: #10b981;
+      --violet: #a78bfa;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --dialogue-size: 16.5px;
+      --shadow-deep: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.font-lg { --dialogue-size: 19px; }
+    body.font-sm { --dialogue-size: 14.5px; }
+
+    /* Subtle indie film grain */
+    .film-grain {
