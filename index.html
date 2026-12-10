@@ -80,6 +80,8 @@
     .screen {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       display: none;
       flex-direction: column;
       opacity: 0;
@@ -173,7 +175,6 @@
        MAIN MENU SCREEN
        ============================================================ */
     #screen-menu {
-      position: relative;
       align-items: center;
       justify-content: flex-start;
       overflow-y: auto;
@@ -195,7 +196,7 @@
     }
 
     .bokeh-layer {
-      position: absolute;
+      position: fixed;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
@@ -411,6 +412,7 @@
        GENERIC PANEL / PAGE SCREENS (Identity, Objectives, Final, Reflection, Cert)
        ============================================================ */
     .centered-page {
+      flex: 1 0 auto;
       min-height: 100%;
       width: 100%;
       display: flex;
@@ -617,7 +619,6 @@
        VISUAL NOVEL GAME SCREEN
        ============================================================ */
     #screen-vn {
-      position: relative;
       overflow: hidden;
       background: #070912;
     }
