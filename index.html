@@ -42,7 +42,7 @@
     }
     input, textarea, code { user-select: text; -webkit-user-select: text; }
 
-    /* 3D WebGL Canvas with crisp pixelated rendering */
+    /* 3D WebGL Canvas */
     #game-canvas {
       position: fixed;
       inset: 0;
@@ -50,10 +50,12 @@
       height: 100vh;
       display: block;
       z-index: 1;
+      image-rendering: auto;
+    }
+    body.retro-pixel #game-canvas {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
-    body.smooth-render #game-canvas { image-rendering: auto; }
 
     /* Scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -702,7 +704,7 @@
       </div>
     </div>
 
-    <div id="pointer-hint">Klik layar 3D untuk menggerakkan kamera (Mouse Look) • WASD jalan • Spasi lompat • F interaksi • ESC jeda</div>
+    <div id="pointer-hint">Klik layar 3D untuk Mouse Look • WASD jalan • Spasi lompat • Klik Kiri pecah • Klik Kanan / [Q] pasang • [F] interaksi</div>
     <div id="interact-prompt" onclick="WorldInteract.triggerNearest()">[F] Berinteraksi</div>
 
     <div class="hotbar-wrap">
@@ -755,7 +757,7 @@
           <h4>Kontrol Permainan</h4>
           <p style="font-size:13px;color:#cbd5e1;">
             <strong>WASD:</strong> Jalan &nbsp;|&nbsp; <strong>Mouse:</strong> Lihat sekitar &nbsp;|&nbsp; <strong>Spasi:</strong> Lompat &nbsp;|&nbsp; <strong>Shift:</strong> Lari<br/>
-            <strong>Klik Kiri / Kanan:</strong> Hancurkan / Pasang Blok &nbsp;|&nbsp; <strong>1–8:</strong> Pilih Blok &nbsp;|&nbsp; <strong>F:</strong> Bicara NPC / Puzzle<br/>
+            <strong>Klik Kiri:</strong> Hancurkan Blok &nbsp;|&nbsp; <strong>Klik Kanan / Q:</strong> Pasang Blok &nbsp;|&nbsp; <strong>1–8:</strong> Pilih Blok &nbsp;|&nbsp; <strong>F:</strong> Bicara NPC / Puzzle<br/>
             <strong>E:</strong> Inventaris &nbsp;|&nbsp; <strong>J:</strong> Jurnal Vektor &nbsp;|&nbsp; <strong>G:</strong> Visualisasi Vektor 3D &nbsp;|&nbsp; <strong>V:</strong> Kamera 1st/3rd Person &nbsp;|&nbsp; <strong>T:</strong> Fast Travel &nbsp;|&nbsp; <strong>ESC:</strong> Pause
           </p>
         </div>
@@ -918,8 +920,8 @@
           <input id="set-sens" type="range" min="1" max="10" value="5" style="width:100%;" oninput="GameSettings.set('sensitivity', +this.value)" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:13px;font-weight:700;">Gaya Pixelated 3D (Low-Res Crisp)</span>
-          <button id="set-pixel-btn" class="vbtn vbtn-sm vbtn-cyan" onclick="GameSettings.togglePixel()">AKTIF</button>
+          <span style="font-size:13px;font-weight:700;">Mode Retro Pixelated (Low-Res)</span>
+          <button id="set-pixel-btn" class="vbtn vbtn-sm" onclick="GameSettings.togglePixel()">CRISP HD</button>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:13px;font-weight:700;">Mode Kamera (1st / 3rd Person)</span>
@@ -1168,27 +1170,117 @@
 
     const HOTBAR_KEYS = ['grass', 'dirt', 'stone', 'wood', 'sand', 'ice', 'crystal', 'glowstone'];
 
-    function makePixelTexture(palette, style = 'noise') {
+    function makePixelTexture(kind, palette) {
       const c = document.createElement('canvas');
       c.width = 16; c.height = 16;
       const ctx = c.getContext('2d');
-      for (let y = 0; y < 16; y++) {
+
+      const hash = (x, y, s = 1) => {
+        const v = Math.sin(x * 12.9898 + y * 78.233 + s * 37.719) * 43758.5453;
+        return v - Math.floor(v);
+      };
+
+      if (kind === 'grass_top') {
+        ctx.fillStyle = '#53b848'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+          const r = hash(x, y, 1);
+          if (r < 0.22) { ctx.fillStyle = '#47a63e'; ctx.fillRect(x, y, 1, 1); }
+          else if (r > 0.82) { ctx.fillStyle = '#65cc58'; ctx.fillRect(x, y, 1, 1); }
+        }
+      } else if (kind === 'grass_side') {
+        // Warm soil bottom with organic pixel grass overhang on top
+        ctx.fillStyle = '#8d623b'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 4; y < 16; y++) for (let x = 0; x < 16; x++) {
+          const r = hash(x, y, 2);
+          if (r < 0.18) { ctx.fillStyle = '#7a5230'; ctx.fillRect(x, y, 1, 1); }
+          else if (r > 0.86) { ctx.fillStyle = '#9c7046'; ctx.fillRect(x, y, 1, 1); }
+        }
+        const drips = [4, 5, 4, 6, 5, 4, 5, 6, 4, 5, 5, 4, 6, 5, 4, 5];
         for (let x = 0; x < 16; x++) {
-          let idx = Math.floor(((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1 * palette.length);
-          if (style === 'wood' && (x % 4 === 0)) idx = 2;
-          if (style === 'temple' && (x === 0 || y === 0 || x === 15 || y === 15)) idx = 3;
-          if (style === 'bridge' && (x === 0 || y === 0 || x === 15 || y === 15)) idx = 3;
-          if (style === 'crystal' && ((x + y) % 5 === 0)) idx = 2;
-          ctx.fillStyle = palette[idx % palette.length];
-          ctx.fillRect(x, y, 1, 1);
+          ctx.fillStyle = '#4fb344'; ctx.fillRect(x, 0, 1, drips[x]);
+          ctx.fillStyle = '#3f9636'; ctx.fillRect(x, drips[x] - 1, 1, 1);
+        }
+      } else if (kind === 'snow_side') {
+        ctx.fillStyle = '#8b95a5'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 5; y < 16; y++) for (let x = 0; x < 16; x++) {
+          if (hash(x, y, 3) < 0.2) { ctx.fillStyle = '#7b8594'; ctx.fillRect(x, y, 1, 1); }
+        }
+        const drips = [5, 6, 5, 7, 5, 6, 5, 6, 7, 5, 6, 5, 6, 7, 5, 5];
+        for (let x = 0; x < 16; x++) {
+          ctx.fillStyle = '#f8fbff'; ctx.fillRect(x, 0, 1, drips[x]);
+          ctx.fillStyle = '#dbeafe'; ctx.fillRect(x, drips[x] - 1, 1, 1);
+        }
+      } else if (kind === 'wood_side') {
+        // Warm wooden planks / bark stripes
+        ctx.fillStyle = '#a36434'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y += 4) {
+          ctx.fillStyle = '#7d4923'; ctx.fillRect(0, y, 16, 1);
+          ctx.fillStyle = '#b87642'; ctx.fillRect(0, y + 1, 16, 1);
+        }
+        ctx.fillStyle = '#7d4923';
+        ctx.fillRect(7, 0, 1, 4); ctx.fillRect(12, 4, 1, 4); ctx.fillRect(4, 8, 1, 4); ctx.fillRect(10, 12, 1, 4);
+      } else if (kind === 'stone') {
+        // Crisp stylized stone bricks
+        ctx.fillStyle = '#8c99a8'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#73808f';
+        ctx.fillRect(0, 0, 16, 1); ctx.fillRect(0, 8, 16, 1);
+        ctx.fillRect(0, 0, 1, 8); ctx.fillRect(8, 0, 1, 8);
+        ctx.fillRect(4, 8, 1, 8); ctx.fillRect(12, 8, 1, 8);
+        ctx.fillStyle = '#9eabb9';
+        ctx.fillRect(1, 1, 6, 1); ctx.fillRect(9, 1, 6, 1);
+        ctx.fillRect(5, 9, 6, 1);
+      } else if (kind === 'sand') {
+        // Smooth sandstone canyon strata
+        ctx.fillStyle = '#e7be72'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#d9ac5b'; ctx.fillRect(0, 5, 16, 2); ctx.fillRect(0, 12, 16, 2);
+        ctx.fillStyle = '#f2d08b'; ctx.fillRect(0, 1, 16, 2); ctx.fillRect(0, 9, 16, 1);
+      } else if (kind === 'crystal') {
+        ctx.fillStyle = '#0891b2'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#22d3ee'; ctx.fillRect(1, 1, 14, 14);
+        ctx.fillStyle = '#67e8f9'; ctx.fillRect(2, 2, 5, 5); ctx.fillRect(9, 9, 4, 4);
+        ctx.fillStyle = '#ecfeff'; ctx.fillRect(3, 3, 2, 2); ctx.fillRect(10, 4, 2, 2);
+      } else if (kind === 'glowstone') {
+        ctx.fillStyle = '#b45309'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(1, 1, 14, 14);
+        ctx.fillStyle = '#fde047'; ctx.fillRect(3, 3, 10, 10);
+        ctx.fillStyle = '#fef9c3'; ctx.fillRect(5, 5, 6, 6);
+      } else if (kind === 'temple') {
+        ctx.fillStyle = '#4c3575'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#5e448e'; ctx.fillRect(2, 2, 12, 12);
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1; ctx.strokeRect(1.5, 1.5, 13, 13);
+        ctx.fillStyle = '#c084fc'; ctx.fillRect(6, 6, 4, 4);
+      } else if (kind === 'bridge') {
+        ctx.fillStyle = '#0369a1'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(1, 1, 14, 14);
+        ctx.strokeStyle = '#fde047'; ctx.strokeRect(2.5, 2.5, 11, 11);
+        ctx.fillStyle = '#e0f2fe'; ctx.fillRect(6, 6, 4, 4);
+      } else if (kind === 'ice') {
+        ctx.fillStyle = '#93e2ff'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#c4f1ff'; ctx.fillRect(2, 2, 4, 1); ctx.fillRect(3, 3, 4, 1); ctx.fillRect(9, 10, 5, 1);
+        ctx.fillStyle = '#74d1f7'; ctx.fillRect(0, 14, 16, 2);
+      } else if (kind === 'water') {
+        ctx.fillStyle = '#189be0'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(2, 3, 6, 1); ctx.fillRect(8, 9, 6, 1); ctx.fillRect(1, 13, 5, 1);
+      } else if (kind === 'leaves') {
+        ctx.fillStyle = '#2d9e49'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y += 2) for (let x = 0; x < 16; x += 2) {
+          const r = hash(x, y, 7);
+          if (r < 0.28) { ctx.fillStyle = '#217a37'; ctx.fillRect(x, y, 2, 2); }
+          else if (r > 0.72) { ctx.fillStyle = '#41bd5f'; ctx.fillRect(x, y, 2, 2); }
+        }
+      } else {
+        // Gentle low-contrast texture (dirt, snow top, etc.)
+        ctx.fillStyle = palette[0]; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+          const r = hash(x, y, 4);
+          if (r < 0.16) { ctx.fillStyle = palette[1]; ctx.fillRect(x, y, 1, 1); }
+          else if (r > 0.86) { ctx.fillStyle = palette[2]; ctx.fillRect(x, y, 1, 1); }
         }
       }
-      // Subtle pixel border for crisp voxel feel
-      ctx.strokeStyle = 'rgba(0,0,0,0.14)';
-      ctx.strokeRect(0.5, 0.5, 15, 15);
+
       const tex = new THREE.CanvasTexture(c);
       tex.magFilter = THREE.NearestFilter;
-      tex.minFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestMipmapLinearFilter;
       return { tex, dataUrl: c.toDataURL() };
     }
 
@@ -1207,9 +1299,10 @@
       highlightMesh: null,
       particles: [],
       clouds: [],
+      fireflies: [],
       animatedObjects: [],
       interactables: [],           // { id, type, label, pos:[x,y,z], mesh, region, onInteract }
-      collectibles: [],            // { id, pos, mesh, collected }
+      collectibles: [],            // { id, pos, mesh }
       regionBeams: {},             // Puzzle visual props (laser beams, portal rings, boss)
       dirtyTypes: new Set(),
       playerAvatar: null,
@@ -1244,47 +1337,82 @@
         }
         const canvas = document.getElementById('game-canvas');
         try {
-          this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+          this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
         } catch (e) {
           document.getElementById('webgl-fallback').style.display = 'flex';
           return false;
         }
         this.applyPixelScale();
-        this.renderer.setClearColor(0x6fb7e9);
+        this.renderer.setClearColor(0x74c7ff);
 
         this.scene = new THREE.Scene();
-        this.scene.fog = new THREE.FogExp2(0x7cc0ed, 0.0115);
+        this.scene.fog = new THREE.Fog(0x8fd4ff, 46, 130);
 
-        this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 160);
+        this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 180);
 
-        // Lighting (Daytime vibrant stylized voxel palette)
-        const hemi = new THREE.HemisphereLight(0xdff4ff, 0x3b4a3f, 0.92);
+        // Bright, balanced daytime lighting + voxel sun
+        const hemi = new THREE.HemisphereLight(0xeef8ff, 0x455a44, 0.96);
         this.scene.add(hemi);
-        const sun = new THREE.DirectionalLight(0xfff5d6, 0.95);
-        sun.position.set(40, 65, 30);
+        const sun = new THREE.DirectionalLight(0xfff7dd, 0.92);
+        sun.position.set(42, 68, 28);
         this.scene.add(sun);
-        const fill = new THREE.DirectionalLight(0xa78bfa, 0.28);
+        const fill = new THREE.DirectionalLight(0x93c5fd, 0.3);
         fill.position.set(-35, 30, -40);
         this.scene.add(fill);
 
+        // Voxel Sun in the sky
+        const sunMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(9, 9, 9),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a })
+        );
+        sunMesh.position.set(55, 68, -45);
+        this.scene.add(sunMesh);
+
         this.boxGeo = new THREE.BoxGeometry(1, 1, 1);
 
-        // Build procedural materials
-        Object.keys(BLOCK_DEFS).forEach(type => {
-          const def = BLOCK_DEFS[type];
-          const style = (type === 'wood' || type === 'temple' || type === 'bridge' || type === 'crystal') ? type : 'noise';
-          const { tex, dataUrl } = makePixelTexture(def.palette, style);
-          this.swatches[type] = dataUrl;
-          this.materials[type] = new THREE.MeshLambertMaterial({
-            map: tex,
-            transparent: !!def.transparent,
-            opacity: def.opacity ?? 1,
-            emissive: def.emissive ? new THREE.Color(def.emissive) : new THREE.Color(0x000000),
-            emissiveIntensity: def.emissive ? 0.45 : 0
-          });
+        // Build clean multi-face handcrafted voxel materials
+        const dirtTex = makePixelTexture('dirt', BLOCK_DEFS.dirt.palette);
+        const grassTop = makePixelTexture('grass_top', BLOCK_DEFS.grass.palette);
+        const grassSide = makePixelTexture('grass_side', BLOCK_DEFS.grass.palette);
+        const snowTop = makePixelTexture('snow', BLOCK_DEFS.snow.palette);
+        const snowSide = makePixelTexture('snow_side', BLOCK_DEFS.snow.palette);
+
+        const mkMat = (tex, def) => new THREE.MeshLambertMaterial({
+          map: tex,
+          transparent: !!def.transparent,
+          opacity: def.opacity ?? 1,
+          emissive: def.emissive ? new THREE.Color(def.emissive) : new THREE.Color(0x000000),
+          emissiveIntensity: def.emissive ? 0.42 : 0
         });
 
-        // Target block wireframe highlight
+        Object.keys(BLOCK_DEFS).forEach(type => {
+          const def = BLOCK_DEFS[type];
+          if (type === 'grass') {
+            this.swatches.grass = grassSide.dataUrl;
+            const sMat = mkMat(grassSide.tex, def);
+            const tMat = mkMat(grassTop.tex, def);
+            const bMat = mkMat(dirtTex.tex, def);
+            this.materials.grass = [sMat, sMat, tMat, bMat, sMat, sMat];
+          } else if (type === 'snow') {
+            this.swatches.snow = snowTop.dataUrl;
+            const sMat = mkMat(snowSide.tex, def);
+            const tMat = mkMat(snowTop.tex, def);
+            this.materials.snow = [sMat, sMat, tMat, sMat, sMat, sMat];
+          } else if (type === 'wood') {
+            const wTex = makePixelTexture('wood_side', def.palette);
+            this.swatches.wood = wTex.dataUrl;
+            this.materials.wood = mkMat(wTex.tex, def);
+          } else if (type === 'dirt') {
+            this.swatches.dirt = dirtTex.dataUrl;
+            this.materials.dirt = mkMat(dirtTex.tex, def);
+          } else {
+            const res = makePixelTexture(type, def.palette);
+            this.swatches[type] = res.dataUrl;
+            this.materials[type] = mkMat(res.tex, def);
+          }
+        });
+
+        // Target block crisp wireframe highlight
         const hlGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.02, 1.02, 1.02));
         this.highlightMesh = new THREE.LineSegments(hlGeo, new THREE.LineBasicMaterial({ color: 0xfde047 }));
         this.highlightMesh.visible = false;
@@ -1298,6 +1426,7 @@
         this.buildWorld();
         this.rebuildAllMeshes();
         this.createClouds();
+        this.createFloraAndDecor();
         this.createNPCsAndProps();
         this.createCollectibles();
 
@@ -1307,10 +1436,10 @@
 
       applyPixelScale() {
         if (!this.renderer) return;
-        const scale = GameSettings.data.pixelated ? 0.55 : Math.min(window.devicePixelRatio || 1, 1.5);
+        const scale = GameSettings.data.pixelated ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.5);
         this.renderer.setPixelRatio(scale);
         this.renderer.setSize(window.innerWidth, window.innerHeight, false);
-        document.body.classList.toggle('smooth-render', !GameSettings.data.pixelated);
+        document.body.classList.toggle('retro-pixel', !!GameSettings.data.pixelated);
       },
 
       onResize() {
@@ -1327,14 +1456,52 @@
               this.setBlock(x, y, z, type, false);
       },
 
-      buildTree(cx, cy, cz, snowTop = false) {
-        for (let h = 0; h < 4; h++) this.setBlock(cx, cy + h, cz, 'wood', false);
+      buildTree(cx, cy, cz, snowTop = false, tall = false) {
+        const trunkH = tall ? 5 : 4;
+        for (let h = 0; h < trunkH; h++) this.setBlock(cx, cy + h, cz, 'wood', false);
         const leaf = snowTop ? 'snow' : 'leaves';
+        const baseY = cy + trunkH - 1;
+        for (let dx = -2; dx <= 2; dx++) {
+          for (let dz = -2; dz <= 2; dz++) {
+            if (Math.abs(dx) === 2 && Math.abs(dz) === 2) continue;
+            if (!(dx === 0 && dz === 0)) this.setBlock(cx + dx, baseY, cz + dz, leaf, false);
+          }
+        }
         for (let dx = -1; dx <= 1; dx++)
           for (let dz = -1; dz <= 1; dz++)
-            for (let dy = 3; dy <= 4; dy++)
-              if (!(dx === 0 && dz === 0 && dy === 3)) this.setBlock(cx + dx, cy + dy, cz + dz, leaf, false);
-        this.setBlock(cx, cy + 5, cz, leaf, false);
+            this.setBlock(cx + dx, baseY + 1, cz + dz, leaf, false);
+        this.setBlock(cx, baseY + 2, cz, leaf, false);
+      },
+
+      buildHouse(ox, oy, oz, w, d) {
+        // Cozy voxel village cottage with doorway, windows, pitched roof & interior light
+        this.fillBox(ox, oy, oz, ox + w - 1, oy + 3, oz + d - 1, 'wood');
+        this.fillBox(ox + 1, oy + 1, oz + 1, ox + w - 2, oy + 2, oz + d - 2, null);
+        // Door opening on front (+x or +z)
+        const midX = ox + Math.floor(w / 2);
+        const midZ = oz + Math.floor(d / 2);
+        this.setBlock(midX, oy, oz + d - 1, null, false);
+        this.setBlock(midX, oy + 1, oz + d - 1, null, false);
+        // Glowing windows
+        this.setBlock(ox, oy + 1, midZ, 'glowstone', false);
+        this.setBlock(ox + w - 1, oy + 1, midZ, 'glowstone', false);
+        // Stepped stone roof
+        this.fillBox(ox - 1, oy + 4, oz - 1, ox + w, oy + 4, oz + d, 'stone');
+        this.fillBox(ox, oy + 5, oz, ox + w - 1, oy + 5, oz + d - 1, 'stone');
+      },
+
+      buildArchway(cx, cy, cz, axis, blockType, lightType) {
+        if (axis === 'z') {
+          this.fillBox(cx, cy, cz - 2, cx, cy + 4, cz - 2, blockType);
+          this.fillBox(cx, cy, cz + 2, cx, cy + 4, cz + 2, blockType);
+          this.fillBox(cx, cy + 5, cz - 2, cx, cy + 5, cz + 2, blockType);
+          this.setBlock(cx, cy + 5, cz, lightType, false);
+        } else {
+          this.fillBox(cx - 2, cy, cz, cx - 2, cy + 4, cz, blockType);
+          this.fillBox(cx + 2, cy, cz, cx + 2, cy + 4, cz, blockType);
+          this.fillBox(cx - 2, cy + 5, cz, cx + 2, cy + 5, cz, blockType);
+          this.setBlock(cx, cy + 5, cz, lightType, false);
+        }
       },
 
       buildWorld() {
@@ -1343,11 +1510,10 @@
         // ===== REGION 01: GREENFIELD (x: -16..16, z: -16..16) =====
         for (let x = -16; x <= 16; x++) {
           for (let z = -16; z <= 16; z++) {
-            // Small gentle hills on edges
             let h = 0;
-            if ((x < -11 || z > 12) && x > -15) h = 1;
-            if (x <= -13 && z <= -10) h = 2;
-            // Small river at x = -7..-6
+            if ((x <= -12 || z >= 13) && Math.abs(x) > 4) h = 1;
+            if (x <= -14 && z <= -9) h = 2;
+            if (x >= 13 && z <= -10) h = 1;
             if ((x === -7 || x === -6) && z >= -14 && z <= 14) {
               this.setBlock(x, -1, z, 'sand', false);
               this.setBlock(x, 0, z, 'water', false);
@@ -1357,69 +1523,81 @@
             }
           }
         }
-        // Wooden footbridge over Greenfield river
+        // Wooden footbridge & dock over Greenfield river
         this.fillBox(-8, 1, -1, -5, 1, 1, 'wood');
-        // Stone village pathways (Center plaza + N/E/S paths)
-        this.fillBox(-3, 0, -3, 3, 0, 3, 'stone');
-        this.fillBox(4, 0, -1, 17, 0, 1, 'stone');     // East to Crystal Canyon
-        this.fillBox(-1, 0, -17, 1, 0, -4, 'stone');   // North to Frostbound Peak
-        this.fillBox(-1, 0, 4, 1, 0, 12, 'stone');     // South to Sky Portal Pad
+        this.setBlock(-8, 2, -1, 'glowstone', false); this.setBlock(-5, 2, 1, 'glowstone', false);
+        // Stone village plaza & central fountain at (0, 1, -1)
+        this.fillBox(-4, 0, -4, 4, 0, 4, 'stone');
+        this.fillBox(5, 0, -1, 17, 0, 1, 'stone');      // East road -> Crystal Canyon
+        this.fillBox(-1, 0, -17, 1, 0, -5, 'stone');    // North road -> Frostbound Peak
+        this.fillBox(-1, 0, 5, 1, 0, 11, 'stone');      // South road -> Sky Portal Pad
+        // Cozy Village Houses
+        this.buildHouse(-13, 1, 3, 5, 5);   // West cottage
+        this.buildHouse(6, 1, -12, 5, 5);   // Northeast guild house
+        this.buildHouse(-13, 1, -12, 5, 5); // Northwest house
+        // Stone Gate Archways to East & North Regions
+        this.buildArchway(15, 1, 0, 'z', 'sand', 'crystal');
+        this.buildArchway(0, 1, -15, 'x', 'stone', 'ice');
         // Sky Portal Pad at Greenfield South (0, 1, 13)
         this.fillBox(-2, 1, 11, 2, 1, 15, 'temple');
         this.setBlock(-2, 2, 11, 'glowstone', false); this.setBlock(2, 2, 11, 'glowstone', false);
         this.setBlock(-2, 2, 15, 'glowstone', false); this.setBlock(2, 2, 15, 'glowstone', false);
-        // Village wooden house at (-12, 1, 4)
-        this.fillBox(-14, 1, 2, -10, 4, 6, 'wood');
-        this.fillBox(-13, 2, 3, -11, 3, 5, null);
-        this.setBlock(-10, 2, 4, null, false); this.setBlock(-10, 3, 4, null, false);
-        this.fillBox(-14, 5, 2, -10, 5, 6, 'stone');
-        // Lantern posts & Greenfield trees
-        this.setBlock(4, 1, -4, 'wood', false); this.setBlock(4, 2, -4, 'glowstone', false);
-        this.setBlock(-4, 1, 4, 'wood', false); this.setBlock(-4, 2, 4, 'glowstone', false);
-        this.buildTree(-12, 2, -8, false);
-        this.buildTree(10, 1, -11, false);
-        this.buildTree(11, 1, 9, false);
-        this.buildTree(-11, 2, 11, false);
+        // Street lanterns along roads
+        [[4, -4], [-4, 4], [9, -2], [9, 2], [-2, -9], [2, -9], [2, 8], [-2, 8]].forEach(([lx, lz]) => {
+          this.setBlock(lx, 1, lz, 'wood', false);
+          this.setBlock(lx, 2, lz, 'wood', false);
+          this.setBlock(lx, 3, lz, 'glowstone', false);
+        });
+        // Rich Greenfield Forest & Trees
+        this.buildTree(-10, 1, -5, false, false);
+        this.buildTree(12, 1, -6, false, true);
+        this.buildTree(10, 1, 7, false, false);
+        this.buildTree(13, 1, 11, false, true);
+        this.buildTree(-11, 2, 11, false, false);
+        this.buildTree(-3, 1, 9, false, false);
+        this.buildTree(5, 1, 11, false, true);
 
         // ===== REGION 02: CRYSTAL CANYON (x: 18..50, z: -13..13) =====
-        // Western canyon ledge (x: 18..24)
         for (let x = 18; x <= 24; x++) {
           for (let z = -12; z <= 12; z++) {
             this.setBlock(x, -1, z, 'stone', false);
             this.setBlock(x, 0, z, 'sand', false);
-            if (Math.abs(z) >= 10) this.fillBox(x, 1, z, x, 3, z, 'sand');
+            if (Math.abs(z) >= 9) this.fillBox(x, 1, z, x, Math.abs(z) - 6, z, 'sand');
           }
         }
-        // Deep Canyon Valley / Chasm at x: 25..31 (Puzzle 01 builds bridge at y=0, z=-1..1!)
+        // Canyon Valley / Chasm at x: 25..31 (Puzzle 01 builds glowing bridge!)
         this.fillBox(25, -4, -12, 31, -4, 12, 'stone');
+        this.fillBox(25, -3, -12, 31, -3, 12, 'water');
+        // Bridge cliff anchors & torches
+        this.setBlock(24, 1, -2, 'wood', false); this.setBlock(24, 2, -2, 'glowstone', false);
+        this.setBlock(24, 1, 2, 'wood', false);  this.setBlock(24, 2, 2, 'glowstone', false);
         // Eastern crystal sanctuary (x: 32..50)
         for (let x = 32; x <= 50; x++) {
           for (let z = -12; z <= 12; z++) {
             this.setBlock(x, -1, z, 'stone', false);
             this.setBlock(x, 0, z, 'sand', false);
             if (x >= 38 && x <= 48 && Math.abs(z) <= 7) this.setBlock(x, 1, z, 'sand', false);
-            if (x >= 49 || Math.abs(z) >= 11) this.fillBox(x, 1, z, x, 4, z, 'sand');
+            if (x >= 49 || Math.abs(z) >= 10) this.fillBox(x, 1, z, x, 4 + ((x + z) % 2), z, 'sand');
           }
         }
-        // Glowing Crystal Spires in Canyon
-        this.fillBox(35, 1, -7, 35, 5, -7, 'crystal');
-        this.fillBox(36, 1, 7, 36, 4, 7, 'crystal');
-        this.fillBox(46, 2, -6, 46, 6, -6, 'crystal');
-        this.fillBox(45, 2, 6, 45, 5, 6, 'crystal');
+        this.buildArchway(35, 1, 0, 'z', 'sand', 'crystal');
+        // Towering Crystal Clusters in Canyon
+        [[34, 1, -6, 5], [35, 1, -5, 3], [36, 1, 6, 4], [37, 1, 7, 3], [46, 2, -6, 6], [47, 2, -5, 4], [45, 2, 6, 5], [40, 2, -6, 4]].forEach(([cx, cy, cz, h]) => {
+          this.fillBox(cx, cy, cz, cx, cy + h, cz, 'crystal');
+        });
         // Floating canyon crystal islands
-        this.fillBox(27, 4, -7, 29, 4, -5, 'sand'); this.setBlock(28, 5, -6, 'crystal', false);
-        this.fillBox(27, 5, 6, 29, 5, 8, 'sand'); this.setBlock(28, 6, 7, 'crystal', false);
+        this.fillBox(27, 4, -7, 29, 4, -5, 'sand'); this.fillBox(28, 5, -6, 28, 6, -6, 'crystal');
+        this.fillBox(27, 5, 6, 29, 5, 8, 'sand');   this.fillBox(28, 6, 7, 28, 7, 7, 'crystal');
 
         // ===== REGION 03: FROSTBOUND PEAK (x: -14..14, z: -50..-18) =====
-        // Southern snow foothills (z: -29..-18)
         for (let x = -13; x <= 13; x++) {
           for (let z = -29; z <= -18; z++) {
             this.setBlock(x, -1, z, 'stone', false);
-            this.setBlock(x, 0, z, (Math.abs(x) <= 2 && z <= -22) ? 'ice' : 'snow', false);
-            if (Math.abs(x) >= 10) this.fillBox(x, 1, z, x, 3, z, 'snow');
+            this.setBlock(x, 0, z, (Math.abs(x) <= 2 && z <= -21) ? 'ice' : 'snow', false);
+            if (Math.abs(x) >= 9) this.fillBox(x, 1, z, x, Math.abs(x) - 6, z, 'snow');
           }
         }
-        // Frozen River / Chasm at z: -35..-30 (Puzzle 03 spawns divided platform across z=-34..-31!)
+        // Frozen River / Chasm at z: -35..-30
         this.fillBox(-12, -3, -35, 12, -3, -30, 'ice');
         // Northern snowy peak & ancient ruins (z: -50..-36)
         for (let x = -13; x <= 13; x++) {
@@ -1428,38 +1606,40 @@
             this.setBlock(x, -1, z, 'stone', false);
             for (let y = 0; y < elev; y++) this.setBlock(x, y, z, 'stone', false);
             this.setBlock(x, elev, z, 'snow', false);
+            if (Math.abs(x) >= 11 || z <= -49) this.fillBox(x, elev + 1, z, x, elev + 4, z, 'snow');
           }
         }
-        // Step up from y=0 to y=1 at z=-36
-        this.fillBox(-2, 0, -36, 2, 0, -36, 'stone');
-        // Ice Cave Arch at (-8, 1, -24)
+        // Explorer Campfire near Rendra at (-2, 1, -24)
+        this.setBlock(-2, 1, -24, 'glowstone', false);
+        this.setBlock(-3, 1, -24, 'wood', false);
+        // Ice Cave Arch & Frozen Waterfall
         this.fillBox(-10, 1, -26, -6, 4, -22, 'ice');
-        this.fillBox(-9, 1, -25, -7, 3, -23, null);
-        this.fillBox(-9, 1, -22, -7, 3, -22, null);
-        // Snowy pine trees & ancient ruin pillars
-        this.buildTree(8, 1, -22, true);
-        this.buildTree(-8, 3, -44, true);
-        this.buildTree(9, 3, -45, true);
-        this.fillBox(-5, 3, -47, -5, 6, -47, 'stone');
-        this.fillBox(5, 3, -47, 5, 6, -47, 'stone');
-        this.setBlock(-5, 7, -47, 'glowstone', false);
-        this.setBlock(5, 7, -47, 'glowstone', false);
+        this.fillBox(-9, 1, -25, -7, 3, -22, null);
+        this.fillBox(10, 1, -28, 10, 6, -26, 'ice');
+        // Snowy Pine Forest & Ancient Ruin Pillars
+        this.buildTree(7, 1, -21, true, true);
+        this.buildTree(8, 1, -26, true, false);
+        this.buildTree(-8, 3, -44, true, true);
+        this.buildTree(8, 3, -45, true, true);
+        this.buildArchway(0, 3, -41, 'x', 'stone', 'crystal');
+        this.fillBox(-5, 3, -47, -5, 7, -47, 'stone'); this.setBlock(-5, 8, -47, 'glowstone', false);
+        this.fillBox(5, 3, -47, 5, 7, -47, 'stone');   this.setBlock(5, 8, -47, 'glowstone', false);
 
-        // ===== REGION 04: THE SKY TEMPLE (Floating Islands y: 12..22, z: 22..54) =====
-        // Entry island (z: 22..34)
+        // ===== REGION 04: THE SKY TEMPLE (Floating Islands y: 12..22, z: 22..56) =====
         this.fillBox(-8, 11, 22, 8, 11, 34, 'stone');
         this.fillBox(-8, 12, 22, 8, 12, 34, 'temple');
-        // Bridge to central hall
-        this.fillBox(-2, 12, 35, 2, 12, 37, 'temple');
-        // Central puzzle chamber (z: 38..45)
+        this.fillBox(-2, 12, 35, 2, 12, 37, 'bridge');
         this.fillBox(-10, 11, 38, 10, 11, 45, 'stone');
         this.fillBox(-10, 12, 38, 10, 12, 45, 'temple');
-        // Pillars & golden lanterns
+        // Orbiting decorative mini floating islands
+        [[-14, 15, 29], [14, 16, 31], [-14, 14, 46], [14, 15, 48]].forEach(([ix, iy, iz]) => {
+          this.fillBox(ix - 1, iy, iz - 1, ix + 1, iy, iz + 1, 'temple');
+          this.setBlock(ix, iy + 1, iz, 'crystal', false);
+        });
         [[-8, 39], [8, 39], [-8, 44], [8, 44], [-7, 24], [7, 24]].forEach(([px, pz]) => {
           this.fillBox(px, 13, pz, px, 17, pz, 'temple');
           this.setBlock(px, 18, pz, 'glowstone', false);
         });
-        // Final Boss & Dimensional Portal Island (z: 46..56)
         this.fillBox(-2, 12, 46, 2, 12, 47, 'bridge');
         this.fillBox(-7, 12, 48, 7, 12, 56, 'temple');
         // Giant Dimensional Portal Frame at z = 54
@@ -1468,6 +1648,93 @@
         this.fillBox(-4, 20, 54, 4, 20, 54, 'temple');
         this.setBlock(-4, 21, 54, 'glowstone', false);
         this.setBlock(4, 21, 54, 'glowstone', false);
+      },
+
+      createSignSprite(text, bgColor = 'rgba(12,18,34,0.88)', borderColor = '#38bdf8') {
+        const c = document.createElement('canvas');
+        c.width = 320; c.height = 68;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(4, 4, 312, 60);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(4, 4, 312, 60);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 160, 35, 294);
+        const tex = new THREE.CanvasTexture(c);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+        const sp = new THREE.Sprite(mat);
+        sp.scale.set(3.2, 0.68, 1);
+        return sp;
+      },
+
+      createBeacon(x, y, z, colorHex, height = 16) {
+        const beam = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.14, 0.22, height, 6),
+          new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.24, depthWrite: false })
+        );
+        beam.position.set(x + 0.5, y + height / 2, z + 0.5);
+        this.scene.add(beam);
+      },
+
+      createFloraAndDecor() {
+        // Colorful 3D voxel flowers & grass tufts across Greenfield!
+        const stemGeo = new THREE.BoxGeometry(0.1, 0.35, 0.1);
+        const petalGeo = new THREE.BoxGeometry(0.24, 0.22, 0.24);
+        const tuftGeo = new THREE.BoxGeometry(0.16, 0.32, 0.16);
+        const stemMat = new THREE.MeshLambertMaterial({ color: 0x22c55e });
+        const tuftMat = new THREE.MeshLambertMaterial({ color: 0x4ade80 });
+        const flowerColors = [0xf43f5e, 0xfde047, 0xc084fc, 0x38bdf8, 0xfb923c];
+        const flowerMats = flowerColors.map(col => new THREE.MeshLambertMaterial({ color: col }));
+
+        for (let i = 0; i < 65; i++) {
+          const rx = -14 + Math.floor(((Math.sin(i * 19.3) * 0.5 + 0.5) * 28));
+          const rz = -14 + Math.floor(((Math.cos(i * 31.7) * 0.5 + 0.5) * 28));
+          if (Math.abs(rx) <= 4 && Math.abs(rz) <= 4) continue;
+          if (World.getBlock(rx, 0, rz) !== 'grass' || World.getBlock(rx, 1, rz)) continue;
+          const ox = rx + 0.25 + (i % 5) * 0.12;
+          const oz = rz + 0.25 + ((i * 3) % 5) * 0.12;
+          if (i % 2 === 0) {
+            const g = new THREE.Group();
+            const st = new THREE.Mesh(stemGeo, stemMat); st.position.y = 0.17;
+            const pt = new THREE.Mesh(petalGeo, flowerMats[i % flowerMats.length]); pt.position.y = 0.38;
+            g.add(st, pt);
+            g.position.set(ox, 1, oz);
+            this.scene.add(g);
+          } else {
+            const t = new THREE.Mesh(tuftGeo, tuftMat);
+            t.position.set(ox, 1.15, oz);
+            this.scene.add(t);
+          }
+        }
+
+        // Direction Signboards in Greenfield so players immediately see landmarks!
+        const signs = [
+          ['CRYSTAL CANYON →', [15.5, 7.6, 0.5], '#22d3ee'],
+          ['↑ FROSTBOUND PEAK', [0.5, 7.6, -15.5], '#93c5fd'],
+          ['✦ PORTAL SKY TEMPLE', [0.5, 4.4, 13.5], '#c084fc']
+        ];
+        signs.forEach(([txt, pos, col]) => {
+          const sp = this.createSignSprite(txt, 'rgba(10,16,32,0.88)', col);
+          sp.position.set(pos[0], pos[1], pos[2]);
+          this.scene.add(sp);
+        });
+
+        // Floating glowing ambient fireflies / magical motes
+        const fGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
+        for (let i = 0; i < 36; i++) {
+          const col = i < 16 ? 0xfde047 : (i < 26 ? 0x22d3ee : 0xc084fc);
+          const f = new THREE.Mesh(fGeo, new THREE.MeshBasicMaterial({ color: col }));
+          const bx = i < 16 ? (-12 + (i * 5) % 24) : (i < 26 ? (20 + (i * 7) % 28) : (-8 + (i * 5) % 16));
+          const by = i < 26 ? (2.4 + (i % 4) * 0.9) : (14.5 + (i % 4) * 0.9);
+          const bz = i < 16 ? (-12 + (i * 9) % 24) : (i < 26 ? (-8 + (i * 5) % 16) : (24 + (i * 7) % 28));
+          f.position.set(bx, by, bz);
+          this.scene.add(f);
+          this.fireflies.push({ mesh: f, bx, by, bz, phase: i * 0.7 });
+        }
       },
 
       activateBridge1() {
@@ -1574,20 +1841,31 @@
         const addNPC = (id, label, pos, shirt, hat, pants, onInteract) => {
           const m = this.createHumanoidMesh(shirt, hat, pants);
           m.position.set(pos[0] + 0.5, pos[1], pos[2] + 0.5);
-          // Floating marker diamond above head
+          // Floating nameplate above NPC head
+          const shortName = label.replace(/^\[F\]\s*Bicara:\s*/, '').split('(')[0].trim();
+          const sp = this.createSignSprite(shortName, 'rgba(12,18,34,0.85)', '#fde047');
+          sp.scale.set(2.3, 0.5, 1);
+          sp.position.y = 2.95;
+          m.add(sp);
           const marker = new THREE.Mesh(
-            new THREE.OctahedronGeometry(0.22, 0),
+            new THREE.OctahedronGeometry(0.2, 0),
             new THREE.MeshBasicMaterial({ color: 0xfde047 })
           );
-          marker.position.y = 2.55;
+          marker.position.y = 2.45;
           m.add(marker);
-          this.animatedObjects.push({ mesh: marker, baseY: 2.55, speed: 3, spin: 2 });
+          this.animatedObjects.push({ mesh: marker, baseY: 2.45, speed: 3, spin: 2 });
           this.scene.add(m);
           this.interactables.push({ id, type: 'npc', label, pos: [pos[0] + 0.5, pos[1] + 1, pos[2] + 0.5], mesh: m, onInteract });
         };
 
         const addProp = (id, label, pos, color, onInteract) => {
           const m = this.createPedestal(pos[0], pos[1], pos[2], color);
+          this.createBeacon(pos[0], pos[1] + 1, pos[2], color, 14);
+          const shortLbl = label.replace(/^\[F\]\s*/, '').split('(')[0].trim();
+          const sp = this.createSignSprite(shortLbl, 'rgba(12,18,34,0.86)', '#' + color.toString(16).padStart(6, '0'));
+          sp.scale.set(2.9, 0.58, 1);
+          sp.position.set(0, 2.55, 0);
+          m.add(sp);
           this.interactables.push({ id, type: 'prop', label, pos: [pos[0] + 0.5, pos[1] + 1, pos[2] + 0.5], mesh: m, onInteract });
           return m;
         };
@@ -1729,6 +2007,12 @@
           c.position.x += dt * 0.65;
           if (c.position.x > 70) c.position.x = -50;
         });
+        // Floating ambient fireflies
+        this.fireflies.forEach(f => {
+          f.mesh.position.x = f.bx + Math.sin(time * 0.9 + f.phase) * 0.8;
+          f.mesh.position.y = f.by + Math.sin(time * 1.6 + f.phase) * 0.35;
+          f.mesh.position.z = f.bz + Math.cos(time * 0.8 + f.phase) * 0.8;
+        });
         // Water subtle shimmer
         if (this.materials.water) {
           this.materials.water.opacity = 0.66 + Math.sin(time * 2.4) * 0.08;
@@ -1762,8 +2046,8 @@
     const Player = {
       pos: new THREE.Vector3(0.5, 2.1, 2.5),
       vel: new THREE.Vector3(0, 0, 0),
-      yaw: Math.PI, // facing -Z initially toward village/NPCs
-      pitch: -0.05,
+      yaw: 0, // facing -Z straight toward Pak Bima & village plaza!
+      pitch: -0.04,
       onGround: false,
       thirdPerson: false,
       radius: 0.32,
@@ -1775,6 +2059,7 @@
       joyVec: { x: 0, y: 0 },
       pointerLocked: false,
       draggingLook: false,
+      dragMoved: false,
       lastMouse: { x: 0, y: 0 },
 
       initControls() {
@@ -1801,6 +2086,7 @@
           if (e.code === 'KeyG') { e.preventDefault(); UI.openViz(); }
           if (e.code === 'KeyT') { e.preventDefault(); UI.openTravel(); }
           if (e.code === 'KeyF') { e.preventDefault(); WorldInteract.triggerNearest(); }
+          if (e.code === 'KeyQ') { e.preventDefault(); WorldInteract.placeTargeted(); }
           if (e.code === 'KeyV') { e.preventDefault(); this.toggleCameraMode(); }
 
           if (e.code.startsWith('Digit')) {
@@ -1815,23 +2101,35 @@
           this.keys[e.code] = false;
         });
 
-        // Pointer Lock + fallback drag look
+        // Pointer Lock + seamless Right-Click / Left-Click block build & drag look
         canvas.addEventListener('mousedown', (e) => {
           if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
           AudioFX.init();
-          if (!this.pointerLocked) {
-            if (canvas.requestPointerLock) {
-              try { canvas.requestPointerLock(); } catch (err) {}
-            }
-            this.draggingLook = true;
-            this.lastMouse = { x: e.clientX, y: e.clientY };
+          if (e.button === 2) {
+            e.preventDefault();
+            WorldInteract.placeTargeted();
             return;
           }
-          if (e.button === 0) WorldInteract.breakTargeted();
-          if (e.button === 2) WorldInteract.placeTargeted();
+          if (e.button === 0) {
+            if (this.pointerLocked) {
+              WorldInteract.breakTargeted();
+            } else {
+              if (canvas.requestPointerLock) {
+                try { canvas.requestPointerLock(); } catch (err) {}
+              }
+              this.draggingLook = true;
+              this.dragMoved = false;
+              this.lastMouse = { x: e.clientX, y: e.clientY };
+            }
+          }
         });
 
-        window.addEventListener('mouseup', () => { this.draggingLook = false; });
+        window.addEventListener('mouseup', (e) => {
+          if (this.draggingLook && !this.dragMoved && !this.pointerLocked && e.button === 0 && Game.mode === 'playing' && !UI.hasOpenModal()) {
+            WorldInteract.breakTargeted();
+          }
+          this.draggingLook = false;
+        });
 
         canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
@@ -1849,6 +2147,7 @@
           } else if (this.draggingLook) {
             const dx = e.clientX - this.lastMouse.x;
             const dy = e.clientY - this.lastMouse.y;
+            if (Math.hypot(dx, dy) > 3) this.dragMoved = true;
             this.lastMouse = { x: e.clientX, y: e.clientY };
             this.yaw -= dx * sens * 1.4;
             this.pitch = Math.max(-1.42, Math.min(1.42, this.pitch - dy * sens * 1.4));
@@ -1963,6 +2262,7 @@
         this.pos.set(x, y, z);
         this.vel.set(0, 0, 0);
         if (yaw !== null) this.yaw = yaw;
+        if (World.camera) World.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
       },
 
       update(dt) {
@@ -2041,10 +2341,8 @@
         }
         const bobOffset = moving ? Math.sin(this.bobTime) * 0.055 : 0;
 
-        // Update Camera (1st-person or 3rd-person)
-        World.camera.rotation.order = 'YXZ';
-        World.camera.rotation.y = this.yaw;
-        World.camera.rotation.x = this.pitch;
+        // Update Camera (1st-person or 3rd-person) — ALWAYS reset roll (z = 0) so camera never tilts sideways!
+        World.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
 
         if (this.thirdPerson) {
           const backDist = 4.2;
@@ -2078,36 +2376,41 @@
       nearest: null,
 
       raycastVoxel() {
-        const origin = new THREE.Vector3(Player.pos.x, Player.pos.y + Player.eyeHeight, Player.pos.z);
+        // Exact 3D Amanatides-Woo Grid DDA Voxel Raycaster for crisp block breaking & placement
+        const ox = Player.pos.x, oy = Player.pos.y + Player.eyeHeight, oz = Player.pos.z;
         const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(Player.pitch, Player.yaw, 0, 'YXZ')).normalize();
-        const maxDist = 5.8;
-        const step = 0.08;
-        let lastAir = null;
-        for (let d = 0.25; d <= maxDist; d += step) {
-          const px = origin.x + dir.x * d;
-          const py = origin.y + dir.y * d;
-          const pz = origin.z + dir.z * d;
-          const bx = Math.floor(px), by = Math.floor(py), bz = Math.floor(pz);
-          const t = World.getBlock(bx, by, bz);
-          if (t && BLOCK_DEFS[t].solid) {
-            let normal = [0, 1, 0];
-            if (lastAir) {
-              normal = [
-                Math.sign(lastAir[0] - bx),
-                Math.sign(lastAir[1] - by),
-                Math.sign(lastAir[2] - bz)
-              ];
-              // Ensure axis-aligned single normal
-              if (Math.abs(normal[0]) + Math.abs(normal[1]) + Math.abs(normal[2]) !== 1) {
-                const dx = px - (bx + 0.5), dy = py - (by + 0.5), dz = pz - (bz + 0.5);
-                if (Math.abs(dy) >= Math.abs(dx) && Math.abs(dy) >= Math.abs(dz)) normal = [0, Math.sign(dy), 0];
-                else if (Math.abs(dx) >= Math.abs(dz)) normal = [Math.sign(dx), 0, 0];
-                else normal = [0, 0, Math.sign(dz)];
-              }
-            }
-            return { block: [bx, by, bz], normal, type: t };
+        const dx = dir.x, dy = dir.y, dz = dir.z;
+
+        let x = Math.floor(ox), y = Math.floor(oy), z = Math.floor(oz);
+        const stepX = dx >= 0 ? 1 : -1;
+        const stepY = dy >= 0 ? 1 : -1;
+        const stepZ = dz >= 0 ? 1 : -1;
+
+        const tDeltaX = dx !== 0 ? Math.abs(1 / dx) : 1e9;
+        const tDeltaY = dy !== 0 ? Math.abs(1 / dy) : 1e9;
+        const tDeltaZ = dz !== 0 ? Math.abs(1 / dz) : 1e9;
+
+        let tMaxX = dx !== 0 ? ((dx > 0 ? (x + 1 - ox) : (ox - x)) * tDeltaX) : 1e9;
+        let tMaxY = dy !== 0 ? ((dy > 0 ? (y + 1 - oy) : (oy - y)) * tDeltaY) : 1e9;
+        let tMaxZ = dz !== 0 ? ((dz > 0 ? (z + 1 - oz) : (oz - z)) * tDeltaZ) : 1e9;
+
+        let normal = [0, 1, 0];
+        let dist = 0;
+        const maxDist = 6.5;
+
+        for (let i = 0; i < 40; i++) {
+          if (tMaxX < tMaxY && tMaxX < tMaxZ) {
+            x += stepX; dist = tMaxX; tMaxX += tDeltaX; normal = [-stepX, 0, 0];
+          } else if (tMaxY < tMaxZ) {
+            y += stepY; dist = tMaxY; tMaxY += tDeltaY; normal = [0, -stepY, 0];
+          } else {
+            z += stepZ; dist = tMaxZ; tMaxZ += tDeltaZ; normal = [0, 0, -stepZ];
           }
-          lastAir = [bx, by, bz];
+          if (dist > maxDist) break;
+          const t = World.getBlock(x, y, z);
+          if (t && BLOCK_DEFS[t].solid) {
+            return { block: [x, y, z], normal, type: t };
+          }
         }
         return null;
       },
@@ -2186,13 +2489,13 @@
         if (ty < 0 || ty > 28) return;
         if (World.getBlock(tx, ty, tz)) return;
 
-        // Prevent placing inside player collision box!
-        const r = Player.radius + 0.05;
+        // Prevent placing inside player collision box (tight fit so adjacent placement feels natural)
+        const r = Player.radius - 0.02;
         const overlapX = (tx + 1 > Player.pos.x - r) && (tx < Player.pos.x + r);
-        const overlapY = (ty + 1 > Player.pos.y) && (ty < Player.pos.y + Player.height);
+        const overlapY = (ty + 1 > Player.pos.y + 0.05) && (ty < Player.pos.y + Player.height);
         const overlapZ = (tz + 1 > Player.pos.z - r) && (tz < Player.pos.z + r);
         if (overlapX && overlapY && overlapZ) {
-          UI.toast('Tidak bisa memasang blok di posisi tubuhmu!');
+          UI.toast('Mundur sedikit agar blok tidak menimpa tubuhmu!');
           return;
         }
 
@@ -3205,7 +3508,7 @@
        14. UI MANAGER, SETTINGS & MAIN GAME CONTROLLER
        ========================================================================= */
     const GameSettings = {
-      data: { bgmVol: 35, sfxVol: 60, sensitivity: 5, pixelated: true, mobileMode: 'auto' },
+      data: { bgmVol: 35, sfxVol: 60, sensitivity: 5, pixelated: false, mobileMode: 'auto' },
 
       load() {
         try {
@@ -3246,7 +3549,7 @@
         document.getElementById('set-sens').value = this.data.sensitivity;
         document.getElementById('set-sens-lbl').textContent = this.data.sensitivity;
         const pBtn = document.getElementById('set-pixel-btn');
-        if (pBtn) pBtn.textContent = this.data.pixelated ? 'AKTIF' : 'HALUS';
+        if (pBtn) pBtn.textContent = this.data.pixelated ? 'RETRO PIXEL' : 'CRISP HD';
         const mBtn = document.getElementById('set-mob-btn');
         if (mBtn) mBtn.textContent = this.data.mobileMode.toUpperCase();
 
@@ -3321,7 +3624,7 @@
           </div>
         `).join('');
         const activeKey = HOTBAR_KEYS[Game.state.hotbarIdx];
-        document.getElementById('hud-block-name').textContent = `${BLOCK_DEFS[activeKey].name} (${Game.state.hotbarIdx + 1}) • Klik Kiri Pecah / Kanan Pasang`;
+        document.getElementById('hud-block-name').textContent = `${BLOCK_DEFS[activeKey].name} (${Game.state.hotbarIdx + 1}) • Klik Kiri: Pecah | Klik Kanan / [Q]: Pasang`;
       },
 
       openInventory() {
@@ -3435,7 +3738,7 @@
       defaultState() {
         return {
           pos: [0.5, 2.2, 2.5],
-          yaw: Math.PI,
+          yaw: 0,
           currentRegion: 'GREENFIELD',
           hotbarIdx: 0,
           inventory: { grass: 32, dirt: 32, stone: 32, wood: 32, sand: 24, ice: 24, crystal: 16, glowstone: 16 },
@@ -3497,7 +3800,7 @@
         World.rebuildAllMeshes();
         World.collectibles.forEach(c => { c.mesh.visible = true; });
         if (World.regionBeams.finalPortal) World.regionBeams.finalPortal.visible = false;
-        Player.teleport(0.5, 2.2, 2.5, Math.PI);
+        Player.teleport(0.5, 2.2, 2.5, 0);
         UI.renderHotbar();
         UI.updateQuestHUD();
         UI.openModal('modal-objectives');
@@ -3526,7 +3829,7 @@
         if (this.state.solvedPuzzles.includes('p3')) World.activateBridge3();
         World.rebuildAllMeshes();
         if (World.regionBeams.finalPortal) World.regionBeams.finalPortal.visible = !!this.state.bossDefeated;
-        Player.teleport(this.state.pos[0], this.state.pos[1], this.state.pos[2], this.state.yaw ?? Math.PI);
+        Player.teleport(this.state.pos[0], this.state.pos[1], this.state.pos[2], this.state.yaw ?? 0);
         document.getElementById('screen-menu').classList.add('hidden');
         document.getElementById('hud').classList.add('active');
         document.getElementById('hud-region').textContent = this.state.currentRegion;
@@ -3600,7 +3903,8 @@
 
       fastTravel(x, y, z) {
         AudioFX.play('portal');
-        Player.teleport(x, y, z, Math.PI);
+        const yaw = z >= 18 ? Math.PI : (x >= 17 ? -Math.PI / 2 : 0);
+        Player.teleport(x, y, z, yaw);
         UI.closeModal('modal-travel');
         UI.toast('✦ Fast Travel berhasil!');
       },
