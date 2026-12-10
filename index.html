@@ -6,7 +6,7 @@
   <title>OFFSTAGE: The Numbers Behind the Music</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <style>
     :root {
       --bg-deep: #090b14;
@@ -47,6 +47,11 @@
       overflow: hidden;
       user-select: none;
       -webkit-font-smoothing: antialiased;
+    }
+
+    input, textarea, code, .formula-math {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     body.font-lg { --dialogue-size: 19px; }
@@ -170,14 +175,17 @@
     #screen-menu {
       position: relative;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      justify-content: flex-start;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 58px 20px 24px;
     }
 
     .menu-bg-layer {
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: 0;
+      pointer-events: none;
     }
 
     .menu-bg-layer svg {
@@ -213,10 +221,11 @@
       z-index: 5;
       width: 100%;
       max-width: 1120px;
-      padding: 36px 28px;
+      margin: auto 0;
+      padding: 16px 12px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      gap: 36px;
       align-items: center;
     }
 
@@ -368,15 +377,13 @@
     }
 
     .menu-footer-disclaimer {
-      position: absolute;
-      bottom: 14px;
-      left: 0;
-      right: 0;
+      position: relative;
+      width: 100%;
       text-align: center;
       font-size: 11.5px;
-      color: rgba(148, 163, 184, 0.75);
+      color: rgba(148, 163, 184, 0.78);
       z-index: 5;
-      padding: 0 16px;
+      padding: 14px 16px 4px;
     }
 
     .audio-float-btn {
@@ -407,9 +414,10 @@
       min-height: 100%;
       width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 32px 20px 48px;
+      justify-content: flex-start;
+      padding: 64px 20px 48px;
       background: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.14), transparent 45%),
                   radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.14), transparent 45%),
                   #090b14;
@@ -418,6 +426,7 @@
     .glass-card {
       width: 100%;
       max-width: 920px;
+      margin: auto 0;
       background: rgba(14, 19, 36, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 24px;
@@ -640,15 +649,16 @@
       top: 0;
       left: 0;
       right: 0;
+      height: 60px;
       z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      padding-right: 126px; /* room for audio pill */
-      background: linear-gradient(180deg, rgba(7, 9, 18, 0.88) 0%, transparent 100%);
-      gap: 12px;
-      flex-wrap: wrap;
+      padding: 10px 20px;
+      padding-right: 132px; /* room for audio pill */
+      background: linear-gradient(180deg, rgba(7, 9, 18, 0.92) 0%, transparent 100%);
+      gap: 10px;
+      flex-wrap: nowrap;
     }
 
     .hud-left {
@@ -732,7 +742,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 175px;
+      bottom: 180px;
       top: 66px;
       z-index: 10;
       display: flex;
@@ -741,11 +751,13 @@
       gap: 20px;
       padding: 0 24px;
       pointer-events: none;
+      overflow: hidden;
     }
 
     .char-slot {
-      width: clamp(200px, 26vw, 320px);
-      height: clamp(270px, 50vh, 430px);
+      width: clamp(165px, 24vw, 310px);
+      height: min(100%, 420px);
+      max-height: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -921,7 +933,7 @@
        ============================================================ */
     .vn-activity-overlay {
       position: absolute;
-      inset: 60px 18px 18px;
+      inset: 66px 18px 18px;
       z-index: 35;
       display: none;
       align-items: center;
@@ -1088,19 +1100,21 @@
 
     .bar-chart-wrap {
       display: flex;
-      align-items: flex-end;
+      align-items: stretch;
       gap: 12px;
-      height: 170px;
-      padding: 18px 16px 8px;
+      height: 184px;
+      padding: 14px 16px 10px;
       background: rgba(7, 10, 22, 0.7);
       border: 1px solid rgba(255,255,255,0.09);
       border-radius: 14px;
       margin: 12px 0;
       position: relative;
+      overflow: hidden;
     }
 
     .bar-col {
       flex: 1;
+      min-width: 0;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -1109,12 +1123,23 @@
       gap: 6px;
     }
 
+    .bar-track {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      min-height: 0;
+    }
+
     .bar-fill {
       width: 100%;
       max-width: 56px;
       border-radius: 8px 8px 3px 3px;
       background: linear-gradient(180deg, #38bdf8, #2563eb);
-      transition: height 0.3s ease, background 0.3s ease;
+      transition: height 0.18s ease, background 0.25s ease;
       position: relative;
     }
 
@@ -1414,15 +1439,25 @@
     }
 
     /* Responsive adjustments */
+    @media (max-width: 1120px) {
+      .location-pill { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .hud-progress-wrap { display: none; }
+    }
+
     @media (max-width: 860px) {
-      .menu-content { grid-template-columns: 1fr; gap: 24px; padding-top: 64px; overflow-y: auto; max-height: 100vh; }
+      .menu-content { grid-template-columns: 1fr; gap: 22px; padding: 8px 4px; }
       .identity-grid { grid-template-columns: 1fr; }
       .roadmap-grid { grid-template-columns: 1fr; }
       .lesson-grid-2 { grid-template-columns: 1fr; }
-      .vn-hud { padding-right: 110px; }
-      .location-pill, .hud-progress-wrap { display: none; }
+      .glass-card { padding: 22px 18px; }
+      .vn-hud { padding: 8px 12px; padding-right: 112px; }
+      .chapter-badge { font-size: 11px; padding: 5px 10px; }
+      .hud-btn { padding: 6px 9px; font-size: 11.5px; }
       .vn-stage { bottom: 180px; }
-      .char-slot { width: 175px; height: 245px; }
+      .char-slot { width: 155px; height: min(100%, 245px); }
       .vn-box { padding: 20px 16px 14px; min-height: 150px; }
       .activity-card { padding: 18px 16px; }
       .slider-row { grid-template-columns: 115px 1fr 44px; font-size: 12px; }
@@ -1552,7 +1587,7 @@
                 <label for="player-name-input" style="display:block;font-size:13px;font-weight:700;color:var(--amber-soft);margin-bottom:8px;">
                   Nama Panggilan Kamu
                 </label>
-                <input id="player-name-input" class="input-field" type="text" maxlength="20" placeholder="Masukkan namamu (misal: Raya, Dika, Nadya...)" value="" oninput="Game.updatePassPreview()" />
+                <input id="player-name-input" class="input-field" type="text" maxlength="20" placeholder="Masukkan namamu (misal: Raya, Dika, Nadya...)" value="" oninput="Game.updatePassPreview()" onkeydown="if(event.key==='Enter') Game.confirmIdentity()" />
                 <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">
                   Nama ini akan muncul secara dinamis di percakapan tim dan sertifikat digital akhir.
                 </div>
@@ -1800,9 +1835,9 @@
           <input type="range" id="vol-sfx" min="0" max="100" value="60" style="width:100%;" oninput="Settings.setSfxVolume(this.value)" />
         </div>
 
-        <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
           <span style="font-size:12.5px;color:var(--text-muted);">Hapus progres tersimpan di browser ini</span>
-          <button class="btn btn-sm btn-rose" onclick="Game.resetAllData()">Reset Progres</button>
+          <button id="btn-reset-progress" class="btn btn-sm btn-rose" onclick="Game.resetAllData()">Reset Progres</button>
         </div>
       </div>
     </div>
@@ -1860,6 +1895,30 @@
        Complete Single-File Educational Visual Novel Engine (Pure Vanilla JS)
        ========================================================================= */
     const APP_STORAGE_KEY = 'offstage_stat_vn_v1';
+
+    const SafeStorage = {
+      mem: {},
+      get(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return this.mem[k] ?? null; }
+      },
+      set(k, v) {
+        this.mem[k] = String(v);
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      },
+      remove(k) {
+        delete this.mem[k];
+        try { window.localStorage.removeItem(k); } catch (e) {}
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\x22/g, '&quot;')
+        .replace(/\x27/g, '&#39;');
+    }
 
     /* =========================================================================
        1. STATISTICAL ENGINE (STRICTLY DATA TUNGGAL)
@@ -3137,6 +3196,34 @@
         vals: [8, 9, 10, 11, 12]
       },
 
+      resetAll() {
+        this.sim1State = {
+          songs: [
+            { name: 'Velvet Static', val: 15 },
+            { name: '3 AM at Kemang', val: 18 },
+            { name: 'Neon Polaroid', val: 15 },
+            { name: 'Paper Planes', val: 12 },
+            { name: 'Cassette Hearts', val: 20 }
+          ],
+          sortedView: false,
+          spiked: false,
+          testedSpike: false
+        };
+        this.sim2State = {
+          cities: [
+            { city: 'Bandung', val: 18 },
+            { city: 'Solo', val: 12 },
+            { city: 'Surabaya', val: 25 },
+            { city: 'Yogyakarta', val: 15 },
+            { city: 'Jakarta', val: 30 },
+            { city: 'Malang', val: 20 },
+            { city: 'Semarang', val: 22 }
+          ],
+          isSorted: false
+        };
+        this.sim3State = { preset: 'stabil', vals: [8, 9, 10, 11, 12] };
+      },
+
       render(simId) {
         const box = document.getElementById('vn-activity-content');
         if (simId === 'sim1') this.renderSim1(box);
@@ -3146,14 +3233,6 @@
 
       renderSim1(box) {
         const st = this.sim1State;
-        const list = st.sortedView ? [...st.songs].sort((a, b) => a.val - b.val) : st.songs;
-        const vals = st.songs.map(s => s.val);
-        const mean = StatMath.mean(vals);
-        const median = StatMath.median(vals);
-        const modeObj = StatMath.mode(vals);
-        const modeStr = modeObj.values.length ? modeObj.values.join(' & ') : 'Tidak ada';
-        const maxVal = Math.max(60, ...vals);
-
         box.innerHTML = `
           <div class="activity-tag amber">SIMULASI INTERAKTIF 01 • STREAMING MIXER</div>
           <div class="activity-title">Lab Mean, Median & Modus (Data Streaming Fiktif)</div>
@@ -3164,72 +3243,103 @@
           <div class="sim-stat-grid">
             <div class="sim-stat-card">
               <div class="sim-stat-label">Mean (Rata-rata)</div>
-              <div class="sim-stat-val" style="color:var(--amber-soft);">${StatMath.fmt(mean)}</div>
+              <div class="sim-stat-val" id="sim1-mean" style="color:var(--amber-soft);"></div>
             </div>
             <div class="sim-stat-card">
               <div class="sim-stat-label">Median (Tengah)</div>
-              <div class="sim-stat-val" style="color:var(--cyan-soft);">${StatMath.fmt(median)}</div>
+              <div class="sim-stat-val" id="sim1-median" style="color:var(--cyan-soft);"></div>
             </div>
             <div class="sim-stat-card">
               <div class="sim-stat-label">Modus (Terbanyak)</div>
-              <div class="sim-stat-val" style="color:#a7f3d0;font-size:20px;">${modeStr}</div>
-              <div style="font-size:11px;color:var(--text-dim);margin-top:2px;">${modeObj.type}</div>
+              <div class="sim-stat-val" id="sim1-mode" style="color:#a7f3d0;font-size:20px;"></div>
+              <div id="sim1-mode-type" style="font-size:11px;color:var(--text-dim);margin-top:2px;"></div>
             </div>
           </div>
 
-          <div class="bar-chart-wrap">
-            ${list.map(s => {
-              const pct = Math.max(12, Math.round((s.val / maxVal) * 100));
-              const isOutlier = s.val >= 45;
-              return `
-                <div class="bar-col">
-                  <div class="bar-val-lbl">${s.val}k</div>
-                  <div class="bar-fill ${isOutlier ? 'outlier' : ''}" style="height:${pct}%;"></div>
-                  <div class="bar-name-lbl" title="${s.name}">${s.name}</div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+          <div class="bar-chart-wrap" id="sim1-chart"></div>
 
           <div style="margin:10px 0;">
             ${st.songs.map((s, idx) => `
               <div class="slider-row">
                 <span style="font-weight:600;color:#e2e8f0;">${s.name}</span>
-                <input type="range" min="5" max="60" value="${s.val}" oninput="Simulations.updateSim1(${idx}, this.value)" />
-                <span style="font-family:var(--font-mono);text-align:right;color:var(--amber-soft);">${s.val}k</span>
+                <input id="sim1-slider-${idx}" type="range" min="5" max="60" value="${s.val}" oninput="Simulations.updateSim1(${idx}, this.value)" />
+                <span id="sim1-val-${idx}" style="font-family:var(--font-mono);text-align:right;color:var(--amber-soft);">${s.val}k</span>
               </div>
             `).join('')}
           </div>
 
-          <div class="mission-box">
-            <strong>Misi Mini Raka:</strong> ${st.testedSpike
-              ? '✔ Hebat! Kamu sudah melihat sendiri: saat satu lagu melonjak ekstrem, Mean ikut melambung jauh, sementara Median tetap menjaga titik tengah yang stabil!'
-              : 'Klik tombol <strong>"⚡ Simulasi Viral Spike"</strong> di bawah untuk menguji kepekaan Mean vs Median terhadap data ekstrem!'}
-          </div>
+          <div class="mission-box" id="sim1-mission"></div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:14px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-sm ${st.sortedView ? 'btn-cyan' : ''}" onclick="Simulations.toggleSim1Sort()">
-                ${st.sortedView ? '✔ Urut Kecil → Besar' : '⇅ Urutkan Grafik'}
-              </button>
-              <button class="btn btn-sm btn-rose" onclick="Simulations.triggerSim1Spike()">
-                ${st.spiked ? '↺ Reset Normal' : '⚡ Simulasi Viral Spike!'}
-              </button>
+              <button id="sim1-sort-btn" class="btn btn-sm" onclick="Simulations.toggleSim1Sort()"></button>
+              <button id="sim1-spike-btn" class="btn btn-sm btn-rose" onclick="Simulations.triggerSim1Spike()"></button>
             </div>
             <button class="btn btn-primary" onclick="VN.finishActivity()">Lanjut Cerita →</button>
           </div>
         `;
+        this.syncSim1();
+      },
+
+      syncSim1() {
+        const st = this.sim1State;
+        const list = st.sortedView ? [...st.songs].sort((a, b) => a.val - b.val) : st.songs;
+        const vals = st.songs.map(s => s.val);
+        const mean = StatMath.mean(vals);
+        const median = StatMath.median(vals);
+        const modeObj = StatMath.mode(vals);
+        const modeStr = modeObj.values.length ? modeObj.values.join(' & ') : 'Tidak ada';
+        const maxVal = Math.max(60, ...vals);
+
+        const meanEl = document.getElementById('sim1-mean');
+        if (!meanEl) return;
+        meanEl.textContent = StatMath.fmt(mean);
+        document.getElementById('sim1-median').textContent = StatMath.fmt(median);
+        document.getElementById('sim1-mode').textContent = modeStr;
+        document.getElementById('sim1-mode-type').textContent = modeObj.type;
+
+        document.getElementById('sim1-chart').innerHTML = list.map(s => {
+          const px = Math.max(14, Math.round((s.val / maxVal) * 112));
+          const isOutlier = s.val >= 45;
+          return `
+            <div class="bar-col">
+              <div class="bar-track">
+                <div class="bar-val-lbl">${s.val}k</div>
+                <div class="bar-fill ${isOutlier ? 'outlier' : ''}" style="height:${px}px;"></div>
+              </div>
+              <div class="bar-name-lbl" title="${s.name}">${s.name}</div>
+            </div>
+          `;
+        }).join('');
+
+        st.songs.forEach((s, idx) => {
+          const sl = document.getElementById('sim1-slider-' + idx);
+          const vl = document.getElementById('sim1-val-' + idx);
+          if (sl && Number(sl.value) !== s.val) sl.value = s.val;
+          if (vl) vl.textContent = s.val + 'k';
+        });
+
+        document.getElementById('sim1-mission').innerHTML = `<strong>Misi Mini Raka:</strong> ${st.testedSpike
+          ? '✔ Hebat! Kamu sudah melihat sendiri: saat satu lagu melonjak ekstrem, Mean ikut melambung jauh, sementara Median tetap menjaga titik tengah yang stabil!'
+          : 'Klik tombol <strong>"⚡ Simulasi Viral Spike"</strong> di bawah untuk menguji kepekaan Mean vs Median terhadap data ekstrem!'}`;
+
+        const sortBtn = document.getElementById('sim1-sort-btn');
+        sortBtn.className = 'btn btn-sm ' + (st.sortedView ? 'btn-cyan' : '');
+        sortBtn.textContent = st.sortedView ? '✔ Urut Kecil → Besar' : '⇅ Urutkan Grafik';
+
+        document.getElementById('sim1-spike-btn').textContent = st.spiked ? '↺ Reset Normal' : '⚡ Simulasi Viral Spike!';
       },
 
       updateSim1(idx, val) {
         this.sim1State.songs[idx].val = Number(val);
-        this.renderSim1(document.getElementById('vn-activity-content'));
+        if (idx === 4 && Number(val) < 45) this.sim1State.spiked = false;
+        this.syncSim1();
       },
 
       toggleSim1Sort() {
         AudioEngine.playSfx('click');
         this.sim1State.sortedView = !this.sim1State.sortedView;
-        this.renderSim1(document.getElementById('vn-activity-content'));
+        this.syncSim1();
       },
 
       triggerSim1Spike() {
@@ -3238,52 +3348,80 @@
         st.spiked = !st.spiked;
         st.testedSpike = true;
         st.songs[4].val = st.spiked ? 60 : 20;
-        this.renderSim1(document.getElementById('vn-activity-content'));
+        this.syncSim1();
       },
 
       renderSim2(box) {
         const st = this.sim2State;
-        const displayList = st.isSorted ? [...st.cities].sort((a, b) => a.val - b.val) : st.cities;
-        const vals = st.cities.map(c => c.val);
-        const q = StatMath.quartiles(vals);
-        const minV = q.sorted[0];
-        const maxV = q.sorted[q.sorted.length - 1];
-        const span = Math.max(1, maxV - minV);
-        const pQ1 = ((q.q1 - minV) / span) * 100;
-        const pQ2 = ((q.q2 - minV) / span) * 100;
-        const pQ3 = ((q.q3 - minV) / span) * 100;
-
         box.innerHTML = `
           <div class="activity-tag rose">SIMULASI INTERAKTIF 02 • QUARTILE SORTER</div>
           <div class="activity-title">Meja Pemilah Kuartil Penjualan Kaos Tur (7 Kota)</div>
           <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:10px;">
-            Langkah wajib kuartil adalah mengurutkan data! Klik <strong>"Urutkan Data"</strong> untuk membuka posisi Q₁, Q₂, dan Q₃, lalu ubah angka tiap kota untuk melihat pergeseran Box-Plot.
+            Langkah wajib kuartil adalah mengurutkan data! Atur angka penjualan (lusin) tiap kota di bawah, lalu klik <strong>"Urutkan Data"</strong> untuk membuka pita urutan Q₁, Q₂, Q₃ dan Box-Plot secara live.
           </p>
 
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;">
-            ${displayList.map((item, idx) => {
-              let hl = '';
-              let tag = '';
-              if (st.isSorted) {
-                if (idx === 1) { hl = 'hl-q1'; tag = ' • Q₁'; }
-                else if (idx === 3) { hl = 'hl-q2'; tag = ' • Q₂'; }
-                else if (idx === 5) { hl = 'hl-q3'; tag = ' • Q₃'; }
-              }
-              const origIdx = st.cities.findIndex(c => c.city === item.city);
-              return `
-                <div class="data-pill ${hl}" style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:108px;padding:10px;">
-                  <span style="font-size:11px;font-family:var(--font-sans);opacity:0.85;">${item.city}${tag}</span>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <button class="btn btn-sm" style="padding:2px 8px;" onclick="Simulations.adjustSim2(${origIdx}, -1)">−</button>
-                    <span style="font-size:18px;">${item.val}</span>
-                    <button class="btn btn-sm" style="padding:2px 8px;" onclick="Simulations.adjustSim2(${origIdx}, 1)">+</button>
-                  </div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:8px;">
+            Data Penjualan Per Kota (Klik − / + untuk mengubah)
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 14px;">
+            ${st.cities.map((item, origIdx) => `
+              <div class="data-pill" style="display:flex;flex-direction:column;align-items:center;gap:6px;min-width:108px;padding:9px 10px;">
+                <span style="font-size:11.5px;font-family:var(--font-sans);color:var(--text-muted);">${item.city}</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" class="btn btn-sm" style="padding:2px 9px;" onclick="Simulations.adjustSim2(${origIdx}, -1)">−</button>
+                  <span id="sim2-val-${origIdx}" style="font-size:18px;min-width:24px;text-align:center;">${item.val}</span>
+                  <button type="button" class="btn btn-sm" style="padding:2px 9px;" onclick="Simulations.adjustSim2(${origIdx}, 1)">+</button>
                 </div>
-              `;
-            }).join('')}
+              </div>
+            `).join('')}
           </div>
 
-          ${st.isSorted ? `
+          <div id="sim2-results"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px;">
+            <button id="sim2-sort-btn" class="btn btn-cyan" onclick="Simulations.toggleSim2Sort()"></button>
+            <button id="sim2-next-btn" class="btn btn-primary" onclick="VN.finishActivity()"></button>
+          </div>
+        `;
+        this.syncSim2();
+      },
+
+      syncSim2() {
+        const st = this.sim2State;
+        st.cities.forEach((c, idx) => {
+          const el = document.getElementById('sim2-val-' + idx);
+          if (el) el.textContent = c.val;
+        });
+
+        const res = document.getElementById('sim2-results');
+        if (!res) return;
+
+        if (st.isSorted) {
+          const sortedObjs = [...st.cities].sort((a, b) => a.val - b.val);
+          const vals = sortedObjs.map(c => c.val);
+          const q = StatMath.quartiles(vals);
+          const minV = q.sorted[0];
+          const maxV = q.sorted[q.sorted.length - 1];
+          const span = Math.max(1, maxV - minV);
+          const pQ1 = ((q.q1 - minV) / span) * 100;
+          const pQ2 = ((q.q2 - minV) / span) * 100;
+          const pQ3 = ((q.q3 - minV) / span) * 100;
+
+          res.innerHTML = `
+            <div class="info-subcard" style="margin-bottom:12px;">
+              <h4>Data Terurut (Kecil → Besar) & Posisi Kuartil</h4>
+              <div class="data-pill-row">
+                ${sortedObjs.map((item, idx) => {
+                  let hl = '';
+                  let tag = '';
+                  if (idx === 1) { hl = 'hl-q1'; tag = ' (Q₁)'; }
+                  else if (idx === 3) { hl = 'hl-q2'; tag = ' (Q₂)'; }
+                  else if (idx === 5) { hl = 'hl-q3'; tag = ' (Q₃)'; }
+                  return `<span class="data-pill ${hl}" title="${item.city}">${item.val}${tag} <small style="font-family:var(--font-sans);font-weight:500;opacity:0.75;">${item.city}</small></span>`;
+                }).join('')}
+              </div>
+            </div>
+
             <div class="sim-stat-grid">
               <div class="sim-stat-card"><div class="sim-stat-label">Q₁ (Kuartil Bawah)</div><div class="sim-stat-val" style="color:var(--cyan-soft);">${StatMath.fmt(q.q1)}</div></div>
               <div class="sim-stat-card"><div class="sim-stat-label">Q₂ (Median)</div><div class="sim-stat-val" style="color:var(--amber-soft);">${StatMath.fmt(q.q2)}</div></div>
@@ -3308,65 +3446,56 @@
                 <span>Max: ${maxV}</span>
               </div>
             </div>
-          ` : `
+          `;
+        } else {
+          res.innerHTML = `
             <div class="mission-box" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.45);color:#fef3c7;">
               Data masih acak! Ingat aturan emas Kuartil: <strong>urutkan data dari terkecil ke terbesar terlebih dahulu</strong> sebelum menentukan Q₁, Q₂, dan Q₃.
             </div>
-          `}
+          `;
+        }
 
-          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px;">
-            <button class="btn btn-cyan" onclick="Simulations.toggleSim2Sort()">
-              ${st.isSorted ? '↺ Acak Kembali' : '⇅ Urutkan Data & Tampilkan Kuartil'}
-            </button>
-            <button class="btn btn-primary" ${st.isSorted ? '' : 'disabled'} onclick="VN.finishActivity()">
-              ${st.isSorted ? 'Lanjut Cerita →' : 'Urutkan Data Dulu'}
-            </button>
-          </div>
-        `;
+        document.getElementById('sim2-sort-btn').textContent = st.isSorted ? '↺ Sembunyikan Urutan' : '⇅ Urutkan Data & Tampilkan Kuartil';
+        const nextBtn = document.getElementById('sim2-next-btn');
+        nextBtn.disabled = !st.isSorted;
+        nextBtn.textContent = st.isSorted ? 'Lanjut Cerita →' : 'Urutkan Data Dulu';
       },
 
       toggleSim2Sort() {
         AudioEngine.playSfx('chime');
         this.sim2State.isSorted = !this.sim2State.isSorted;
-        this.renderSim2(document.getElementById('vn-activity-content'));
+        this.syncSim2();
       },
 
       adjustSim2(idx, delta) {
         AudioEngine.playSfx('click');
         const next = Math.max(5, Math.min(60, this.sim2State.cities[idx].val + delta));
         this.sim2State.cities[idx].val = next;
-        this.renderSim2(document.getElementById('vn-activity-content'));
+        this.syncSim2();
       },
 
       renderSim3(box) {
         const vals = this.sim3State.vals;
-        const m = StatMath.mean(vals);
-        const sr = StatMath.meanDeviation(vals);
-        const v = StatMath.variance(vals);
-        const s = StatMath.stdDev(vals);
-        const stability = s <= 1.8 ? { label: 'SANGAT STABIL', color: '#10b981' }
-          : (s <= 3.2 ? { label: 'CUKUP STABIL', color: '#f59e0b' } : { label: 'FLUKTUATIF / BERISIKO', color: '#f43f5e' });
-
         box.innerHTML = `
           <div class="activity-tag emerald">SIMULASI INTERAKTIF 03 • CONSISTENCY RADAR</div>
           <div class="activity-title">Lab Simpangan Rata-rata (SR) & Simpangan Baku (S)</div>
           <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:10px;">
-            Bandingkan preset <strong>Venue A (Stabil)</strong> dan <strong>Venue B (Fluktuatif)</strong> — keduanya punya Mean sama (10), lalu ubah angka penonton harian (ratus orang) untuk melihat efeknya ke SR dan S!
+            Bandingkan preset <strong>Venue A (Stabil)</strong> dan <strong>Venue B (Fluktuatif)</strong> — keduanya punya Mean sama (10), lalu geser slider penonton harian (ratus orang) untuk melihat efeknya ke SR dan S!
           </p>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <button class="btn btn-sm ${this.sim3State.preset === 'stabil' ? 'btn-emerald' : ''}" onclick="Simulations.loadSim3Preset('stabil')">Venue A: Stabil [8, 9, 10, 11, 12]</button>
-            <button class="btn btn-sm ${this.sim3State.preset === 'fluktuatif' ? 'btn-rose' : ''}" onclick="Simulations.loadSim3Preset('fluktuatif')">Venue B: Fluktuatif [4, 7, 10, 13, 16]</button>
-            <button class="btn btn-sm ${this.sim3State.preset === 'bulat' ? 'btn-cyan' : ''}" onclick="Simulations.loadSim3Preset('bulat')">Contoh S Bulat [7, 9, 10, 11, 13]</button>
+            <button id="sim3-pre-stabil" class="btn btn-sm" onclick="Simulations.loadSim3Preset('stabil')">Venue A: Stabil [8, 9, 10, 11, 12]</button>
+            <button id="sim3-pre-fluktuatif" class="btn btn-sm" onclick="Simulations.loadSim3Preset('fluktuatif')">Venue B: Fluktuatif [4, 7, 10, 13, 16]</button>
+            <button id="sim3-pre-bulat" class="btn btn-sm" onclick="Simulations.loadSim3Preset('bulat')">Contoh S Bulat [7, 9, 10, 11, 13]</button>
           </div>
 
           <div class="sim-stat-grid">
-            <div class="sim-stat-card"><div class="sim-stat-label">Mean (x̄)</div><div class="sim-stat-val">${StatMath.fmt(m)}</div></div>
-            <div class="sim-stat-card"><div class="sim-stat-label">Simpangan Rata-rata (SR)</div><div class="sim-stat-val" style="color:var(--cyan-soft);">${StatMath.fmt(sr)}</div></div>
-            <div class="sim-stat-card"><div class="sim-stat-label">Simpangan Baku (S)</div><div class="sim-stat-val" style="color:${stability.color};">${StatMath.fmt(s)}</div></div>
+            <div class="sim-stat-card"><div class="sim-stat-label">Mean (x̄)</div><div class="sim-stat-val" id="sim3-mean"></div></div>
+            <div class="sim-stat-card"><div class="sim-stat-label">Simpangan Rata-rata (SR)</div><div class="sim-stat-val" id="sim3-sr" style="color:var(--cyan-soft);"></div></div>
+            <div class="sim-stat-card"><div class="sim-stat-label">Simpangan Baku (S)</div><div class="sim-stat-val" id="sim3-sd"></div></div>
             <div class="sim-stat-card">
               <div class="sim-stat-label">Status Konsistensi</div>
-              <div style="font-size:13.5px;font-weight:800;color:${stability.color};margin-top:10px;">${stability.label}</div>
+              <div id="sim3-status" style="font-size:13.5px;font-weight:800;margin-top:10px;"></div>
             </div>
           </div>
 
@@ -3376,8 +3505,8 @@
               ${vals.map((val, i) => `
                 <div class="slider-row" style="grid-template-columns:80px 1fr 44px;">
                   <span>Hari ${i + 1}</span>
-                  <input type="range" min="2" max="20" value="${val}" oninput="Simulations.updateSim3(${i}, this.value)" />
-                  <span style="font-family:var(--font-mono);color:var(--amber-soft);text-align:right;">${val}</span>
+                  <input id="sim3-slider-${i}" type="range" min="2" max="20" value="${val}" oninput="Simulations.updateSim3(${i}, this.value)" />
+                  <span id="sim3-val-${i}" style="font-family:var(--font-mono);color:var(--amber-soft);text-align:right;">${val}</span>
                 </div>
               `).join('')}
             </div>
@@ -3386,16 +3515,9 @@
               <h4>Tabel Deviasi Real-Time</h4>
               <table class="dev-table">
                 <thead><tr><th>xᵢ</th><th>xᵢ − x̄</th><th>|xᵢ − x̄|</th><th>(xᵢ − x̄)²</th></tr></thead>
-                <tbody>
-                  ${vals.map(x => {
-                    const diff = x - m;
-                    return `<tr><td>${x}</td><td>${diff >= 0 ? '+' : ''}${StatMath.fmt(diff, 1)}</td><td>${StatMath.fmt(Math.abs(diff), 1)}</td><td>${StatMath.fmt(diff * diff, 2)}</td></tr>`;
-                  }).join('')}
-                </tbody>
+                <tbody id="sim3-tbody"></tbody>
               </table>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">
-                Varians S² = <strong>${StatMath.fmt(v)}</strong> → S = √${StatMath.fmt(v)} = <strong>${StatMath.fmt(s)}</strong>
-              </div>
+              <div id="sim3-var-note" style="font-size:12px;color:var(--text-muted);margin-top:6px;"></div>
             </div>
           </div>
 
@@ -3403,6 +3525,47 @@
             <button class="btn btn-primary" onclick="VN.finishActivity()">Lanjut ke Cek Pemahaman →</button>
           </div>
         `;
+        this.syncSim3();
+      },
+
+      syncSim3() {
+        const vals = this.sim3State.vals;
+        const m = StatMath.mean(vals);
+        const sr = StatMath.meanDeviation(vals);
+        const v = StatMath.variance(vals);
+        const s = StatMath.stdDev(vals);
+        const stability = s <= 1.8 ? { label: 'SANGAT STABIL', color: '#10b981' }
+          : (s <= 3.2 ? { label: 'CUKUP STABIL', color: '#f59e0b' } : { label: 'FLUKTUATIF / BERISIKO', color: '#f43f5e' });
+
+        const meanEl = document.getElementById('sim3-mean');
+        if (!meanEl) return;
+        meanEl.textContent = StatMath.fmt(m);
+        document.getElementById('sim3-sr').textContent = StatMath.fmt(sr);
+        const sdEl = document.getElementById('sim3-sd');
+        sdEl.textContent = StatMath.fmt(s);
+        sdEl.style.color = stability.color;
+        const stEl = document.getElementById('sim3-status');
+        stEl.textContent = stability.label;
+        stEl.style.color = stability.color;
+
+        const p = this.sim3State.preset;
+        document.getElementById('sim3-pre-stabil').className = 'btn btn-sm ' + (p === 'stabil' ? 'btn-emerald' : '');
+        document.getElementById('sim3-pre-fluktuatif').className = 'btn btn-sm ' + (p === 'fluktuatif' ? 'btn-rose' : '');
+        document.getElementById('sim3-pre-bulat').className = 'btn btn-sm ' + (p === 'bulat' ? 'btn-cyan' : '');
+
+        vals.forEach((val, i) => {
+          const sl = document.getElementById('sim3-slider-' + i);
+          const vl = document.getElementById('sim3-val-' + i);
+          if (sl && Number(sl.value) !== val) sl.value = val;
+          if (vl) vl.textContent = val;
+        });
+
+        document.getElementById('sim3-tbody').innerHTML = vals.map(x => {
+          const diff = x - m;
+          return `<tr><td>${x}</td><td>${diff >= 0 ? '+' : ''}${StatMath.fmt(diff, 1)}</td><td>${StatMath.fmt(Math.abs(diff), 1)}</td><td>${StatMath.fmt(diff * diff, 2)}</td></tr>`;
+        }).join('');
+
+        document.getElementById('sim3-var-note').innerHTML = `Varians S² = <strong>${StatMath.fmt(v)}</strong> → S = √${StatMath.fmt(v)} = <strong>${StatMath.fmt(s)}</strong>`;
       },
 
       loadSim3Preset(name) {
@@ -3411,13 +3574,13 @@
         if (name === 'stabil') this.sim3State.vals = [8, 9, 10, 11, 12];
         if (name === 'fluktuatif') this.sim3State.vals = [4, 7, 10, 13, 16];
         if (name === 'bulat') this.sim3State.vals = [7, 9, 10, 11, 13];
-        this.renderSim3(document.getElementById('vn-activity-content'));
+        this.syncSim3();
       },
 
       updateSim3(idx, val) {
         this.sim3State.preset = 'custom';
         this.sim3State.vals[idx] = Number(val);
-        this.renderSim3(document.getElementById('vn-activity-content'));
+        this.syncSim3();
       }
     };
 
@@ -3437,7 +3600,7 @@
       currentQuizState: null,
 
       formatText(str) {
-        return str.replace(/\{player\}/g, Game.state.playerName || 'Raya');
+        return str.replace(/\{player\}/g, escapeHtml(Game.state.playerName || 'Raya'));
       },
 
       loadNode(index) {
@@ -3539,7 +3702,7 @@
         const tag = document.getElementById('speaker-tag');
         const textEl = document.getElementById('dialogue-text');
         const meta = Characters.meta[speakerId] || Characters.meta.narrator;
-        const displayName = speakerId === 'player' ? (Game.state.playerName || 'Raya') : meta.name;
+        const displayName = speakerId === 'player' ? escapeHtml(Game.state.playerName || 'Raya') : meta.name;
         tag.className = 'speaker-tag ' + meta.tagClass;
         tag.innerHTML = meta.role ? `${displayName} <span class="role-mini">• ${meta.role}</span>` : displayName;
         textEl.className = 'dialogue-text' + (speakerId === 'narrator' ? ' narrator-style' : '');
@@ -3562,10 +3725,10 @@
         let i = 0;
         const step = () => {
           if (i < text.length) {
-            // Skip HTML tags cleanly
+            // Skip HTML tags cleanly without ever infinite-looping
             if (text[i] === '<') {
               const closeIdx = text.indexOf('>', i);
-              if (closeIdx !== -1) i = closeIdx + 1;
+              i = closeIdx !== -1 ? closeIdx + 1 : i + 1;
             } else {
               i++;
             }
@@ -3587,6 +3750,9 @@
         const node = STORY_NODES[this.nodeIdx];
         if (node && node.type === 'choice' && !this.choiceReplyPending) {
           this.showChoices(node.choices);
+        } else if (this.autoPlay && !this.inActivity && !this.waitingChoice) {
+          clearTimeout(this.autoTimer);
+          this.autoTimer = setTimeout(() => this.next(), 2000);
         }
       },
 
@@ -3611,17 +3777,28 @@
         document.getElementById('vn-choices').innerHTML = '';
         document.getElementById('vn-next-ind').style.visibility = 'visible';
 
-        // Update character expression if present
+        // Update character expression and ensure replySpeaker is visible on stage!
         const updatedChars = JSON.parse(JSON.stringify(node.chars || {}));
+        let speakerPresent = false;
         Object.keys(updatedChars).forEach(pos => {
-          if (updatedChars[pos].id === c.replySpeaker) updatedChars[pos].expr = c.replyExpr || 'happy';
+          if (updatedChars[pos].id === c.replySpeaker) {
+            updatedChars[pos].expr = c.replyExpr || 'happy';
+            speakerPresent = true;
+          }
         });
+        if (!speakerPresent && c.replySpeaker && c.replySpeaker !== 'narrator') {
+          updatedChars.center = { id: c.replySpeaker, expr: c.replyExpr || 'happy' };
+        }
         this.renderCharacters(updatedChars, c.replySpeaker);
         this.renderSpeaker(c.replySpeaker);
         const reply = this.formatText(c.replyText);
         Game.pushBacklog('player', '→ ' + this.formatText(c.label));
         Game.pushBacklog(c.replySpeaker, reply);
-        this.typewrite(reply);
+        this.typewrite(reply, () => {
+          if (this.autoPlay) {
+            this.autoTimer = setTimeout(() => this.next(), 2100);
+          }
+        });
       },
 
       handleBoxClick() {
@@ -3641,6 +3818,7 @@
       },
 
       showSplash(node) {
+        this.closeActivity();
         document.getElementById('splash-kicker').textContent = node.kicker;
         document.getElementById('splash-title').textContent = node.title;
         document.getElementById('splash-sub').textContent = node.sub;
@@ -3658,7 +3836,10 @@
         this.inActivity = true;
         this.clearTimers();
         document.getElementById('vn-dialogue-area').style.display = 'none';
-        document.getElementById('vn-activity-overlay').classList.add('open');
+        const overlay = document.getElementById('vn-activity-overlay');
+        overlay.classList.add('open');
+        const content = document.getElementById('vn-activity-content');
+        if (content) content.scrollTop = 0;
       },
 
       closeActivity() {
@@ -3702,6 +3883,7 @@
         const q = qs.node.questions[qs.qIdx];
         const total = qs.node.questions.length;
         const box = document.getElementById('vn-activity-content');
+        box.scrollTop = 0;
 
         box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -3813,7 +3995,7 @@
         example: 'Data: 12, 15, 18, 15, 20 → ∑x = 80, n = 5 → x̄ = 80 / 5 = 16.'
       },
       {
-        id: 'median', title: '2. Median (Nilai Tengah)', formula: 'Ganjil: x_{(n+1)/2} | Genap: (x_{n/2} + x_{n/2+1}) / 2',
+        id: 'median', title: '2. Median (Nilai Tengah)', formula: 'Ganjil: data ke-(n + 1)/2  |  Genap: rata-rata data ke-(n/2) & ke-(n/2 + 1)',
         desc: 'Nilai tepat di tengah setelah data diurutkan dari terkecil ke terbesar. Tahan terhadap lonjakan nilai ekstrem.',
         example: 'Urut: 12, 15, 15, 18, 20, 22 (n=6) → (15 + 18) / 2 = 16,5.'
       },
@@ -3975,7 +4157,7 @@
             <p style="color:var(--text-muted);font-size:14px;line-height:1.6;margin-bottom:18px;">
               Jawab 8 soal komprehensif <strong>Statistika Data Tunggal</strong> (Mean, Median, Modus, Kuartil, Simpangan Rata-rata, dan Simpangan Baku) berikut untuk menuntaskan tugasmu sebagai Analis Data <em>Midnight Echo Tour</em>!
             </p>
-            <div style="font-family:var(--font-mono);font-size:12px;color:var(--cyan-soft);margin-bottom:18px;">
+            <div id="final-progress-lbl" style="font-family:var(--font-mono);font-size:12px;color:var(--cyan-soft);margin-bottom:18px;">
               Terjawab: ${answeredCount} / ${FINAL_QUESTIONS.length} soal
             </div>
 
@@ -3984,11 +4166,11 @@
                 <div class="info-subcard">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                     <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--amber-soft);font-weight:700;">SOAL ${qIdx + 1} • ${item.topic}</span>
-                    ${this.answers[qIdx] !== undefined ? '<span style="font-size:11.5px;color:#10b981;font-weight:700;">✔ Dipilih</span>' : ''}
+                    <span id="final-picked-${qIdx}" style="font-size:11.5px;color:#10b981;font-weight:700;display:${this.answers[qIdx] !== undefined ? 'inline' : 'none'};">✔ Dipilih</span>
                   </div>
                   <p style="font-size:14.5px;font-weight:600;color:#fff;margin-bottom:12px;">${item.q}</p>
                   ${item.options.map((opt, oIdx) => `
-                    <button class="quiz-option ${this.answers[qIdx] === oIdx ? 'selected' : ''}" onclick="FinalChallenge.pick(${qIdx}, ${oIdx})">
+                    <button id="fopt-${qIdx}-${oIdx}" class="quiz-option ${this.answers[qIdx] === oIdx ? 'selected' : ''}" onclick="FinalChallenge.pick(${qIdx}, ${oIdx})">
                       <span class="choice-letter">${String.fromCharCode(65 + oIdx)}</span>
                       <span>${opt}</span>
                     </button>
@@ -3998,8 +4180,8 @@
             </div>
 
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:22px;">
-              <button class="btn" onclick="UI.showScreen('screen-vn')">← Kembali ke Cerita</button>
-              <button class="btn btn-primary" onclick="FinalChallenge.submit()" ${answeredCount < FINAL_QUESTIONS.length ? 'disabled' : ''}>
+              <button class="btn" onclick="FinalChallenge.backToStory()">← Kembali ke Cerita</button>
+              <button id="final-submit-btn" class="btn btn-primary" onclick="FinalChallenge.submit()" ${answeredCount < FINAL_QUESTIONS.length ? 'disabled' : ''}>
                 ${answeredCount < FINAL_QUESTIONS.length ? `Lengkapi ${FINAL_QUESTIONS.length - answeredCount} Soal Lagi` : 'Kirim Laporan Final →'}
               </button>
             </div>
@@ -4055,7 +4237,29 @@
       pick(qIdx, oIdx) {
         AudioEngine.playSfx('click');
         this.answers[qIdx] = oIdx;
-        this.render();
+        // Update DOM in-place without re-rendering whole page / jumping scroll
+        FINAL_QUESTIONS[qIdx].options.forEach((_, i) => {
+          const btn = document.getElementById(`fopt-${qIdx}-${i}`);
+          if (btn) btn.classList.toggle('selected', i === oIdx);
+        });
+        const badge = document.getElementById(`final-picked-${qIdx}`);
+        if (badge) badge.style.display = 'inline';
+        const answeredCount = Object.keys(this.answers).length;
+        const lbl = document.getElementById('final-progress-lbl');
+        if (lbl) lbl.textContent = `Terjawab: ${answeredCount} / ${FINAL_QUESTIONS.length} soal`;
+        const submitBtn = document.getElementById('final-submit-btn');
+        if (submitBtn) {
+          submitBtn.disabled = answeredCount < FINAL_QUESTIONS.length;
+          submitBtn.textContent = answeredCount < FINAL_QUESTIONS.length
+            ? `Lengkapi ${FINAL_QUESTIONS.length - answeredCount} Soal Lagi`
+            : 'Kirim Laporan Final →';
+        }
+      },
+
+      backToStory() {
+        AudioEngine.playSfx('click');
+        UI.showScreen('screen-vn');
+        VN.loadNode(Math.max(0, STORY_NODES.length - 2));
       },
 
       submit() {
@@ -4098,7 +4302,7 @@
 
         document.getElementById('reflection-container').innerHTML = `
           <div class="activity-tag rose">REFLEKSI PEMBELAJARAN • OFFSTAGE JOURNAL</div>
-          <h2 style="font-size:28px;font-weight:800;margin-bottom:6px;">Refleksi Perjalananmu, ${Game.state.playerName}</h2>
+          <h2 style="font-size:28px;font-weight:800;margin-bottom:6px;">Refleksi Perjalananmu, ${escapeHtml(Game.state.playerName)}</h2>
           <p style="color:var(--text-muted);font-size:14px;line-height:1.6;margin-bottom:20px;">
             Sebelum menerima Sertifikat Digital resmi dari tim produksi <em>Midnight Echo Tour</em>, luangkan waktu sejenak untuk menilai pemahamanmu terhadap 6 konsep Statistika Data Tunggal!
           </p>
@@ -4111,7 +4315,7 @@
               <span style="font-size:14px;font-weight:600;">${label}</span>
               <div class="star-group">
                 ${[1, 2, 3, 4, 5].map(n => `
-                  <button type="button" class="star-btn ${this.ratings[key] === n ? 'active' : ''}" onclick="Reflection.setRating('${key}', ${n})">${n}</button>
+                  <button type="button" id="rstar-${key}-${n}" class="star-btn ${this.ratings[key] === n ? 'active' : ''}" onclick="Reflection.setRating('${key}', ${n})">${n}</button>
                 `).join('')}
               </div>
             </div>
@@ -4122,8 +4326,8 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
             ${takeaways.map((t, idx) => `
-              <button type="button" class="quiz-option ${this.favorite === t ? 'selected' : ''}" style="margin:0;" onclick="Reflection.setFavoriteByIdx(${idx})">
-                <span>${this.favorite === t ? '●' : '○'}</span>
+              <button type="button" id="rfav-${idx}" class="quiz-option ${this.favorite === t ? 'selected' : ''}" style="margin:0;" onclick="Reflection.setFavoriteByIdx(${idx})">
+                <span id="rfav-dot-${idx}">${this.favorite === t ? '●' : '○'}</span>
                 <span>${t}</span>
               </button>
             `).join('')}
@@ -4132,7 +4336,7 @@
           <div style="font-size:13px;font-weight:700;color:var(--amber-soft);margin-bottom:8px;">
             3. Catatan Refleksi Pribadi (opsional — bagaimana statistika berhubungan dengan minat/hidupmu?):
           </div>
-          <textarea id="reflection-note-input" class="input-field" rows="3" placeholder="Tulis refleksi singkatmu di sini..." oninput="Reflection.note = this.value">${this.note}</textarea>
+          <textarea id="reflection-note-input" class="input-field" rows="3" placeholder="Tulis refleksi singkatmu di sini..." oninput="Reflection.note = this.value">${escapeHtml(this.note)}</textarea>
 
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap;gap:10px;">
             <button class="btn" onclick="UI.showScreen('screen-final')">← Lihat Hasil Final</button>
@@ -4144,13 +4348,21 @@
       setRating(key, val) {
         AudioEngine.playSfx('click');
         this.ratings[key] = val;
-        this.render();
+        [1, 2, 3, 4, 5].forEach(n => {
+          const b = document.getElementById(`rstar-${key}-${n}`);
+          if (b) b.classList.toggle('active', n === val);
+        });
       },
 
       setFavoriteByIdx(idx) {
         AudioEngine.playSfx('click');
         this.favorite = this.takeaways[idx] || this.takeaways[0];
-        this.render();
+        this.takeaways.forEach((_, i) => {
+          const b = document.getElementById(`rfav-${i}`);
+          const d = document.getElementById(`rfav-dot-${i}`);
+          if (b) b.classList.toggle('selected', i === idx);
+          if (d) d.textContent = i === idx ? '●' : '○';
+        });
       },
 
       finish() {
@@ -4182,7 +4394,7 @@
         document.getElementById('certificate-container').innerHTML = `
           <div style="text-align:center;">
             <div class="activity-tag emerald">MISSION COMPLETE • BACKSTAGE ANALYST GRADUATED</div>
-            <h2 style="font-size:28px;font-weight:800;">Selamat, ${st.playerName}! Konser Berjalan Sempurna!</h2>
+            <h2 style="font-size:28px;font-weight:800;">Selamat, ${escapeHtml(st.playerName)}! Konser Berjalan Sempurna!</h2>
             <p style="color:var(--text-muted);font-size:14px;max-width:620px;margin:6px auto 16px;">
               Kamu telah menyelesaikan seluruh petualangan <strong>OFFSTAGE: The Numbers Behind the Music</strong> dan menguasai Statistika Data Tunggal.
             </p>
@@ -4197,7 +4409,7 @@
                 OFFSTAGE: The Numbers Behind the Music — A Reality Club-Inspired Statistical Adventure
               </div>
               <div style="font-size:13px;color:var(--text-muted);margin-top:18px;">Diberikan dengan bangga kepada:</div>
-              <div class="cert-name">${st.playerName}</div>
+              <div class="cert-name">${escapeHtml(st.playerName)}</div>
               <div style="font-size:14px;color:#e2e8f0;max-width:600px;margin:6px auto 16px;line-height:1.6;">
                 Telah berhasil menyelesaikan simulasi edukasi Matematika SMA topik <strong>Statistika Data Tunggal</strong> mencakup <em>Mean, Median, Modus, Kuartil, Simpangan Rata-rata,</em> dan <em>Simpangan Baku</em> sebagai Analis Data Backstage.
               </div>
@@ -4273,7 +4485,7 @@
 
         ctx.fillStyle = '#fcd34d';
         ctx.font = 'italic bold 76px Georgia, serif';
-        ctx.fillText(st.playerName || 'Data Analyst', 700, 368);
+        ctx.fillText(st.playerName || 'Data Analyst', 700, 368, 1140);
 
         ctx.fillStyle = '#e2e8f0';
         ctx.font = '23px sans-serif';
@@ -4330,14 +4542,14 @@
 
       load() {
         try {
-          const saved = JSON.parse(localStorage.getItem(APP_STORAGE_KEY + '_settings') || 'null');
+          const saved = JSON.parse(SafeStorage.get(APP_STORAGE_KEY + '_settings') || 'null');
           if (saved) Object.assign(this.data, saved);
         } catch (e) {}
         this.apply();
       },
 
       save() {
-        try { localStorage.setItem(APP_STORAGE_KEY + '_settings', JSON.stringify(this.data)); } catch (e) {}
+        SafeStorage.set(APP_STORAGE_KEY + '_settings', JSON.stringify(this.data));
       },
 
       apply() {
@@ -4373,6 +4585,9 @@
       practiceAnswered: false,
 
       showScreen(id) {
+        if (id !== 'screen-vn') {
+          document.getElementById('chapter-splash').classList.remove('open');
+        }
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         const target = document.getElementById(id);
         if (target) {
@@ -4383,12 +4598,17 @@
 
       openModal(id) {
         AudioEngine.playSfx('click');
+        clearTimeout(VN.autoTimer);
         document.getElementById(id).classList.add('open');
       },
 
       closeModal(id) {
         AudioEngine.playSfx('click');
         document.getElementById(id).classList.remove('open');
+        const anyOpen = document.querySelector('.modal-backdrop.open');
+        if (!anyOpen && VN.autoPlay && !VN.isTyping && !VN.inActivity && !VN.waitingChoice && document.getElementById('screen-vn').classList.contains('active')) {
+          VN.autoTimer = setTimeout(() => VN.next(), 1800);
+        }
       },
 
       toast(msg) {
@@ -4407,7 +4627,7 @@
         } else {
           body.innerHTML = logs.slice(-40).map(entry => {
             const meta = Characters.meta[entry.speaker] || Characters.meta.narrator;
-            const name = entry.speaker === 'player' ? Game.state.playerName : meta.name;
+            const name = entry.speaker === 'player' ? escapeHtml(Game.state.playerName) : meta.name;
             return `
               <div class="info-subcard" style="padding:11px 14px;">
                 <div style="font-size:12px;font-weight:800;color:var(--amber-soft);margin-bottom:3px;">${name}</div>
@@ -4460,7 +4680,7 @@
               Masukkan deret angka <strong>Data Tunggal</strong> (pisahkan dengan koma atau spasi) untuk menghitung seluruh 6 ukuran statistika sekaligus!
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <input id="calc-input" class="input-field" style="flex:1;min-width:220px;" value="7, 9, 10, 11, 13" placeholder="Contoh: 12, 15, 18, 15, 20" />
+              <input id="calc-input" class="input-field" style="flex:1;min-width:220px;" value="7, 9, 10, 11, 13" placeholder="Contoh: 12, 15, 18, 15, 20" onkeydown="if(event.key==='Enter') UI.runSandboxCalc()" />
               <button class="btn btn-primary" onclick="UI.runSandboxCalc()">Hitung Data</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
@@ -4574,6 +4794,13 @@
         this.refreshMenuSaveUI();
         this.renderIdentityPortrait();
 
+        // Click outside modal-box closes modal cleanly
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) UI.closeModal(backdrop.id);
+          });
+        });
+
         // Keyboard shortcuts
         window.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
@@ -4582,8 +4809,18 @@
             });
             return;
           }
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) return;
+
+          const splashOpen = document.getElementById('chapter-splash').classList.contains('open');
+          if (splashOpen && (e.code === 'Space' || e.code === 'Enter')) {
+            e.preventDefault();
+            VN.closeSplash();
+            return;
+          }
+
           const vnActive = document.getElementById('screen-vn').classList.contains('active');
-          const anyModalOpen = document.querySelector('.modal-backdrop.open, .chapter-splash.open');
+          const anyModalOpen = document.querySelector('.modal-backdrop.open');
           if (vnActive && !anyModalOpen && (e.code === 'Space' || e.code === 'Enter')) {
             if (!VN.inActivity && !VN.waitingChoice) {
               e.preventDefault();
@@ -4595,7 +4832,7 @@
 
       loadSave() {
         try {
-          const raw = localStorage.getItem(APP_STORAGE_KEY);
+          const raw = SafeStorage.get(APP_STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             Object.assign(this.state, parsed);
@@ -4606,14 +4843,12 @@
       },
 
       save() {
-        try {
-          localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(this.state));
-          this.refreshMenuSaveUI();
-        } catch (e) {}
+        SafeStorage.set(APP_STORAGE_KEY, JSON.stringify(this.state));
+        this.refreshMenuSaveUI();
       },
 
       refreshMenuSaveUI() {
-        const hasSave = !!localStorage.getItem(APP_STORAGE_KEY);
+        const hasSave = !!SafeStorage.get(APP_STORAGE_KEY);
         const btnCont = document.getElementById('btn-continue');
         const sub = document.getElementById('continue-sub');
         const status = document.getElementById('menu-save-status');
@@ -4631,6 +4866,9 @@
       startNewJourney() {
         AudioEngine.playSfx('click');
         document.getElementById('player-name-input').value = this.state.playerName === 'Raya' ? '' : this.state.playerName;
+        document.querySelectorAll('#screen-identity .style-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.style === this.state.playerStyle);
+        });
         this.updatePassPreview();
         this.renderIdentityPortrait();
         UI.showScreen('screen-identity');
@@ -4673,8 +4911,11 @@
         this.state.nodeIdx = 0;
         this.state.unlockedTopics = [];
         this.state.chapterScores = {};
+        this.state.finalScore = null;
+        this.state.finalPct = null;
         this.state.completed = false;
         this.state.backlog = [];
+        Simulations.resetAll();
         this.save();
         UI.showScreen('screen-objectives');
       },
@@ -4709,9 +4950,23 @@
         if (this.state.backlog.length > 80) this.state.backlog.shift();
       },
 
+      _resetArmed: false,
       resetAllData() {
-        if (!confirm('Hapus seluruh progres tersimpan dan mulai ulang dari awal?')) return;
-        localStorage.removeItem(APP_STORAGE_KEY);
+        const btn = document.getElementById('btn-reset-progress');
+        if (!this._resetArmed) {
+          this._resetArmed = true;
+          if (btn) btn.textContent = 'Klik Lagi utk Konfirmasi';
+          clearTimeout(this._resetTimer);
+          this._resetTimer = setTimeout(() => {
+            this._resetArmed = false;
+            if (btn) btn.textContent = 'Reset Progres';
+          }, 4000);
+          return;
+        }
+        this._resetArmed = false;
+        if (btn) btn.textContent = 'Reset Progres';
+        SafeStorage.remove(APP_STORAGE_KEY);
+        Simulations.resetAll();
         this.state = {
           playerName: 'Raya',
           playerStyle: 'amber',
