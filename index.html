@@ -1254,8 +1254,9 @@
         <button class="vbtn vbtn-gold" onclick="Game.openObjectivesBeforeStart()">▶ Pemain Tunggal (Petualangan Baru)</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button class="vbtn vbtn-cyan" onclick="Journal.open(0)">📘 Jurnal Vektor</button>
-          <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 Lab 3D</button>
+          <button class="vbtn vbtn-emerald" onclick="Journal.open(4)">🎯 Latsol PG (A–E)</button>
         </div>
+        <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 Lab Visualisasi Vektor 3D</button>
         <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ Opsi Visual, Audio &amp; Kontrol...</button>
         <button id="btn-menu-reset" class="vbtn vbtn-rose vbtn-sm" style="display:none;" onclick="SaveSystem.confirmReset('btn-menu-reset')">↺ Hapus &amp; Reset Dunia</button>
       </div>
@@ -1626,8 +1627,9 @@
         <button class="vbtn vbtn-emerald" onclick="SaveSystem.save(true)">💾 Simpan Progres Sekarang</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button class="vbtn vbtn-cyan" onclick="Journal.open(0)">📘 Jurnal Vektor</button>
-          <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 Lab 3D</button>
+          <button class="vbtn vbtn-emerald" onclick="Journal.open(4)">🎯 Latsol PG (A–E)</button>
         </div>
+        <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 Lab Visualisasi Vektor 3D</button>
         <button class="vbtn" onclick="UI.openTravel()">✦ Teleport ke 4 Bioma</button>
         <button class="vbtn" onclick="Reflection.open()">📝 Refleksi &amp; Laporan Akhir</button>
         <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ Pengaturan Visual &amp; Audio</button>
@@ -6590,7 +6592,7 @@
         document.getElementById('dlg-actions').innerHTML = `
           <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(${npc.chapter})">📘 Modul Bab ${npc.chapter + 1}</button>
           <button class="vbtn vbtn-sm" onclick="LearningPath.openRoadmap()">🗺 Peta Belajar</button>
-          <button class="vbtn vbtn-sm vbtn-emerald" onclick="Journal.open(4)">🎯 Bank Latihan</button>
+          <button class="vbtn vbtn-sm vbtn-emerald" onclick="Journal.open(4)">🎯 Latsol PG (A–E)</button>
           <button class="vbtn vbtn-sm vbtn-gold" onclick="UI.closeModal('modal-dialogue')">Siap, Lanjutkan! →</button>
         `;
         UI.openModal('modal-dialogue');
@@ -7012,7 +7014,11 @@
     const Journal = {
       currentTab: 0,
       drillSolved: {},
+      practiceMode: 'pg',
+      practiceSelected: null,
       practiceStreak: 0,
+      practiceTotal: 0,
+      practiceCorrect: 0,
       practiceCurrent: null,
       practiceTopic: 'all',
 
@@ -7457,7 +7463,7 @@
           `
         },
         {
-          title: '🎯 Bank Latihan',
+          title: '🎯 Latsol PG (A–E)',
           html: '' // Dynamically rendered by renderPracticeTab()
         }
       ],
@@ -7507,20 +7513,56 @@
         this.renderPracticeTab();
       },
 
+      setPracticeMode(mode) {
+        AudioFX.playClick();
+        this.practiceMode = mode;
+        this.practiceSelected = null;
+        this.renderPracticeTab();
+      },
+
+      // Builds exactly 5 unique, shuffled Multiple-Choice (A-E) options from correct answer + realistic distractors
+      buildPGOptions(correctStr, distractorList, fallbackGen) {
+        const clean = (s) => String(s).replace(/-/g, '−');
+        const ansClean = clean(correctStr);
+        const set = new Set([ansClean]);
+        for (const d of distractorList) {
+          if (set.size >= 5) break;
+          const dc = clean(d);
+          if (dc && dc !== ansClean) set.add(dc);
+        }
+        let guard = 1;
+        while (set.size < 5 && guard < 30) {
+          const fc = clean(fallbackGen(guard++));
+          if (fc && fc !== ansClean) set.add(fc);
+        }
+        const opts = Array.from(set).slice(0, 5);
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
+        }
+        return { options: opts, ansIdx: opts.indexOf(ansClean) };
+      },
+
       generatePractice() {
-        const topics = ['mag', 'ops', 'ratio', 'ortho', 'proj'];
+        const topics = ['mag', 'ops', 'ratio', 'ortho', 'angle', 'proj'];
         const pick = this.practiceTopic === 'all' ? topics[Math.floor(Math.random() * topics.length)] : this.practiceTopic;
         const rInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
         const rSign = () => (Math.random() < 0.5 ? 1 : -1);
+        this.practiceSelected = null;
 
         if (pick === 'mag') {
           const triples = [[[1,2,2],3], [[2,3,6],7], [[4,4,7],9], [[3,4,12],13], [[6,8,0],10], [[2,6,9],11]];
           const [base, ans] = triples[Math.floor(Math.random() * triples.length)];
           const v = base.map(n => n * rSign());
+          const pg = this.buildPGOptions(
+            String(ans),
+            [ans - 2, ans - 1, ans + 1, ans + 2, ans + 4, Math.abs(v[0]) + Math.abs(v[1]) + Math.abs(v[2])].filter(x => x > 0),
+            (g) => String(ans + g + 2)
+          );
           this.practiceCurrent = {
-            tag: 'Magnitudo Vektor', type: 'scalar', solved: false,
+            tag: 'Magnitudo Vektor', type: 'scalar', solved: false, answered: false, userChoice: null,
             prompt: `Hitung panjang (modulus) dari vektor <strong>v = ${VecMath.fmtVec(v)}</strong>!`,
-            ans,
+            ans, options: pg.options, ansIdx: pg.ansIdx,
             explain: `|v| = √((${v[0]})² + (${v[1]})² + (${v[2]})²) = √(${v[0]*v[0]} + ${v[1]*v[1]} + ${v[2]*v[2]}) = √${ans*ans} = <strong>${ans}</strong>.`
           };
         } else if (pick === 'ops') {
@@ -7528,11 +7570,23 @@
           const b = [rInt(-4, 4), rInt(-4, 4), rInt(-4, 4)];
           const p = rInt(1, 3), q = [1, 2, -1, -2][Math.floor(Math.random() * 4)];
           const ans = VecMath.add(VecMath.scale(a, p), VecMath.scale(b, q));
+          const wrongOpp = VecMath.add(VecMath.scale(a, p), VecMath.scale(b, -q));
           const signTxt = q >= 0 ? `+ ${q === 1 ? '' : q}b` : `− ${Math.abs(q) === 1 ? '' : Math.abs(q)}b`;
+          const pg = this.buildPGOptions(
+            VecMath.fmtVec(ans),
+            [
+              VecMath.fmtVec(wrongOpp),
+              VecMath.fmtVec([ans[0] + 2, ans[1], ans[2]]),
+              VecMath.fmtVec([ans[0], ans[1] - 2, ans[2]]),
+              VecMath.fmtVec([ans[0], ans[1], ans[2] + 2]),
+              VecMath.fmtVec([-ans[0], ans[1], ans[2]])
+            ],
+            (g) => VecMath.fmtVec([ans[0] + g, ans[1] - g, ans[2]])
+          );
           this.practiceCurrent = {
-            tag: 'Operasi Aljabar Vektor', type: 'vec', solved: false,
+            tag: 'Operasi Aljabar Vektor', type: 'vec', solved: false, answered: false, userChoice: null,
             prompt: `Diketahui <strong>a = ${VecMath.fmtVec(a)}</strong> dan <strong>b = ${VecMath.fmtVec(b)}</strong>. Tentukan hasil dari <strong>${p === 1 ? '' : p}a ${signTxt}</strong>!`,
-            ans,
+            ans, options: pg.options, ansIdx: pg.ansIdx,
             explain: `${p}${VecMath.fmtVec(a)} ${q >= 0 ? '+' : '−'} ${Math.abs(q)}${VecMath.fmtVec(b)} = <strong>${VecMath.fmtVec(ans)}</strong>.`
           };
         } else if (pick === 'ratio') {
@@ -7541,15 +7595,28 @@
           const n = isExt ? rInt(1, m - 2) : rInt(1, 3);
           const denom = isExt ? (m - n) : (m + n);
           const A = [rInt(-4, 4), rInt(-4, 4), rInt(-4, 4)];
-          const step = [rInt(-2, 2), rInt(-2, 2), rInt(-2, 2)];
+          const step = [rInt(-2, 2) || 1, rInt(-2, 2), rInt(-2, 2)];
           const B = A.map((v, i) => v + denom * step[i]);
           const ans = isExt ? VecMath.sectionExternal(A, B, m, n) : VecMath.sectionInternal(A, B, m, n);
+          const swapped = isExt ? VecMath.sectionExternal(B, A, m, n) : VecMath.sectionInternal(B, A, m, n);
+          const mid = VecMath.sectionInternal(A, B, 1, 1);
+          const pg = this.buildPGOptions(
+            VecMath.fmtVec(ans),
+            [
+              VecMath.fmtVec(swapped),
+              VecMath.fmtVec(mid),
+              VecMath.fmtVec([ans[0] + 1, ans[1], ans[2]]),
+              VecMath.fmtVec([ans[0], ans[1] + 1, ans[2] - 1]),
+              VecMath.fmtVec([ans[0] - 1, ans[1] + 2, ans[2]])
+            ],
+            (g) => VecMath.fmtVec([ans[0] + g, ans[1], ans[2] - g])
+          );
           this.practiceCurrent = {
-            tag: isExt ? 'Perbandingan Eksternal' : 'Perbandingan Internal', type: 'vec', solved: false,
+            tag: isExt ? 'Perbandingan Eksternal' : 'Perbandingan Internal', type: 'vec', solved: false, answered: false, userChoice: null,
             prompt: isExt
               ? `Titik Q membagi ruas garis AB secara <strong>eksternal</strong> dengan AQ : QB = <strong>${m} : ${n}</strong>. Jika A${VecMath.fmtVec(A)} dan B${VecMath.fmtVec(B)}, tentukan koordinat <strong>Q</strong>!`
               : `Titik P membagi ruas garis AB secara <strong>internal</strong> dengan AP : PB = <strong>${m} : ${n}</strong>. Jika A${VecMath.fmtVec(A)} dan B${VecMath.fmtVec(B)}, tentukan koordinat <strong>P</strong>!`,
-            ans,
+            ans, options: pg.options, ansIdx: pg.ansIdx,
             explain: isExt
               ? `Q = (${m}·B − ${n}·A) / (${m} − ${n}) = <strong>${VecMath.fmtVec(ans)}</strong>.`
               : `P = (${m}·B + ${n}·A) / (${m} + ${n}) = <strong>${VecMath.fmtVec(ans)}</strong>.`
@@ -7560,64 +7627,173 @@
           const u1 = rInt(-3, 3) || 2, v1 = rInt(-3, 3) || 1;
           const rem = -(u1 * v1 + k * v3);
           const u2 = 1, v2 = rem;
+          const pg = this.buildPGOptions(
+            String(k),
+            [-k, k + 1, k - 1, k + 2, k - 2, k + 3],
+            (g) => String(k + g + 3)
+          );
           this.practiceCurrent = {
-            tag: 'Dot Product & Ortogonal', type: 'scalar', solved: false,
+            tag: 'Dot Product & Ortogonal', type: 'scalar', solved: false, answered: false, userChoice: null,
             prompt: `Agar vektor <strong>u = (${u1}, ${u2}, k)</strong> tegak lurus (ortogonal) dengan vektor <strong>v = (${v1}, ${v2}, ${v3})</strong>, berapakah nilai <strong>k</strong>?`,
-            ans: k,
+            ans: k, options: pg.options, ansIdx: pg.ansIdx,
             explain: `u · v = 0 ⇒ (${u1})(${v1}) + (${u2})(${v2}) + (${v3})k = 0 ⇒ ${u1*v1 + u2*v2} + (${v3})k = 0 ⇒ <strong>k = ${k}</strong>.`
+          };
+        } else if (pick === 'angle') {
+          const angleCases = [
+            { a: [1, 1, 0], b: [0, 1, 1], deg: 60 },
+            { a: [2, 2, 0], b: [0, 2, 2], deg: 60 },
+            { a: [1, 0, 1], b: [0, 1, 1], deg: 60 },
+            { a: [1, 1, 0], b: [1, 0, 0], deg: 45 },
+            { a: [0, 2, 2], b: [0, 2, 0], deg: 45 },
+            { a: [3, -2, 1], b: [1, 2, 1], deg: 90 },
+            { a: [2, 0, -2], b: [1, 3, 1], deg: 90 },
+            { a: [1, -1, 0], b: [0, 1, 1], deg: 120 },
+            { a: [-1, 0, 1], b: [1, 1, 0], deg: 120 }
+          ];
+          const chosen = angleCases[Math.floor(Math.random() * angleCases.length)];
+          const dot = VecMath.dot(chosen.a, chosen.b);
+          const pg = this.buildPGOptions(
+            `${chosen.deg}°`,
+            ['30°', '45°', '60°', '90°', '120°', '135°'],
+            (g) => `${30 * g}°`
+          );
+          this.practiceCurrent = {
+            tag: 'Sudut Antar Vektor', type: 'scalar', solved: false, answered: false, userChoice: null,
+            prompt: `Besar sudut <strong>θ</strong> antara vektor <strong>u = ${VecMath.fmtVec(chosen.a)}</strong> dan <strong>v = ${VecMath.fmtVec(chosen.b)}</strong> adalah...`,
+            ans: chosen.deg, options: pg.options, ansIdx: pg.ansIdx,
+            explain: `u · v = ${dot}, |u| = ${VecMath.fmtNum(VecMath.mag(chosen.a))}, |v| = ${VecMath.fmtNum(VecMath.mag(chosen.b))} ⇒ cos θ = (u·v)/(|u||v|) ⇒ <strong>θ = ${chosen.deg}°</strong>.`
           };
         } else {
           const bases = [[2,2,1], [2,1,2], [1,2,2], [2,-2,1], [1,-2,2]];
           const b = bases[Math.floor(Math.random() * bases.length)];
           const mult = [1, 2, -1, -2][Math.floor(Math.random() * 4)];
-          // Construct a = mult*b + orthoVec so a.b = 9*mult and proj_b(a) = mult*b!
           const ortho = [b[1], -b[0], 0];
           const a = VecMath.add(VecMath.scale(b, mult), ortho);
           const comp = VecMath.scalarProj(a, b);
           const proj = VecMath.vectorProj(a, b);
+          const pg = this.buildPGOptions(
+            VecMath.fmtVec(proj),
+            [
+              VecMath.fmtVec(VecMath.scale(b, -mult)),
+              VecMath.fmtVec(VecMath.scale(b, mult + 1)),
+              VecMath.fmtVec(VecMath.scale(b, mult - 1 || 3)),
+              VecMath.fmtVec([proj[0], -proj[1], proj[2]]),
+              VecMath.fmtVec([proj[0] + 1, proj[1], proj[2]])
+            ],
+            (g) => VecMath.fmtVec([proj[0] + g, proj[1], proj[2] - g])
+          );
           this.practiceCurrent = {
-            tag: 'Proyeksi Vektor Ortogonal', type: 'vec', solved: false,
+            tag: 'Proyeksi Vektor Ortogonal', type: 'vec', solved: false, answered: false, userChoice: null,
             prompt: `Tentukan <strong>proyeksi vektor ortogonal proj<sub>b</sub>(a)</strong> dari <strong>a = ${VecMath.fmtVec(a)}</strong> pada <strong>b = ${VecMath.fmtVec(b)}</strong>!`,
-            ans: proj,
+            ans: proj, options: pg.options, ansIdx: pg.ansIdx,
             explain: `a · b = ${VecMath.dot(a, b)}, |b|² = 9 (sehingga comp<sub>b</sub>(a) = ${VecMath.fmtNum(comp)}). Maka proj<sub>b</sub>(a) = (${VecMath.dot(a,b)}/9)${VecMath.fmtVec(b)} = <strong>${VecMath.fmtVec(proj)}</strong>.`
           };
         }
       },
 
+      selectPracticeOpt(oi) {
+        const p = this.practiceCurrent;
+        if (!p || p.answered) return;
+        AudioFX.playClick();
+        this.practiceSelected = oi;
+        this.renderPracticeTab();
+      },
+
       renderPracticeTab() {
         const p = this.practiceCurrent;
         const topics = [
-          ['all', 'Semua Topik'], ['mag', 'Magnitudo'], ['ops', 'Operasi Aljabar'],
-          ['ratio', 'Perbandingan'], ['ortho', 'Ortogonal'], ['proj', 'Proyeksi 3D']
+          ['all', 'Semua Topik'], ['mag', 'Magnitudo'], ['ops', 'Operasi'],
+          ['ratio', 'Perbandingan'], ['ortho', 'Ortogonal'], ['angle', 'Sudut'], ['proj', 'Proyeksi 3D']
         ];
-        const inputsHtml = p.type === 'scalar'
-          ? `<div class="vec-input-row"><div class="vec-field" style="max-width:180px;"><label>Jawaban Angka</label><input id="pr-val" type="number" step="any" class="vec-input" placeholder="?" /></div></div>`
-          : `<div class="vec-input-row">
-              <div class="vec-field"><label>x</label><input id="pr-x" type="number" step="any" class="vec-input" placeholder="?" /></div>
-              <div class="vec-field"><label>y</label><input id="pr-y" type="number" step="any" class="vec-input" placeholder="?" /></div>
-              <div class="vec-field"><label>z</label><input id="pr-z" type="number" step="any" class="vec-input" placeholder="?" /></div>
-            </div>`;
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        let answerArea = '';
+        if (this.practiceMode === 'pg') {
+          answerArea = `
+            <div class="pg-list">
+              ${p.options.map((opt, oi) => {
+                let cls = 'pg-opt';
+                if (p.answered) {
+                  if (oi === p.ansIdx) cls += ' correct';
+                  else if (oi === p.userChoice && oi !== p.ansIdx) cls += ' wrong';
+                } else if (this.practiceSelected === oi) {
+                  cls += ' selected';
+                }
+                return `
+                  <button class="${cls}" ${p.answered ? 'disabled' : ''} onclick="Journal.selectPracticeOpt(${oi})">
+                    <span class="pg-badge">${letters[oi]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          answerArea = p.type === 'scalar'
+            ? `<div class="vec-input-row"><div class="vec-field" style="max-width:180px;"><label>Jawaban Angka</label><input id="pr-val" type="number" step="any" class="vec-input" placeholder="?" /></div></div>`
+            : `<div class="vec-input-row">
+                <div class="vec-field"><label>x</label><input id="pr-x" type="number" step="any" class="vec-input" placeholder="?" /></div>
+                <div class="vec-field"><label>y</label><input id="pr-y" type="number" step="any" class="vec-input" placeholder="?" /></div>
+                <div class="vec-field"><label>z</label><input id="pr-z" type="number" step="any" class="vec-input" placeholder="?" /></div>
+              </div>`;
+        }
+
+        let fbHtml = '';
+        if (p.answered && this.practiceMode === 'pg') {
+          if (p.userChoice === null) {
+            fbHtml = `
+              <div class="explain-box">
+                <strong>📖 Pembahasan Langkah demi Langkah (Kunci: ${letters[p.ansIdx]}. ${p.options[p.ansIdx]}):</strong><br/>
+                ${p.explain}
+              </div>
+            `;
+          } else {
+            const isOk = p.userChoice === p.ansIdx;
+            fbHtml = `
+              <div class="explain-box ${isOk ? '' : 'wrong-box'}">
+                <strong>${isOk ? `✓ BENAR! Jawaban ${letters[p.ansIdx]} (+10 XP • Streak 🔥 ${this.practiceStreak})` : `✕ Belum tepat! Kunci jawaban yang benar: ${letters[p.ansIdx]} (${p.options[p.ansIdx]})`}</strong><br/>
+                ${p.explain}
+              </div>
+            `;
+          }
+        }
+
+        const bottomActions = (p.answered && this.practiceMode === 'pg') ? `
+          <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="vbtn vbtn-gold" onclick="Journal.generatePractice();Journal.renderPracticeTab();">Soal PG Berikutnya →</button>
+          </div>
+        ` : `
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.revealPractice()">👁 Lihat Pembahasan</button>
+            <button class="vbtn vbtn-emerald" ${this.practiceMode === 'pg' && this.practiceSelected === null ? 'disabled' : ''} onclick="Journal.submitPractice()">✓ Periksa Jawaban</button>
+          </div>
+        `;
 
         document.getElementById('journal-body').innerHTML = `
           <div class="edu-banner">
-            <h4>🎯 BANK LATIHAN TAK TERBATAS (GENERATOR SOAL VEKTOR SMA)</h4>
-            <p>Latih kecepatan &amp; ketelitianmu kapan saja! Semua soal dihitung dan diverifikasi otomatis dengan angka bulat bersih. Streak Saat Ini: <strong style="color:#4ade80;">🔥 ${this.practiceStreak}</strong></p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h4>🎯 LATIHAN SOAL PILIHAN GANDA (A–E) — VEKTOR SMA</h4>
+                <p>Generator soal otomatis berverifikasi <code>VecMath</code> • Skor: <strong style="color:#fde047;">${this.practiceCorrect}/${this.practiceTotal}</strong> • Streak: <strong style="color:#4ade80;">🔥 ${this.practiceStreak}</strong></p>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <button class="vbtn vbtn-sm ${this.practiceMode === 'pg' ? 'vbtn-gold' : ''}" onclick="Journal.setPracticeMode('pg')">Mode PG (A–E)</button>
+                <button class="vbtn vbtn-sm ${this.practiceMode === 'input' ? 'vbtn-cyan' : ''}" onclick="Journal.setPracticeMode('input')">Mode Isian</button>
+              </div>
+            </div>
           </div>
           <div class="tab-row">
             ${topics.map(([k, lbl]) => `<button class="tab-btn ${this.practiceTopic === k ? 'active' : ''}" onclick="Journal.setPracticeTopic('${k}')">${lbl}</button>`).join('')}
           </div>
           <div class="subcard">
             <div class="edu-example-head">
-              <strong style="color:#7dd3fc;">Topik: ${p.tag}</strong>
+              <strong style="color:#7dd3fc;">Topik: ${p.tag} • ${this.practiceMode === 'pg' ? 'Pilihan Ganda (A–E)' : 'Isian Singkat'}</strong>
               <button class="vbtn vbtn-sm" onclick="Journal.generatePractice();Journal.renderPracticeTab();">🎲 Ganti Soal Baru</button>
             </div>
             <p style="font-size:15px;color:#fff;margin:8px 0;">${p.prompt}</p>
-            ${inputsHtml}
-            <div id="pr-feedback"></div>
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;">
-              <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.revealPractice()">👁 Lihat Pembahasan</button>
-              <button class="vbtn vbtn-emerald" onclick="Journal.submitPractice()">✓ Periksa Jawaban</button>
-            </div>
+            ${answerArea}
+            <div id="pr-feedback">${fbHtml}</div>
+            ${bottomActions}
           </div>
         `;
       },
@@ -7625,6 +7801,26 @@
       submitPractice() {
         const p = this.practiceCurrent;
         if (!p) return;
+
+        if (this.practiceMode === 'pg') {
+          if (this.practiceSelected === null || p.answered) return;
+          p.answered = true;
+          p.userChoice = this.practiceSelected;
+          const ok = this.practiceSelected === p.ansIdx;
+          this.practiceTotal++;
+          if (ok) {
+            AudioFX.playSuccess();
+            this.practiceCorrect++;
+            this.practiceStreak++;
+            if (!p.solved) { p.solved = true; Progress.addXP(10); }
+          } else {
+            AudioFX.playError();
+            this.practiceStreak = 0;
+          }
+          this.renderPracticeTab();
+          return;
+        }
+
         let ok = false;
         if (p.type === 'scalar') {
           const v = document.getElementById('pr-val').value.trim();
@@ -7641,6 +7837,8 @@
           AudioFX.playSuccess();
           if (!p.solved) {
             p.solved = true;
+            this.practiceTotal++;
+            this.practiceCorrect++;
             this.practiceStreak++;
             Progress.addXP(10);
           }
@@ -7661,9 +7859,16 @@
         const p = this.practiceCurrent;
         if (!p) return;
         p.solved = true;
+        p.answered = true;
+        if (this.practiceMode === 'pg') {
+          this.renderPracticeTab();
+          return;
+        }
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const keyTxt = p.options ? ` (Kunci: <strong>${letters[p.ansIdx]}. ${p.options[p.ansIdx]}</strong>)` : '';
         document.getElementById('pr-feedback').innerHTML = `
           <div class="explain-box">
-            <strong>📖 Pembahasan Langkah demi Langkah:</strong><br/>${p.explain}
+            <strong>📖 Pembahasan Langkah demi Langkah${keyTxt}:</strong><br/>${p.explain}
             <div style="margin-top:8px;"><button class="vbtn vbtn-sm vbtn-gold" onclick="Journal.generatePractice();Journal.renderPracticeTab();">Buat Soal Baru →</button></div>
           </div>`;
       }
