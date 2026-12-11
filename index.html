@@ -1631,21 +1631,29 @@
        2. HANDCRAFTED 16x16 PIXEL-ART BLOCK TEXTURES (WITH SUBTLE EDGE AO)
        ========================================================================= */
     const BLOCK_DEFS = {
-      grass:     { name: 'Rumput',       solid: true,  color: '#52c44b' },
-      dirt:      { name: 'Tanah',        solid: true,  color: '#8f6039' },
-      stone:     { name: 'Batu',         solid: true,  color: '#8c99a8' },
-      planks:    { name: 'Papan Kayu',   solid: true,  color: '#c2834b' },
-      log:       { name: 'Batang Kayu',  solid: true,  color: '#7a4b26' },
-      roof:      { name: 'Genteng Merah',solid: true,  color: '#c84b31' },
-      sand:      { name: 'Batu Pasir',   solid: true,  color: '#e8bd6f' },
-      ice:       { name: 'Es Kristal',   solid: true,  color: '#8be0ff', transparent: true, opacity: 0.88 },
-      snow:      { name: 'Salju',        solid: true,  color: '#f4f9ff' },
-      crystal:   { name: 'Kristal Cyan', solid: true,  color: '#22d3ee', emissive: '#0891b2', emInt: 0.55 },
-      glowstone: { name: 'Lentera Emas', solid: true,  color: '#fbbf24', emissive: '#d97706', emInt: 0.65 },
-      leaves:    { name: 'Daun',         solid: true,  color: '#2fa84c' },
-      temple:    { name: 'Batu Kuil',    solid: true,  color: '#5b3e8c' },
-      bridge:    { name: 'Blok Vektor',  solid: true,  color: '#38bdf8', emissive: '#0284c7', emInt: 0.55 },
-      water:     { name: 'Air',          solid: false, color: '#1ea7e8', transparent: true, opacity: 0.76 }
+      grass:     { name: 'Rumput',         solid: true,  color: '#52c44b' },
+      dirt:      { name: 'Tanah',          solid: true,  color: '#8f6039' },
+      stone:     { name: 'Batu',           solid: true,  color: '#8c99a8' },
+      cobble:    { name: 'Batu Bulat',     solid: true,  color: '#737d87' },
+      planks:    { name: 'Papan Kayu',     solid: true,  color: '#c2834b' },
+      log:       { name: 'Batang Kayu',    solid: true,  color: '#7a4b26' },
+      darklog:   { name: 'Kayu Pinus',     solid: true,  color: '#4a301c' },
+      roof:      { name: 'Genteng Merah',  solid: true,  color: '#c84b31' },
+      sand:      { name: 'Batu Pasir',     solid: true,  color: '#e8bd6f' },
+      redsand:   { name: 'Mesa Merah',     solid: true,  color: '#d46b3a' },
+      ice:       { name: 'Es Kristal',     solid: true,  color: '#8be0ff', transparent: true, opacity: 0.86 },
+      snow:      { name: 'Salju',          solid: true,  color: '#f4f9ff' },
+      crystal:   { name: 'Kristal Cyan',   solid: true,  color: '#22d3ee', emissive: '#0891b2', emInt: 0.62 },
+      glowstone: { name: 'Lentera Emas',   solid: true,  color: '#fbbf24', emissive: '#d97706', emInt: 0.72 },
+      leaves:    { name: 'Daun Oak',       solid: true,  color: '#2fa84c' },
+      pine:      { name: 'Daun Pinus',     solid: true,  color: '#1e6e4e' },
+      blossom:   { name: 'Daun Sakura',    solid: true,  color: '#f9a8d4' },
+      hay:       { name: 'Jerami Emas',    solid: true,  color: '#eab308' },
+      temple:    { name: 'Batu Kuil',      solid: true,  color: '#5b3e8c' },
+      goldblock: { name: 'Blok Emas',      solid: true,  color: '#facc15', emissive: '#a16207', emInt: 0.28 },
+      obsidian:  { name: 'Obsidian Kuno',  solid: true,  color: '#24153d', emissive: '#581c87', emInt: 0.25 },
+      bridge:    { name: 'Blok Vektor',    solid: true,  color: '#38bdf8', emissive: '#0284c7', emInt: 0.58 },
+      water:     { name: 'Air',            solid: false, color: '#1ea7e8', transparent: true, opacity: 0.76 }
     };
 
     const HOTBAR_KEYS = ['grass', 'dirt', 'stone', 'planks', 'roof', 'sand', 'ice', 'crystal', 'glowstone'];
@@ -1784,6 +1792,68 @@
       } else if (kind === 'water') {
         ctx.fillStyle = '#1ca3e6'; ctx.fillRect(0, 0, 16, 16);
         ctx.fillStyle = '#5fd0ff'; ctx.fillRect(2, 3, 6, 1); ctx.fillRect(8, 9, 6, 1); ctx.fillRect(1, 13, 5, 1);
+      } else if (kind === 'cobble') {
+        ctx.fillStyle = '#6c7580'; ctx.fillRect(0, 0, 16, 16);
+        const stones = [[1,1,6,5,'#87929e'],[8,1,7,4,'#7a8490'],[1,7,4,4,'#7c8794'],[6,6,6,5,'#909ba8'],[13,6,2,5,'#75808c'],[1,12,7,3,'#8893a0'],[9,12,6,3,'#78838f']];
+        stones.forEach(([sx,sy,sw,sh,col]) => {
+          ctx.fillStyle = col; ctx.fillRect(sx, sy, sw, sh);
+          ctx.fillStyle = '#a2adb9'; ctx.fillRect(sx, sy, sw, 1);
+        });
+        ctx.fillStyle = '#4e7c44'; ctx.fillRect(5, 6, 2, 2); ctx.fillRect(11, 11, 2, 1);
+        addAO(0.14);
+      } else if (kind === 'redsand') {
+        ctx.fillStyle = '#cf6634'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#b44c22'; ctx.fillRect(0, 3, 16, 2); ctx.fillRect(0, 10, 16, 2);
+        ctx.fillStyle = '#e5864c'; ctx.fillRect(0, 0, 16, 2); ctx.fillRect(0, 7, 16, 2); ctx.fillRect(0, 13, 16, 1);
+        addAO(0.12);
+      } else if (kind === 'darklog_side') {
+        ctx.fillStyle = '#472d1a'; ctx.fillRect(0, 0, 16, 16);
+        for (let x = 0; x < 16; x += 2) {
+          ctx.fillStyle = (x % 4 === 0) ? '#362011' : '#573923';
+          ctx.fillRect(x, 0, 1, 16);
+        }
+        addAO(0.14);
+      } else if (kind === 'pine') {
+        ctx.fillStyle = '#1f6a4b'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y += 2) for (let x = 0; x < 16; x += 2) {
+          const r = h(x, y, 11);
+          if (r < 0.28) { ctx.fillStyle = '#154d36'; ctx.fillRect(x, y, 2, 2); }
+          else if (r > 0.78) { ctx.fillStyle = '#2d8a64'; ctx.fillRect(x, y, 2, 2); }
+        }
+        ctx.fillStyle = '#e2f1ff'; ctx.fillRect(0, 0, 16, 2);
+        addAO(0.12);
+      } else if (kind === 'blossom') {
+        ctx.fillStyle = '#f48fb1'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y += 2) for (let x = 0; x < 16; x += 2) {
+          const r = h(x, y, 19);
+          if (r < 0.25) { ctx.fillStyle = '#ec6a98'; ctx.fillRect(x, y, 2, 2); }
+          else if (r > 0.68) { ctx.fillStyle = '#fbcfe8'; ctx.fillRect(x, y, 2, 2); }
+          else if (r > 0.9) { ctx.fillStyle = '#fff1f5'; ctx.fillRect(x, y, 2, 2); }
+        }
+        addAO(0.08);
+      } else if (kind === 'hay_side') {
+        ctx.fillStyle = '#deb12c'; ctx.fillRect(0, 0, 16, 16);
+        for (let x = 0; x < 16; x += 2) {
+          ctx.fillStyle = (x % 4 === 0) ? '#c99b1c' : '#f2ca46';
+          ctx.fillRect(x, 0, 1, 16);
+        }
+        ctx.fillStyle = '#b91c1c'; ctx.fillRect(0, 4, 16, 2); ctx.fillRect(0, 11, 16, 2);
+        addAO(0.1);
+      } else if (kind === 'goldblock') {
+        ctx.fillStyle = '#eab308'; ctx.fillRect(0, 0, 16, 16);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(1, 1, 14, 2); ctx.fillRect(1, 1, 2, 14);
+        ctx.fillStyle = '#a16207'; ctx.fillRect(1, 14, 14, 1); ctx.fillRect(14, 1, 1, 14);
+        ctx.strokeStyle = '#ca8a04'; ctx.strokeRect(3.5, 3.5, 9, 9);
+        ctx.fillStyle = '#fef9c3'; ctx.fillRect(5, 5, 3, 2);
+      } else if (kind === 'obsidian') {
+        ctx.fillStyle = '#180f29'; ctx.fillRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y += 2) for (let x = 0; x < 16; x += 2) {
+          const r = h(x, y, 23);
+          if (r < 0.24) { ctx.fillStyle = '#2d1a4d'; ctx.fillRect(x, y, 2, 2); }
+          else if (r > 0.85) { ctx.fillStyle = '#6b21a8'; ctx.fillRect(x, y, 2, 2); }
+          else if (r > 0.94) { ctx.fillStyle = '#a855f7'; ctx.fillRect(x, y, 1, 1); }
+        }
+        addAO(0.16);
       }
 
       const tex = new THREE.CanvasTexture(c);
@@ -1921,6 +1991,8 @@
         const gTop = paintTile('grass_top'), gSide = paintTile('grass_side');
         const sTop = paintTile('snow_top'),  sSide = paintTile('snow_side');
         const lTop = paintTile('log_top'),   lSide = paintTile('log_side');
+        const dlSide = paintTile('darklog_side');
+        const haySide = paintTile('hay_side');
 
         Object.keys(BLOCK_DEFS).forEach(k => {
           const def = BLOCK_DEFS[k];
@@ -1936,6 +2008,14 @@
             this.swatches.log = lSide.dataUrl;
             const s = mk(lSide.tex, def), t = mk(lTop.tex, def);
             this.materials.log = [s, s, t, t, s, s];
+          } else if (k === 'darklog') {
+            this.swatches.darklog = dlSide.dataUrl;
+            const s = mk(dlSide.tex, def), t = mk(lTop.tex, def);
+            this.materials.darklog = [s, s, t, t, s, s];
+          } else if (k === 'hay') {
+            this.swatches.hay = haySide.dataUrl;
+            const s = mk(haySide.tex, def);
+            this.materials.hay = s;
           } else if (k === 'dirt') {
             this.swatches.dirt = dirtT.dataUrl;
             this.materials.dirt = mk(dirtT.tex, def);
@@ -1971,34 +2051,74 @@
               this.setBlock(x, y, z, type, false);
       },
 
-      buildTree(cx, cy, cz, snowTop = false, tall = false) {
-        const h = tall ? 5 : 4;
+      buildTree(cx, cy, cz, variant = 'oak', tall = false) {
+        if (variant === true) variant = 'pine';
+        if (variant === false) variant = 'oak';
+        if (variant === 'pine') {
+          // Authentic Minecraft Taiga Layered Alpine Spruce
+          const h = tall ? 8 : 6;
+          for (let i = 0; i < h; i++) this.setBlock(cx, cy + i, cz, 'darklog', false);
+          const layers = tall
+            ? [[2, 2], [3, 1], [4, 2], [5, 1], [6, 1], [7, 0]]
+            : [[2, 2], [3, 1], [4, 1], [5, 0]];
+          layers.forEach(([ly, r]) => {
+            for (let dx = -r; dx <= r; dx++) {
+              for (let dz = -r; dz <= r; dz++) {
+                if (r >= 2 && Math.abs(dx) === r && Math.abs(dz) === r) continue;
+                if (dx === 0 && dz === 0 && ly < h) continue;
+                this.setBlock(cx + dx, cy + ly, cz + dz, 'pine', false);
+              }
+            }
+          });
+          this.setBlock(cx, cy + h, cz, 'pine', false);
+          this.setBlock(cx, cy + h + 1, cz, 'snow', false);
+          return;
+        }
+        if (variant === 'sakura') {
+          // Sweeping Giant Cherry Blossom Tree with overhanging pink clusters
+          for (let i = 0; i < 6; i++) this.setBlock(cx, cy + i, cz, 'darklog', false);
+          this.setBlock(cx + 1, cy + 4, cz, 'darklog', false);
+          this.setBlock(cx - 1, cy + 5, cz + 1, 'darklog', false);
+          for (let dx = -3; dx <= 3; dx++) {
+            for (let dz = -3; dz <= 3; dz++) {
+              const dist = Math.hypot(dx, dz);
+              if (dist <= 3.1) this.setBlock(cx + dx, cy + 5, cz + dz, 'blossom', false);
+              if (dist <= 2.3) this.setBlock(cx + dx, cy + 6, cz + dz, 'blossom', false);
+              if (dist <= 1.2) this.setBlock(cx + dx, cy + 7, cz + dz, 'blossom', false);
+              if (dist > 2.2 && dist <= 3.1 && ((dx + dz) & 1) === 0) {
+                this.setBlock(cx + dx, cy + 4, cz + dz, 'blossom', false);
+              }
+            }
+          }
+          return;
+        }
+        // Lush Multi-Canopy Oak
+        const h = tall ? 6 : 4;
         for (let i = 0; i < h; i++) this.setBlock(cx, cy + i, cz, 'log', false);
-        const leaf = snowTop ? 'snow' : 'leaves';
         const by = cy + h - 1;
         for (let dx = -2; dx <= 2; dx++) {
           for (let dz = -2; dz <= 2; dz++) {
             if (Math.abs(dx) === 2 && Math.abs(dz) === 2) continue;
-            if (!(dx === 0 && dz === 0)) this.setBlock(cx + dx, by, cz + dz, leaf, false);
+            if (!(dx === 0 && dz === 0)) this.setBlock(cx + dx, by, cz + dz, 'leaves', false);
+            if (Math.abs(dx) + Math.abs(dz) <= 2) this.setBlock(cx + dx, by + 1, cz + dz, 'leaves', false);
           }
         }
         for (let dx = -1; dx <= 1; dx++)
           for (let dz = -1; dz <= 1; dz++)
-            this.setBlock(cx + dx, by + 1, cz + dz, leaf, false);
-        this.setBlock(cx, by + 2, cz, leaf, false);
+            if (Math.abs(dx) + Math.abs(dz) <= 1) this.setBlock(cx + dx, by + 2, cz + dz, 'leaves', false);
       },
 
-      buildCottage(ox, oy, oz, w, d, doorSide = 'south') {
-        // Oak log pillars + warm plank walls + terracotta pitched roof + glowing windows
-        this.fillBox(ox, oy, oz, ox + w - 1, oy + 3, oz + d - 1, 'planks');
+      buildCottage(ox, oy, oz, w, d, doorSide = 'south', chimney = false) {
+        // Cobble stone plinth + oak log timber framing + warm planks + terracotta pitched roof
+        this.fillBox(ox, oy, oz, ox + w - 1, oy, oz + d - 1, 'cobble');
+        this.fillBox(ox, oy + 1, oz, ox + w - 1, oy + 3, oz + d - 1, 'planks');
         this.fillBox(ox + 1, oy, oz + 1, ox + w - 2, oy + 2, oz + d - 2, null);
-        // Corner logs
+        // Corner oak beams
         [[ox, oz], [ox + w - 1, oz], [ox, oz + d - 1], [ox + w - 1, oz + d - 1]].forEach(([cx, cz]) => {
           this.fillBox(cx, oy, cz, cx, oy + 3, cz, 'log');
         });
         const mx = ox + Math.floor(w / 2);
         const mz = oz + Math.floor(d / 2);
-        // Doorway
         if (doorSide === 'south') {
           this.setBlock(mx, oy, oz + d - 1, null, false);
           this.setBlock(mx, oy + 1, oz + d - 1, null, false);
@@ -2013,199 +2133,439 @@
           this.setBlock(mx, oy, oz, null, false);
           this.setBlock(mx, oy + 1, oz, null, false);
         }
-        // Side windows
-        this.setBlock(ox, oy + 1, mz, 'glowstone', false);
-        this.setBlock(ox + w - 1, oy + 1, mz, 'glowstone', false);
-        // Stepped terracotta roof
+        this.setBlock(ox, oy + 2, mz, 'glowstone', false);
+        this.setBlock(ox + w - 1, oy + 2, mz, 'glowstone', false);
+        // Overhanging pitched terracotta roof
         this.fillBox(ox - 1, oy + 4, oz - 1, ox + w, oy + 4, oz + d, 'roof');
         this.fillBox(ox, oy + 5, oz, ox + w - 1, oy + 5, oz + d - 1, 'roof');
         this.fillBox(ox + 1, oy + 6, oz + 1, ox + w - 2, oy + 6, oz + d - 2, 'roof');
+        if (chimney) {
+          this.fillBox(ox + 1, oy + 4, oz + 1, ox + 1, oy + 8, oz + 1, 'cobble');
+        }
+      },
+
+      buildGuildHall(ox, oy, oz) {
+        // Two-Story Timber & Stone Greenfield Guild Hall with Balcony & Bell Spire
+        const w = 7, d = 6;
+        this.fillBox(ox, oy, oz, ox + w - 1, oy, oz + d - 1, 'cobble');
+        this.fillBox(ox, oy + 1, oz, ox + w - 1, oy + 5, oz + d - 1, 'planks');
+        this.fillBox(ox + 1, oy, oz + 1, ox + w - 2, oy + 4, oz + d - 2, null);
+        // Horizontal timber belt + vertical pillars
+        this.fillBox(ox, oy + 3, oz, ox + w - 1, oy + 3, oz + d - 1, 'log');
+        this.fillBox(ox + 1, oy + 3, oz + 1, ox + w - 2, oy + 3, oz + d - 2, 'planks');
+        [[ox, oz], [ox + w - 1, oz], [ox, oz + d - 1], [ox + w - 1, oz + d - 1], [ox + 3, oz]].forEach(([px, pz]) => {
+          this.fillBox(px, oy, pz, px, oy + 5, pz, 'log');
+        });
+        // Grand front doorway & glowing lancet windows (south side)
+        const mx = ox + 3;
+        this.fillBox(mx, oy, oz + d - 1, mx, oy + 2, oz + d - 1, null);
+        this.setBlock(mx - 2, oy + 1, oz + d - 1, 'glowstone', false);
+        this.setBlock(mx + 2, oy + 1, oz + d - 1, 'glowstone', false);
+        this.setBlock(mx - 1, oy + 4, oz + d - 1, 'glowstone', false);
+        this.setBlock(mx + 1, oy + 4, oz + d - 1, 'glowstone', false);
+        this.setBlock(ox, oy + 4, oz + 2, 'glowstone', false);
+        this.setBlock(ox + w - 1, oy + 4, oz + 2, 'glowstone', false);
+        // Front porch columns
+        this.fillBox(mx - 2, oy, oz + d, mx - 2, oy + 2, oz + d, 'log');
+        this.fillBox(mx + 2, oy, oz + d, mx + 2, oy + 2, oz + d, 'log');
+        this.fillBox(mx - 2, oy + 3, oz + d, mx + 2, oy + 3, oz + d, 'roof');
+        // Grand stepped terracotta roof + golden bell turret
+        this.fillBox(ox - 1, oy + 6, oz - 1, ox + w, oy + 6, oz + d, 'roof');
+        this.fillBox(ox, oy + 7, oz, ox + w - 1, oy + 7, oz + d - 1, 'roof');
+        this.fillBox(ox + 1, oy + 8, oz + 1, ox + w - 2, oy + 8, oz + d - 2, 'roof');
+        this.fillBox(mx - 1, oy + 9, oz + 2, mx + 1, oy + 10, oz + 3, 'log');
+        this.setBlock(mx, oy + 10, oz + 2, 'glowstone', false);
+        this.fillBox(mx - 1, oy + 11, oz + 2, mx + 1, oy + 11, oz + 3, 'roof');
+        this.setBlock(mx, oy + 12, oz + 2, 'goldblock', false);
+      },
+
+      buildWindmill(ox, oy, oz) {
+        // Tapered Cobble & Timber Windmill Tower (sail blades added as live animated 3D group!)
+        this.fillBox(ox, oy, oz, ox + 4, oy + 3, oz + 4, 'cobble');
+        this.fillBox(ox + 1, oy, oz + 1, ox + 3, oy + 3, oz + 3, null);
+        this.fillBox(ox + 1, oy + 4, oz + 1, ox + 3, oy + 9, oz + 3, 'planks');
+        [[ox, oz], [ox + 4, oz], [ox, oz + 4], [ox + 4, oz + 4]].forEach(([px, pz]) => {
+          this.fillBox(px, oy, pz, px, oy + 3, pz, 'log');
+        });
+        // Doorway & glowing upper windows
+        this.setBlock(ox + 2, oy, oz + 4, null, false);
+        this.setBlock(ox + 2, oy + 1, oz + 4, null, false);
+        this.setBlock(ox + 2, oy + 6, oz + 3, 'glowstone', false);
+        this.setBlock(ox + 3, oy + 6, oz + 2, 'glowstone', false);
+        // Conical roof cap
+        this.fillBox(ox, oy + 10, oz, ox + 4, oy + 10, oz + 4, 'roof');
+        this.fillBox(ox + 1, oy + 11, oz + 1, ox + 3, oy + 11, oz + 3, 'roof');
+        this.setBlock(ox + 2, oy + 12, oz + 2, 'goldblock', false);
+        // Golden hay bales stacked beside windmill
+        this.fillBox(ox + 5, oy, oz + 1, ox + 6, oy, oz + 3, 'hay');
+        this.setBlock(ox + 5, oy + 1, oz + 2, 'hay', false);
+      },
+
+      buildMarketStall(ox, oy, oz, awningType = 'roof') {
+        this.setBlock(ox, oy, oz, 'log', false);     this.setBlock(ox, oy + 1, oz, 'log', false);     this.setBlock(ox, oy + 2, oz, 'log', false);
+        this.setBlock(ox + 2, oy, oz, 'log', false); this.setBlock(ox + 2, oy + 1, oz, 'log', false); this.setBlock(ox + 2, oy + 2, oz, 'log', false);
+        this.fillBox(ox, oy, oz + 1, ox + 2, oy, oz + 1, 'planks');
+        this.fillBox(ox, oy + 3, oz, ox + 2, oy + 3, oz + 1, awningType);
+        this.setBlock(ox + 1, oy + 3, oz + 1, 'glowstone', false);
+      },
+
+      buildWatchtower(ox, oy, oz) {
+        // Crystal Canyon Wooden Miner's Lookout & Chasm Crane
+        [[ox, oz], [ox + 3, oz], [ox, oz + 3], [ox + 3, oz + 3]].forEach(([px, pz]) => {
+          this.fillBox(px, oy, pz, px, oy + 7, pz, 'log');
+        });
+        this.fillBox(ox, oy + 4, oz, ox + 3, oy + 4, oz + 3, 'planks');
+        this.fillBox(ox - 1, oy + 8, oz - 1, ox + 4, oy + 8, oz + 4, 'planks');
+        this.fillBox(ox, oy + 9, oz, ox + 3, oy + 9, oz + 3, 'roof');
+        this.setBlock(ox + 1, oy + 5, oz + 3, 'glowstone', false);
+        this.setBlock(ox + 2, oy + 9, oz + 2, 'glowstone', false);
+      },
+
+      buildAlpineCabin(ox, oy, oz) {
+        // Cozy Snow-Draped Dark-Spruce Mountain Refuge in Frostbound Peak
+        this.fillBox(ox, oy, oz, ox + 4, oy, oz + 4, 'cobble');
+        this.fillBox(ox, oy + 1, oz, ox + 4, oy + 3, oz + 4, 'darklog');
+        this.fillBox(ox + 1, oy, oz + 1, ox + 3, oy + 2, oz + 3, null);
+        this.setBlock(ox + 4, oy, oz + 2, null, false);
+        this.setBlock(ox + 4, oy + 1, oz + 2, null, false);
+        this.setBlock(ox + 4, oy + 1, oz + 1, 'glowstone', false);
+        this.setBlock(ox + 4, oy + 1, oz + 3, 'glowstone', false);
+        this.setBlock(ox + 2, oy + 1, oz + 4, 'glowstone', false);
+        this.fillBox(ox - 1, oy + 4, oz - 1, ox + 5, oy + 4, oz + 5, 'snow');
+        this.fillBox(ox, oy + 5, oz, ox + 4, oy + 5, oz + 4, 'snow');
+        this.fillBox(ox + 1, oy + 4, oz + 1, ox + 1, oy + 7, oz + 1, 'cobble');
+      },
+
+      buildCrystalSpire(cx, cy, cz, h, leanX = 0, leanZ = 0) {
+        for (let i = 0; i < h; i++) {
+          const sx = cx + Math.round((i / h) * leanX);
+          const sz = cz + Math.round((i / h) * leanZ);
+          this.setBlock(sx, cy + i, sz, 'crystal', false);
+          if (i < h * 0.45) {
+            this.setBlock(sx + 1, cy + i, sz, 'crystal', false);
+            this.setBlock(sx, cy + i, sz + 1, 'crystal', false);
+          }
+        }
+      },
+
+      buildFloatingIsland(x1, x2, z1, z2, topY, topType = 'temple') {
+        const cx = (x1 + x2) / 2, cz = (z1 + z2) / 2;
+        const rx = Math.max(1.5, (x2 - x1) / 2), rz = Math.max(1.5, (z2 - z1) / 2);
+        // Flat top temple deck
+        this.fillBox(x1, topY, z1, x2, topY, z2, topType);
+        // Dramatic tapered rocky stalactite underside!
+        for (let dy = 1; dy <= 6; dy++) {
+          const shrink = 1 - dy * 0.16;
+          if (shrink <= 0.12) break;
+          for (let x = x1; x <= x2; x++) {
+            for (let z = z1; z <= z2; z++) {
+              const nx = (x - cx) / (rx * shrink);
+              const nz = (z - cz) / (rz * shrink);
+              const n = Math.sin(x * 1.9 + z * 2.3) * 0.15;
+              if (nx * nx + nz * nz <= 1.15 + n) {
+                this.setBlock(x, topY - dy, z, dy >= 5 ? 'crystal' : (dy === 1 ? 'stone' : 'cobble'), false);
+              }
+            }
+          }
+        }
       },
 
       buildArchway(cx, cy, cz, axis, pillarType, lightType) {
         if (axis === 'z') {
-          this.fillBox(cx, cy, cz - 2, cx, cy + 4, cz - 2, pillarType);
-          this.fillBox(cx, cy, cz + 2, cx, cy + 4, cz + 2, pillarType);
-          this.fillBox(cx, cy + 5, cz - 3, cx, cy + 5, cz + 3, pillarType);
+          this.fillBox(cx, cy, cz - 3, cx, cy + 5, cz - 2, pillarType);
+          this.fillBox(cx, cy, cz + 2, cx, cy + 5, cz + 3, pillarType);
+          this.fillBox(cx, cy + 5, cz - 3, cx, cy + 6, cz + 3, pillarType);
           this.setBlock(cx, cy + 5, cz, lightType, false);
-          this.setBlock(cx, cy + 6, cz - 2, lightType, false);
-          this.setBlock(cx, cy + 6, cz + 2, lightType, false);
+          this.setBlock(cx, cy + 7, cz - 2, lightType, false);
+          this.setBlock(cx, cy + 7, cz + 2, lightType, false);
+          this.setBlock(cx, cy + 7, cz, 'goldblock', false);
         } else {
-          this.fillBox(cx - 2, cy, cz, cx - 2, cy + 4, cz, pillarType);
-          this.fillBox(cx + 2, cy, cz, cx + 2, cy + 4, cz, pillarType);
-          this.fillBox(cx - 3, cy + 5, cz, cx + 3, cy + 5, cz, pillarType);
+          this.fillBox(cx - 3, cy, cz, cx - 2, cy + 5, cz, pillarType);
+          this.fillBox(cx + 2, cy, cz, cx + 3, cy + 5, cz, pillarType);
+          this.fillBox(cx - 3, cy + 5, cz, cx + 3, cy + 6, cz, pillarType);
           this.setBlock(cx, cy + 5, cz, lightType, false);
-          this.setBlock(cx - 2, cy + 6, cz, lightType, false);
-          this.setBlock(cx + 2, cy + 6, cz, lightType, false);
+          this.setBlock(cx - 2, cy + 7, cz, lightType, false);
+          this.setBlock(cx + 2, cy + 7, cz, lightType, false);
+          this.setBlock(cx, cy + 7, cz, 'goldblock', false);
         }
       },
 
       buildWorld() {
         this.blocks.clear();
 
-        // ===== REGION 01: GREENFIELD VILLAGE (x: -18..17, z: -17..17) =====
-        for (let x = -18; x <= 17; x++) {
-          for (let z = -17; z <= 17; z++) {
+        // ===== REGION 01: GREENFIELD VALLEY (x: -22..17, z: -18..18) =====
+        for (let x = -22; x <= 17; x++) {
+          for (let z = -18; z <= 18; z++) {
             let h = 0;
-            if ((x <= -14 || z >= 14) && Math.abs(x) > 4) h = 1;
-            if (x <= -16 && z <= -8) h = 2;
-            if (x >= 13 && z <= -10) h = 1;
-            if (x >= 13 && z >= 10) h = 1;
-            // Winding river along west side
+            // Natural rolling green valley hills framing the west, south, and northeast edges
+            if (x <= -17) h = Math.min(5, -16 - x + Math.round(Math.sin(z * 0.25)));
+            else if (x <= -14 && Math.abs(z) > 4) h = 1;
+            if (z >= 15 && Math.abs(x) > 4) h = Math.max(h, Math.min(4, z - 14));
+            if (x >= 13 && z <= -10) h = Math.max(h, 1 + (x >= 15 ? 1 : 0));
+            if (x >= 13 && z >= 10) h = Math.max(h, 1 + (z >= 14 ? 1 : 0));
+
+            // Winding turquoise Greenfield River along west valley
             const riverCenter = -8 + Math.round(Math.sin(z * 0.25));
-            if ((x === riverCenter || x === riverCenter + 1) && z >= -15 && z <= 15) {
+            if ((x === riverCenter || x === riverCenter + 1) && z >= -16 && z <= 16) {
+              this.setBlock(x, -2, z, 'cobble', false);
               this.setBlock(x, -1, z, 'sand', false);
               this.setBlock(x, 0, z, 'water', false);
             } else {
-              for (let y = -1; y < h; y++) this.setBlock(x, y, z, 'dirt', false);
+              for (let y = -1; y < h; y++) this.setBlock(x, y, z, y <= h - 2 ? 'stone' : 'dirt', false);
               this.setBlock(x, h, z, 'grass', false);
             }
           }
         }
-        // Central Village Stone Plaza & Fountain at (0, 1, -2)
-        this.fillBox(-5, 0, -5, 5, 0, 5, 'stone');
+        // Cascading Waterfall feeding the Greenfield River from the NW hillside
+        this.fillBox(-10, 1, -17, -7, 5, -16, 'stone');
+        this.fillBox(-9, 1, -16, -8, 5, -16, 'water');
+        this.fillBox(-9, 0, -15, -8, 0, -15, 'water');
+
+        // Patterned Central Village Plaza & Tiered Crystal Fountain at (0, 1..3, -2)
+        for (let x = -5; x <= 5; x++) {
+          for (let z = -5; z <= 5; z++) {
+            const border = Math.abs(x) === 5 || Math.abs(z) === 5;
+            const checker = ((x + z) & 1) === 0;
+            this.setBlock(x, 0, z, border ? 'cobble' : (checker ? 'stone' : 'cobble'), false);
+          }
+        }
         this.fillBox(-1, 1, -3, 1, 1, -1, 'stone');
         this.setBlock(0, 1, -2, 'water', false);
         this.setBlock(0, 2, -2, 'stone', false);
         this.setBlock(0, 3, -2, 'crystal', false);
 
-        // Cobblestone Roads to all 3 Neighboring Gateways
-        this.fillBox(6, 0, -1, 17, 0, 1, 'stone');      // East -> Crystal Canyon
-        this.fillBox(-1, 0, -17, 1, 0, -6, 'stone');    // North -> Frostbound Peak
-        this.fillBox(-1, 0, 6, 1, 0, 11, 'stone');      // South -> Sky Temple Portal
-        // Arched Wooden Bridge over Greenfield River
-        this.fillBox(-10, 1, -1, -6, 1, 1, 'planks');
-        this.setBlock(-10, 2, -1, 'log', false); this.setBlock(-10, 3, -1, 'glowstone', false);
-        this.setBlock(-6, 2, 1, 'log', false);   this.setBlock(-6, 3, 1, 'glowstone', false);
+        // Cobblestone & Stone Roads to all 3 Neighboring Gateways
+        for (let x = 6; x <= 17; x++) for (let z = -1; z <= 1; z++) this.setBlock(x, 0, z, z === 0 ? 'stone' : 'cobble', false);
+        for (let z = -17; z <= -6; z++) for (let x = -1; x <= 1; x++) this.setBlock(x, 0, z, x === 0 ? 'stone' : 'cobble', false);
+        for (let z = 6; z <= 11; z++) for (let x = -1; x <= 1; x++) this.setBlock(x, 0, z, x === 0 ? 'stone' : 'cobble', false);
 
-        // 3 Cozy Terracotta-Roof Village Cottages
-        this.buildCottage(-15, 1, 3, 5, 5, 'east');     // West riverside cottage
-        this.buildCottage(6, 1, -13, 5, 5, 'south');    // Northeast guild house
-        this.buildCottage(-15, 1, -13, 5, 5, 'south');  // Northwest elder cottage
+        // Arched Wooden River Bridge with Railings & Dock
+        this.fillBox(-11, 1, -1, -6, 1, 1, 'planks');
+        this.fillBox(-9, 2, -1, -8, 2, 1, 'planks'); // Arched center hump (crystal c1 floats cleanly at y=2.5!)
+        this.setBlock(-9, 2, 0, null, false); this.setBlock(-8, 2, 0, null, false); // keep clear walk deck
+        [[-11,-1],[-11,1],[-6,-1],[-6,1]].forEach(([px, pz]) => {
+          this.setBlock(px, 2, pz, 'log', false);
+          this.setBlock(px, 3, pz, 'glowstone', false);
+        });
 
-        // Street Lanterns lining the plaza & roads
-        [[5, -5], [-5, 5], [-5, -5], [5, 5], [10, -2], [10, 2], [-2, -10], [2, -10], [-2, 8], [2, 8]].forEach(([lx, lz]) => {
+        // Signature Village Architecture!
+        this.buildCottage(-15, 1, 3, 5, 5, 'east', true);  // Cozy Riverside Bakery Cottage with smoking chimney
+        this.buildGuildHall(6, 1, -14);                    // Two-story Greenfield Guild Hall & Bell Tower
+        this.buildWindmill(-16, 1, -13);                   // Tall Rotating Greenfield Windmill + Hay Bales!
+        this.buildMarketStall(-5, 1, 6, 'roof');           // Village Market Stall (Red Awning)
+        this.buildMarketStall(6, 1, 5, 'blossom');         // Flower Market Stall (Pink Awning)
+
+        // Street Lanterns & Garden Hedges lining plaza & roads
+        [[5,-5],[-5,5],[-5,-5],[5,5],[10,-2],[10,2],[-2,-10],[2,-10],[-2,8],[2,8]].forEach(([lx, lz]) => {
+          this.setBlock(lx, 1, lz, 'cobble', false);
+          this.setBlock(lx, 2, lz, 'log', false);
+          this.setBlock(lx, 3, lz, 'glowstone', false);
+        });
+
+        // Grand Gateways to Neighboring Biomes
+        this.buildArchway(16, 1, 0, 'z', 'redsand', 'crystal');
+        this.buildArchway(0, 1, -16, 'x', 'cobble', 'ice');
+
+        // Obsidian & Gold Sky Portal Sanctuary Pad (South Greenfield)
+        this.fillBox(-4, 0, 10, 4, 0, 17, 'cobble');
+        this.fillBox(-3, 1, 11, 3, 1, 16, 'temple');
+        this.fillBox(-2, 1, 12, 2, 1, 15, 'obsidian');
+        this.setBlock(0, 1, 13, 'goldblock', false);
+        [[-3,11],[3,11],[-3,16],[3,16]].forEach(([px, pz]) => {
+          this.fillBox(px, 2, pz, px, 4, pz, 'obsidian');
+          this.setBlock(px, 5, pz, 'goldblock', false);
+          this.setBlock(px, 6, pz, 'glowstone', false);
+        });
+
+        // Signature Giant Cherry Blossom Tree + Lush Oak Forest
+        this.buildTree(9, 1, 7, 'sakura');
+        this.buildTree(-12, 1, -4, 'oak', true);
+        this.buildTree(13, 2, -6, 'oak', true);
+        this.buildTree(14, 2, 12, 'oak', true);
+        this.buildTree(-12, 1, 11, 'oak', false);
+        this.buildTree(-18, 4, -2, 'oak', true);
+        this.buildTree(-18, 4, 9, 'sakura');
+        this.buildTree(4, 1, -16, 'oak', true);
+
+        // ===== REGION 02: CRYSTAL CANYON (x: 18..54, z: -16..16) =====
+        // Stratified Red-Mesa Canyon Cliffs + Deep Turquoise River Gorge
+        const canyonCliffLayer = (y) => (y % 3 === 1 ? 'redsand' : (y % 5 === 0 ? 'stone' : 'sand'));
+        for (let x = 18; x <= 25; x++) {
+          for (let z = -15; z <= 15; z++) {
+            this.setBlock(x, -1, z, 'stone', false);
+            this.setBlock(x, 0, z, ((x + z) % 7 === 0) ? 'redsand' : 'sand', false);
+            if (Math.abs(z) >= 9) {
+              const ch = Math.min(10, (Math.abs(z) - 8) * 2 + ((x * 3 + z) & 1));
+              for (let y = 1; y <= ch; y++) this.setBlock(x, y, z, canyonCliffLayer(y), false);
+            }
+          }
+        }
+        // Miner's Watchtower & Overhanging Crane near Lyra
+        this.buildWatchtower(19, 1, -11);
+
+        // Deep Turquoise Canyon River Chasm (x: 26..32) + Canyon Waterfall!
+        this.fillBox(26, -5, -15, 32, -5, 15, 'stone');
+        this.fillBox(26, -4, -15, 32, -4, 15, 'water');
+        // Cascading Waterfall pouring off North Mesa wall into the canyon river
+        this.fillBox(27, -3, -14, 31, 9, -12, 'redsand');
+        this.fillBox(28, -3, -12, 30, 8, -12, 'water');
+        // Overhead Natural Sandstone Mesa Arch spanning high above the chasm!
+        for (let x = 24; x <= 34; x++) {
+          const archY = 10 + Math.round(Math.cos((x - 29) * 0.28) * 2.4);
+          this.fillBox(x, archY, -7, x, archY + 1, -5, 'redsand');
+          this.setBlock(x, archY + 2, -6, 'sand', false);
+        }
+        // Jagged Crystal Stalagmites rising from the turquoise chasm floor
+        this.buildCrystalSpire(28, -4, 5, 6, 1, 0);
+        this.buildCrystalSpire(30, -4, -4, 5, -1, 0);
+
+        // Broken Timber Bridge Stubs + Lantern Posts on both Chasm Rims
+        this.fillBox(24, 1, -1, 25, 1, 1, 'planks');
+        this.fillBox(33, 1, -1, 34, 1, 1, 'planks');
+        [[25,-2],[25,2],[33,-2],[33,2]].forEach(([lx, lz]) => {
           this.setBlock(lx, 1, lz, 'log', false);
           this.setBlock(lx, 2, lz, 'log', false);
           this.setBlock(lx, 3, lz, 'glowstone', false);
         });
 
-        // Grand Gateways to Regions
-        this.buildArchway(16, 1, 0, 'z', 'sand', 'crystal');
-        this.buildArchway(0, 1, -16, 'x', 'stone', 'ice');
-
-        // Sky Portal Sanctuary Pad (South Greenfield)
-        this.fillBox(-3, 1, 11, 3, 1, 16, 'temple');
-        [[-3, 11], [3, 11], [-3, 16], [3, 16]].forEach(([px, pz]) => {
-          this.fillBox(px, 2, pz, px, 4, pz, 'temple');
-          this.setBlock(px, 5, pz, 'glowstone', false);
-        });
-
-        // Lush Greenfield Forest
-        this.buildTree(-12, 1, -4, false, true);
-        this.buildTree(13, 2, -6, false, true);
-        this.buildTree(9, 1, 7, false, false);
-        this.buildTree(14, 2, 12, false, true);
-        this.buildTree(-12, 1, 11, false, false);
-        this.buildTree(-5, 1, 10, false, true);
-        this.buildTree(6, 1, 12, false, false);
-        this.buildTree(4, 1, -15, false, true);
-
-        // ===== REGION 02: CRYSTAL CANYON (x: 18..52, z: -14..14) =====
-        for (let x = 18; x <= 25; x++) {
-          for (let z = -13; z <= 13; z++) {
+        // Eastern Crystal Sanctuary Amphitheater (x: 33..54)
+        for (let x = 33; x <= 54; x++) {
+          for (let z = -15; z <= 15; z++) {
             this.setBlock(x, -1, z, 'stone', false);
             this.setBlock(x, 0, z, 'sand', false);
-            if (Math.abs(z) >= 9) this.fillBox(x, 1, z, x, Math.abs(z) - 5, z, 'sand');
+            if (x >= 39 && x <= 49 && Math.abs(z) <= 8) {
+              this.setBlock(x, 1, z, (x === 39 || Math.abs(z) === 8) ? 'redsand' : 'sand', false);
+            }
+            if (x >= 50 || Math.abs(z) >= 10) {
+              const ch = Math.min(11, Math.max(x - 49, Math.abs(z) - 9) * 2 + 2);
+              for (let y = 1; y <= ch; y++) this.setBlock(x, y, z, canyonCliffLayer(y), false);
+            }
           }
         }
-        // Deep Turquoise Canyon Chasm (x: 26..32)
-        this.fillBox(26, -5, -13, 32, -5, 13, 'stone');
-        this.fillBox(26, -4, -13, 32, -4, 13, 'water');
-        // Broken wooden bridge stubs on both rims
-        this.fillBox(24, 1, -1, 25, 1, 1, 'planks');
-        this.fillBox(33, 1, -1, 34, 1, 1, 'planks');
-        this.setBlock(25, 2, -2, 'log', false); this.setBlock(25, 3, -2, 'glowstone', false);
-        this.setBlock(33, 2, -2, 'log', false); this.setBlock(33, 3, -2, 'glowstone', false);
-        // Eastern Crystal Sanctuary (x: 33..52)
-        for (let x = 33; x <= 52; x++) {
-          for (let z = -13; z <= 13; z++) {
-            this.setBlock(x, -1, z, 'stone', false);
-            this.setBlock(x, 0, z, 'sand', false);
-            if (x >= 39 && x <= 49 && Math.abs(z) <= 8) this.setBlock(x, 1, z, 'sand', false);
-            if (x >= 50 || Math.abs(z) >= 10) this.fillBox(x, 1, z, x, 5 + ((x + z) % 2), z, 'sand');
-          }
-        }
-        this.buildArchway(36, 1, 0, 'z', 'sand', 'crystal');
-        // Giant Cyan Crystal Clusters & Floating Monoliths
-        [[35,1,-7,5],[36,1,-6,3],[37,1,7,5],[38,1,6,3],[47,2,-6,6],[48,2,-5,4],[46,2,6,5],[41,2,-7,4],[22,1,7,4]].forEach(([cx,cy,cz,h]) => {
-          this.fillBox(cx, cy, cz, cx, cy + h, cz, 'crystal');
-        });
-        this.fillBox(27, 4, -8, 30, 4, -5, 'sand'); this.fillBox(28, 5, -7, 29, 6, -6, 'crystal');
-        this.fillBox(27, 5, 6, 30, 5, 9, 'sand');   this.fillBox(28, 6, 7, 29, 7, 8, 'crystal');
+        this.buildArchway(36, 1, 0, 'z', 'redsand', 'crystal');
+        // Grand Faceted Crystal Geode Spires & Floating Mesa Monoliths
+        this.buildCrystalSpire(35, 1, -7, 7, 1, 1);
+        this.buildCrystalSpire(37, 1, 7, 7, 1, -1);
+        this.buildCrystalSpire(48, 2, -6, 8, -1, 1);
+        this.buildCrystalSpire(47, 2, 6, 7, -1, -1);
+        this.buildCrystalSpire(22, 1, 7, 5, 1, -1);
+        // Floating Sandstone Monoliths with Glowing Crystal Cores
+        this.fillBox(27, 5, 6, 30, 5, 9, 'redsand'); this.fillBox(28, 6, 7, 29, 8, 8, 'crystal'); this.setBlock(28, 4, 7, 'stone', false);
+        this.fillBox(42, 8, -9, 45, 8, -6, 'redsand'); this.fillBox(43, 9, -8, 44, 11, -7, 'crystal');
 
-        // ===== REGION 03: FROSTBOUND PEAK (x: -14..14, z: -52..-18) =====
-        for (let x = -14; x <= 14; x++) {
+        // ===== REGION 03: FROSTBOUND PEAK (x: -17..17, z: -55..-18) =====
+        for (let x = -17; x <= 17; x++) {
           for (let z = -29; z <= -18; z++) {
             this.setBlock(x, -1, z, 'stone', false);
             this.setBlock(x, 0, z, (Math.abs(x) <= 2 && z <= -21) ? 'ice' : 'snow', false);
-            if (Math.abs(x) >= 9) this.fillBox(x, 1, z, x, Math.abs(x) - 5, z, 'snow');
+            if (Math.abs(x) >= 10) {
+              const mh = Math.min(11, (Math.abs(x) - 9) * 2 + Math.round(Math.sin(z * 0.4) * 1.5));
+              for (let y = 1; y <= mh; y++) this.setBlock(x, y, z, y >= mh - 1 ? 'snow' : 'stone', false);
+            }
           }
         }
-        // Frozen Chasm (z: -35..-30)
-        this.fillBox(-13, -4, -35, 13, -4, -30, 'ice');
-        // Northern Mountain Terrace & Ancient Frost Ruins (z: -52..-36)
-        for (let x = -14; x <= 14; x++) {
-          for (let z = -52; z <= -36; z++) {
+        // Deep Glacial Crevasse (z: -35..-30) with Ice Pillars Below
+        this.fillBox(-15, -5, -35, 15, -5, -30, 'stone');
+        this.fillBox(-15, -4, -35, 15, -4, -30, 'ice');
+        this.fillBox(-6, -3, -33, -5, 1, -32, 'ice');
+        this.fillBox(5, -3, -33, 6, 2, -32, 'ice');
+
+        // Northern Alpine Mountain Terrace & Ancient Frost Citadel Ruins (z: -55..-36)
+        for (let x = -17; x <= 17; x++) {
+          for (let z = -55; z <= -36; z++) {
             const elev = z <= -43 ? 2 : 1;
             this.setBlock(x, -1, z, 'stone', false);
             for (let y = 0; y < elev; y++) this.setBlock(x, y, z, 'stone', false);
-            this.setBlock(x, elev, z, 'snow', false);
-            if (Math.abs(x) >= 11 || z <= -50) this.fillBox(x, elev + 1, z, x, elev + 5, z, 'snow');
+            this.setBlock(x, elev, z, (Math.abs(x) <= 2 && z >= -48 && z <= -37) ? 'cobble' : 'snow', false);
+            if (Math.abs(x) >= 11 || z <= -50) {
+              const distEdge = Math.max(Math.abs(x) - 10, -49 - z);
+              const mh = Math.min(13, distEdge * 2 + 2 + ((x * 2 + z) & 1));
+              for (let y = elev + 1; y <= elev + mh; y++) this.setBlock(x, y, z, y >= elev + mh - 2 ? 'snow' : 'stone', false);
+            }
           }
         }
-        // Frozen Waterfall & Ice Cave Arch
-        this.fillBox(10, 1, -28, 11, 7, -26, 'ice');
+        // Towering Frozen Waterfall + Glacial Ice Cave Arch (c5 sits cleanly inside at [-8, 2.5, -24]!)
+        this.fillBox(9, 1, -28, 11, 9, -26, 'ice');
+        this.fillBox(8, 0, -28, 10, 0, -25, 'ice');
         this.fillBox(-10, 1, -26, -6, 4, -22, 'ice');
         this.fillBox(-9, 1, -25, -7, 3, -22, null);
-        // Campfire near Rendra
+        // Cozy Explorer's Alpine Cabin + Roaring Campfire near Rendra
+        this.buildAlpineCabin(-11, 1, -21);
         this.setBlock(-2, 1, -24, 'glowstone', false);
-        this.setBlock(-3, 1, -24, 'log', false);
-        // Snowy Pine Forest & Ancient Ruin Sanctuary
-        this.buildTree(7, 1, -21, true, true);
-        this.buildTree(8, 1, -27, true, false);
-        this.buildTree(-8, 3, -45, true, true);
-        this.buildTree(8, 3, -46, true, true);
-        this.buildArchway(0, 3, -42, 'x', 'stone', 'crystal');
-        this.fillBox(-6, 3, -48, -6, 7, -48, 'stone'); this.setBlock(-6, 8, -48, 'glowstone', false);
-        this.fillBox(6, 3, -48, 6, 7, -48, 'stone');   this.setBlock(6, 8, -48, 'glowstone', false);
+        this.setBlock(-3, 1, -24, 'darklog', false);
+        this.setBlock(-2, 1, -23, 'darklog', false);
 
-        // ===== REGION 04: THE SKY TEMPLE (Floating Islands y: 12..24, z: 22..58) =====
-        this.fillBox(-9, 11, 22, 9, 11, 34, 'stone');
-        this.fillBox(-9, 12, 22, 9, 12, 34, 'temple');
+        // Tall Multi-Layered Taiga Spruce Pine Forest!
+        this.buildTree(7, 1, -21, 'pine', true);
+        this.buildTree(7, 1, -27, 'pine', false);
+        this.buildTree(-7, 1, -28, 'pine', false);
+        this.buildTree(-8, 3, -44, 'pine', true);
+        this.buildTree(8, 3, -45, 'pine', true);
+        this.buildTree(-8, 2, -38, 'pine', false);
+        this.buildTree(8, 2, -38, 'pine', false);
+
+        // Ancient Frost Mountain Citadel Pillars & Archway
+        this.buildArchway(0, 3, -42, 'x', 'cobble', 'crystal');
+        [[-6,-48],[6,-48],[-6,-43],[6,-43]].forEach(([px, pz]) => {
+          this.fillBox(px, 3, pz, px, 7, pz, 'cobble');
+          this.setBlock(px, 8, pz, 'glowstone', false);
+        });
+        this.fillBox(-4, 3, -49, 4, 3, -49, 'cobble');
+        this.fillBox(-4, 4, -49, -4, 6, -49, 'stone');
+        this.fillBox(4, 4, -49, 4, 6, -49, 'stone');
+        this.setBlock(0, 3, -49, 'crystal', false);
+
+        // ===== REGION 04: THE SKY TEMPLE (Floating Citadel y: 6..28, z: 21..60) =====
+        // 3 Grand Floating Islands with Dramatic Tapered Stalactite Undersides!
+        this.buildFloatingIsland(-9, 9, 22, 34, 12, 'temple');
+        this.buildFloatingIsland(-11, 11, 38, 46, 12, 'temple');
+        this.buildFloatingIsland(-8, 8, 49, 58, 12, 'temple');
+
+        // Gold & Obsidian Mosaic Flooring & Bridges
+        this.fillBox(-2, 12, 24, 2, 12, 34, 'obsidian');
+        this.fillBox(-1, 12, 24, 1, 12, 34, 'temple');
         this.fillBox(-2, 12, 35, 2, 12, 37, 'bridge');
-        this.fillBox(-11, 11, 38, 11, 11, 46, 'stone');
-        this.fillBox(-11, 12, 38, 11, 12, 46, 'temple');
-        // 6 Orbiting Mini Floating Islands
-        [[-15,15,28],[15,16,30],[-16,14,42],[16,15,43],[-13,17,53],[13,17,53]].forEach(([ix,iy,iz]) => {
-          this.fillBox(ix - 1, iy, iz - 1, ix + 1, iy, iz + 1, 'temple');
-          this.fillBox(ix, iy + 1, iz, ix, iy + 2, iz, 'crystal');
-        });
-        // Grand Colonnade Pillars
-        [[-8,24],[8,24],[-8,32],[8,32],[-9,39],[9,39],[-9,45],[9,45]].forEach(([px,pz]) => {
-          this.fillBox(px, 13, pz, px, 18, pz, 'temple');
-          this.setBlock(px, 19, pz, 'glowstone', false);
-        });
-        // Boss Bridge & Final Dimensional Portal Chamber
+        this.fillBox(-3, 12, 39, 3, 12, 45, 'obsidian');
+        this.fillBox(-2, 12, 40, 2, 12, 44, 'temple');
+        this.setBlock(0, 12, 42, 'goldblock', false);
         this.fillBox(-2, 12, 47, 2, 12, 48, 'bridge');
-        this.fillBox(-8, 12, 49, 8, 12, 58, 'temple');
-        // Giant Ancient Dimensional Portal Gate
-        this.fillBox(-5, 13, 56, -5, 20, 56, 'temple');
-        this.fillBox(5, 13, 56, 5, 20, 56, 'temple');
-        this.fillBox(-5, 21, 56, 5, 21, 56, 'temple');
-        this.setBlock(-5, 22, 56, 'glowstone', false);
-        this.setBlock(5, 22, 56, 'glowstone', false);
-        this.setBlock(0, 22, 56, 'crystal', false);
+        this.fillBox(-4, 12, 50, 4, 12, 55, 'obsidian');
+        this.fillBox(-2, 12, 51, 2, 12, 54, 'goldblock');
+
+        // Cascading Sky Waterfalls pouring off Sky Temple edges into the clouds!
+        this.fillBox(-9, 5, 27, -9, 12, 29, 'water');
+        this.fillBox(9, 5, 27, 9, 12, 29, 'water');
+
+        // 8 Orbiting Mini Floating Satellite Islands with Shrines
+        [[-15,15,28],[15,16,30],[-16,14,42],[16,15,43],[-13,17,53],[13,17,53],[-11,18,22],[11,18,22]].forEach(([ix,iy,iz]) => {
+          this.fillBox(ix - 1, iy, iz - 1, ix + 1, iy, iz + 1, 'temple');
+          this.setBlock(ix, iy - 1, iz, 'stone', false);
+          this.setBlock(ix, iy - 2, iz, 'crystal', false);
+          this.fillBox(ix, iy + 1, iz, ix, iy + 2, iz, 'crystal');
+          this.setBlock(ix, iy + 3, iz, 'goldblock', false);
+        });
+
+        // Grand Fluted Temple Colonnades with Overhead Sky Beams
+        [[-8,24],[8,24],[-8,32],[8,32],[-9,39],[9,39],[-9,45],[9,45],[-7,50],[7,50]].forEach(([px, pz]) => {
+          this.setBlock(px, 13, pz, 'goldblock', false);
+          this.fillBox(px, 14, pz, px, 18, pz, 'temple');
+          this.setBlock(px, 19, pz, 'goldblock', false);
+          this.setBlock(px, 20, pz, 'glowstone', false);
+        });
+        this.fillBox(-8, 19, 24, -8, 19, 32, 'temple');
+        this.fillBox(8, 19, 24, 8, 19, 32, 'temple');
+
+        // Monumental Obsidian & Gold Final Dimensional Portal Gate (z = 56)
+        this.fillBox(-6, 13, 56, -5, 21, 56, 'obsidian');
+        this.fillBox(5, 13, 56, 6, 21, 56, 'obsidian');
+        this.fillBox(-6, 21, 56, 6, 22, 56, 'obsidian');
+        this.fillBox(-5, 13, 55, -5, 15, 55, 'goldblock');
+        this.fillBox(5, 13, 55, 5, 15, 55, 'goldblock');
+        this.setBlock(-6, 23, 56, 'glowstone', false);
+        this.setBlock(6, 23, 56, 'glowstone', false);
+        this.setBlock(-2, 23, 56, 'goldblock', false);
+        this.setBlock(2, 23, 56, 'goldblock', false);
+        this.fillBox(-1, 23, 56, 1, 24, 56, 'crystal');
       },
 
       rebuildAllMeshes() {
@@ -2303,17 +2663,25 @@
       },
 
       createEnvironmentDetails() {
-        // 80+ Colorful 3D Voxel Flowers & Grass Tufts across Greenfield
+        this.sakuraPetals = [];
+        this.smokePuffs = [];
+        this.campfireFlames = [];
+        this.mobs = [];
+        this.auroraBands = [];
+        this.windmillWheel = null;
+        this.starField = null;
+
+        // 1. 100+ Colorful 3D Voxel Flowers, Grass Tufts & River Lily Pads in Greenfield
         const stemGeo = new THREE.BoxGeometry(0.09, 0.34, 0.09);
         const petalGeo = new THREE.BoxGeometry(0.24, 0.2, 0.24);
         const tuftGeo = new THREE.BoxGeometry(0.16, 0.32, 0.16);
         const stemMat = new THREE.MeshLambertMaterial({ color: 0x22c55e });
         const tuftMat = new THREE.MeshLambertMaterial({ color: 0x4ade80 });
-        const fMats = [0xf43f5e, 0xfde047, 0xc084fc, 0x38bdf8, 0xfb923c].map(c => new THREE.MeshLambertMaterial({ color: c }));
+        const fMats = [0xf43f5e, 0xfde047, 0xc084fc, 0x38bdf8, 0xfb923c, 0xf9a8d4].map(c => new THREE.MeshLambertMaterial({ color: c }));
 
-        for (let i = 0; i < 85; i++) {
-          const rx = -15 + Math.floor(((Math.sin(i * 17.3) * 0.5 + 0.5) * 30));
-          const rz = -15 + Math.floor(((Math.cos(i * 29.1) * 0.5 + 0.5) * 30));
+        for (let i = 0; i < 110; i++) {
+          const rx = -17 + Math.floor(((Math.sin(i * 17.3) * 0.5 + 0.5) * 33));
+          const rz = -16 + Math.floor(((Math.cos(i * 29.1) * 0.5 + 0.5) * 32));
           if (Math.abs(rx) <= 5 && Math.abs(rz) <= 5) continue;
           if (this.getBlock(rx, 0, rz) !== 'grass' || this.getBlock(rx, 1, rz)) continue;
           const ox = rx + 0.2 + (i % 5) * 0.14;
@@ -2330,8 +2698,79 @@
             this.scene.add(t);
           }
         }
+        // River Lily Pads & Reeds along Greenfield River
+        const lilyGeo = new THREE.BoxGeometry(0.56, 0.05, 0.56);
+        const lilyMat = new THREE.MeshLambertMaterial({ color: 0x16a34a });
+        const reedGeo = new THREE.BoxGeometry(0.11, 1.1, 0.11);
+        const reedMat = new THREE.MeshLambertMaterial({ color: 0x65a30d });
+        for (let z = -14; z <= 14; z += 3) {
+          if (Math.abs(z) <= 2) continue;
+          const rc = -8 + Math.round(Math.sin(z * 0.25));
+          const pad = new THREE.Mesh(lilyGeo, lilyMat);
+          pad.position.set(rc + 0.5 + (z % 2) * 0.4, 1.01, z + 0.5);
+          pad.rotation.y = z * 0.7;
+          this.scene.add(pad);
+          if (this.getBlock(rc + 2, 0, z) === 'grass' && !this.getBlock(rc + 2, 1, z)) {
+            const rd = new THREE.Mesh(reedGeo, reedMat);
+            rd.position.set(rc + 2.2, 1.5, z + 0.4);
+            this.scene.add(rd);
+          }
+        }
 
-        // Animated Voxel Butterflies in Greenfield
+        // 2. Animated Rotating 3D Windmill Sails on Greenfield Windmill (facing South toward Village Plaza!)
+        const wheel = new THREE.Group();
+        const hub = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x573923 }));
+        wheel.add(hub);
+        const armMat = new THREE.MeshLambertMaterial({ color: 0x784b27 });
+        const sailMat = new THREE.MeshLambertMaterial({ color: 0xfef3c7 });
+        for (let i = 0; i < 4; i++) {
+          const blade = new THREE.Group();
+          const spar = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 0.18), armMat);
+          spar.position.y = 2.2;
+          const cloth = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.2, 0.08), sailMat);
+          cloth.position.set(0.62, 2.55, 0.06);
+          blade.add(spar, cloth);
+          blade.rotation.z = (i * Math.PI) / 2;
+          wheel.add(blade);
+        }
+        wheel.position.set(-13.5, 8.5, -9.85);
+        this.scene.add(wheel);
+        this.windmillWheel = wheel;
+
+        // 3. Drifting Cherry Blossom (Sakura) Petals around the Giant Sakura Tree [9, 1, 7]
+        const sakGeo = new THREE.BoxGeometry(0.14, 0.04, 0.14);
+        const sakMat = new THREE.MeshBasicMaterial({ color: 0xfbcfe8 });
+        for (let i = 0; i < 26; i++) {
+          const m = new THREE.Mesh(sakGeo, sakMat);
+          m.position.set(6.5 + Math.random() * 6, 1.5 + Math.random() * 6.5, 4.5 + Math.random() * 6);
+          this.scene.add(m);
+          this.sakuraPetals.push({ mesh: m, bx: m.position.x, bz: m.position.z, speed: 0.7 + Math.random() * 0.6, phase: Math.random() * 6.28 });
+        }
+
+        // 4. Rising Voxel Chimney Smoke (Riverside Bakery & Frostbound Cabin)
+        const smokeGeo = new THREE.BoxGeometry(0.36, 0.36, 0.36);
+        const smokeMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.55 });
+        const chimneys = [[-13.5, 9.2, 4.5], [-9.5, 8.2, -19.5]];
+        chimneys.forEach(([cx, cy, cz]) => {
+          for (let i = 0; i < 6; i++) {
+            const m = new THREE.Mesh(smokeGeo, smokeMat);
+            this.scene.add(m);
+            this.smokePuffs.push({ mesh: m, cx, cy, cz, phase: i / 6 });
+          }
+        });
+
+        // 5. Flickering 3D Campfire Flames at Rendra's Camp [-1.5, 2.0, -23.5]
+        [0xf97316, 0xfacc15, 0xef4444].forEach((col, i) => {
+          const fl = new THREE.Mesh(
+            new THREE.BoxGeometry(0.38 - i * 0.08, 0.55 + i * 0.12, 0.38 - i * 0.08),
+            new THREE.MeshBasicMaterial({ color: col })
+          );
+          fl.position.set(-1.5 + (i - 1) * 0.08, 2.25, -23.5);
+          this.scene.add(fl);
+          this.campfireFlames.push({ mesh: fl, baseY: 2.25, phase: i * 2.1 });
+        });
+
+        // 6. Animated Voxel Butterflies in Greenfield
         const wingGeo = new THREE.BoxGeometry(0.18, 0.04, 0.14);
         [0xfde047, 0x38bdf8, 0xfb7185, 0xc084fc, 0x4ade80, 0xfb923c].forEach((col, i) => {
           const b = new THREE.Group();
@@ -2345,7 +2784,7 @@
           this.butterflies.push({ grp: b, wl, wr, bx, by, bz, phase: i * 1.1 });
         });
 
-        // Fountain Sparkle Water Drops at Greenfield Plaza (0.5, 3.6, -1.5)
+        // 7. Fountain Sparkle Water Drops at Greenfield Plaza (0.5, 3.6, -1.5)
         const dropGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
         const dropMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc });
         for (let i = 0; i < 12; i++) {
@@ -2354,16 +2793,110 @@
           this.fountainDrops.push({ mesh: m, angle: (i / 12) * Math.PI * 2, phase: (i % 4) * 0.25 });
         }
 
-        // Snowfall Particles in Frostbound Peak (z: -50..-18)
+        // 8. Snowfall Particles in Frostbound Peak (z: -52..-18)
         const snowGeo = new THREE.BoxGeometry(0.13, 0.13, 0.13);
         const snowMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        for (let i = 0; i < 60; i++) {
+        for (let i = 0; i < 75; i++) {
           const s = new THREE.Mesh(snowGeo, snowMat);
-          const x = -14 + Math.random() * 28, y = 2 + Math.random() * 18, z = -50 + Math.random() * 32;
+          const x = -16 + Math.random() * 32, y = 2 + Math.random() * 19, z = -53 + Math.random() * 35;
           s.position.set(x, y, z);
           this.scene.add(s);
           this.snowflakes.push({ mesh: s, speed: 1.8 + Math.random() * 1.6 });
         }
+
+        // 9. Living Voxel Wildlife Across All 4 Biomes!
+        const spawnSheep = (cx, cy, cz, radius, woolCol = 0xf8fafc) => {
+          const g = new THREE.Group();
+          const wool = new THREE.MeshLambertMaterial({ color: woolCol });
+          const face = new THREE.MeshLambertMaterial({ color: 0xe6c7a8 });
+          const legM = new THREE.MeshLambertMaterial({ color: 0x785a46 });
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.56, 1.05), wool); body.position.y = 0.62; body.castShadow = true;
+          const head = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.42, 0.5), face); head.position.set(0, 0.78, 0.62);
+          const eyeM = new THREE.MeshBasicMaterial({ color: 0x111111 });
+          const eL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.05), eyeM); eL.position.set(-0.12, 0.82, 0.87);
+          const eR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.05), eyeM); eR.position.set(0.12, 0.82, 0.87);
+          g.add(body, head, eL, eR);
+          [[-0.22,-0.32],[0.22,-0.32],[-0.22,0.32],[0.22,0.32]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.42, 0.18), legM); leg.position.set(lx, 0.21, lz); g.add(leg);
+          });
+          g.position.set(cx, cy, cz);
+          this.scene.add(g);
+          this.mobs.push({ kind: 'walker', grp: g, cx, cy, cz, r: radius, speed: 0.42 + Math.random() * 0.2, phase: Math.random() * 6.28 });
+        };
+        const spawnChicken = (cx, cy, cz, radius) => {
+          const g = new THREE.Group();
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.3, 0.44), new THREE.MeshLambertMaterial({ color: 0xffffff })); body.position.y = 0.32;
+          const head = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), new THREE.MeshLambertMaterial({ color: 0xffffff })); head.position.set(0, 0.52, 0.22);
+          const beak = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.14), new THREE.MeshLambertMaterial({ color: 0xf59e0b })); beak.position.set(0, 0.5, 0.38);
+          const comb = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.1), new THREE.MeshLambertMaterial({ color: 0xef4444 })); comb.position.set(0, 0.42, 0.34);
+          g.add(body, head, beak, comb);
+          g.position.set(cx, cy, cz);
+          this.scene.add(g);
+          this.mobs.push({ kind: 'walker', grp: g, cx, cy, cz, r: radius, speed: 0.65 + Math.random() * 0.3, phase: Math.random() * 6.28 });
+        };
+        const spawnFox = (cx, cy, cz, radius) => {
+          const g = new THREE.Group();
+          const fur = new THREE.MeshLambertMaterial({ color: 0xf1f5f9 });
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.36, 0.85), fur); body.position.y = 0.38; body.castShadow = true;
+          const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.42), fur); head.position.set(0, 0.48, 0.52);
+          const nose = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.2), new THREE.MeshLambertMaterial({ color: 0x1e293b })); nose.position.set(0, 0.44, 0.78);
+          const tail = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.56), new THREE.MeshLambertMaterial({ color: 0xe2e8f0 })); tail.position.set(0, 0.38, -0.62);
+          g.add(body, head, nose, tail);
+          g.position.set(cx, cy, cz);
+          this.scene.add(g);
+          this.mobs.push({ kind: 'walker', grp: g, cx, cy, cz, r: radius, speed: 0.58 + Math.random() * 0.25, phase: Math.random() * 6.28 });
+        };
+        // Greenfield Meadows Sheep & Chickens
+        spawnSheep(-13.5, 1, -5.5, 1.4, 0xf8fafc);
+        spawnSheep(10.5, 1, 2.5, 1.8, 0xfef3c7);
+        spawnSheep(11.5, 1, -4.0, 1.5, 0xf8fafc);
+        spawnSheep(4.5, 1, 9.5, 1.5, 0xfbcfe8); // Rare pink Minecraft sheep!
+        spawnChicken(-11.5, 1, -7.5, 1.2);
+        spawnChicken(7.0, 1, -6.5, 1.2);
+        spawnChicken(-12.5, 1, 9.0, 1.4);
+        // Frostbound Peak Arctic Foxes
+        spawnFox(5, 1, -24, 2.0);
+        spawnFox(-5, 2, -39, 2.2);
+        spawnFox(5, 3, -46, 2.0);
+
+        // Crystal Canyon Floating Cyan Wisps & Sky Temple Golden Orbs
+        const wispGeo = new THREE.OctahedronGeometry(0.22, 0);
+        const wispMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9 });
+        [[29,3.5,2],[29,4.2,-6],[38,4.0,-4],[44,5.0,3],[23,3.8,6]].forEach(([wx, wy, wz], i) => {
+          const m = new THREE.Mesh(wispGeo, wispMat);
+          this.scene.add(m);
+          this.mobs.push({ kind: 'orbiter', grp: m, cx: wx, cy: wy, cz: wz, r: 2.2, speed: 0.8 + i * 0.12, phase: i * 1.4 });
+        });
+        const orbMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+        [[0,17,28],[0,18,42],[0,19,53],[-11,17,36],[11,17,36],[0,21,35]].forEach(([ox, oy, oz], i) => {
+          const m = new THREE.Mesh(wispGeo, orbMat);
+          this.scene.add(m);
+          this.mobs.push({ kind: 'orbiter', grp: m, cx: ox, cy: oy, cz: oz, r: 4.5, speed: 0.55 + i * 0.08, phase: i * 1.1 });
+        });
+
+        // 10. Twinkling Starfield & Shimmering Aurora Borealis Ribbons in the Sky!
+        const starPts = [];
+        for (let i = 0; i < 180; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const dist = 40 + Math.random() * 85;
+          starPts.push(Math.cos(a) * dist, 42 + Math.random() * 28, Math.sin(a) * dist);
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
+        const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.65, transparent: true, opacity: 0.0 });
+        this.starField = new THREE.Points(starGeo, starMat);
+        this.scene.add(this.starField);
+
+        [0x34d399, 0x38bdf8, 0xc084fc].forEach((col, i) => {
+          const band = new THREE.Mesh(
+            new THREE.PlaneGeometry(58, 7, 10, 1),
+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false })
+          );
+          band.position.set((i - 1) * 14, 38 + i * 3, i === 2 ? 42 : -44);
+          band.rotation.y = (i - 1) * 0.35;
+          this.scene.add(band);
+          this.auroraBands.push({ mesh: band, baseY: band.position.y, phase: i * 1.8 });
+        });
       },
 
       createVectorArrow(origin, vec, colorHex, radius = 0.08) {
@@ -2715,6 +3248,62 @@
         if (this.materials.water) {
           this.materials.water.opacity = 0.72 + Math.sin(time * 2.5) * 0.06;
         }
+        if (this.windmillWheel) {
+          this.windmillWheel.rotation.z -= dt * 0.55;
+        }
+        if (this.sakuraPetals) {
+          this.sakuraPetals.forEach(p => {
+            p.mesh.position.y -= p.speed * dt;
+            p.mesh.position.x = p.bx + Math.sin(time * 1.3 + p.phase) * 0.85;
+            p.mesh.position.z = p.bz + Math.cos(time * 1.1 + p.phase) * 0.85;
+            p.mesh.rotation.y += dt * 1.8;
+            if (p.mesh.position.y < 1.05) p.mesh.position.y = 7.6;
+          });
+        }
+        if (this.smokePuffs) {
+          this.smokePuffs.forEach(s => {
+            const p = (time * 0.28 + s.phase) % 1;
+            s.mesh.position.set(s.cx + Math.sin(time + s.phase * 6) * 0.25, s.cy + p * 3.6, s.cz + p * 0.6);
+            s.mesh.scale.setScalar(0.5 + p * 1.2);
+          });
+        }
+        if (this.campfireFlames) {
+          this.campfireFlames.forEach(f => {
+            const flick = 0.8 + Math.sin(time * 14 + f.phase) * 0.25;
+            f.mesh.scale.set(1, flick, 1);
+            f.mesh.position.y = f.baseY + (flick - 1) * 0.16;
+          });
+        }
+        if (this.mobs) {
+          this.mobs.forEach(m => {
+            const a = time * m.speed + m.phase;
+            if (m.kind === 'walker') {
+              const nx = m.cx + Math.cos(a) * m.r;
+              const nz = m.cz + Math.sin(a) * m.r;
+              const dx = nx - m.grp.position.x;
+              const dz = nz - m.grp.position.z;
+              m.grp.position.set(nx, m.cy + Math.abs(Math.sin(time * 5 + m.phase)) * 0.08, nz);
+              m.grp.rotation.y = Math.atan2(dx, dz);
+            } else {
+              m.grp.position.set(m.cx + Math.cos(a) * m.r, m.cy + Math.sin(time * 2.2 + m.phase) * 0.7, m.cz + Math.sin(a) * m.r);
+              m.grp.rotation.y += dt * 2.2;
+            }
+          });
+        }
+        const skyMode = Game.currentRegion === 'THE SKY TEMPLE';
+        const frostMode = Game.currentRegion === 'FROSTBOUND PEAK';
+        if (this.starField) {
+          const targetOp = skyMode ? 0.92 : (frostMode ? 0.35 : 0.0);
+          this.starField.material.opacity += (targetOp - this.starField.material.opacity) * Math.min(1, dt * 2);
+          this.starField.rotation.y += dt * 0.012;
+        }
+        if (this.auroraBands) {
+          this.auroraBands.forEach(ab => {
+            const targetOp = (skyMode || frostMode) ? (0.16 + Math.sin(time * 1.4 + ab.phase) * 0.06) : 0.0;
+            ab.mesh.material.opacity += (targetOp - ab.mesh.material.opacity) * Math.min(1, dt * 2);
+            ab.mesh.position.y = ab.baseY + Math.sin(time * 0.7 + ab.phase) * 1.2;
+          });
+        }
       }
     };
 
@@ -2915,7 +3504,7 @@
         const [bx, by, bz] = this.targeted.block;
         const t = this.targeted.type;
         Viewmodel.triggerSwing();
-        if (by <= -1 || t === 'temple' || t === 'bridge') {
+        if (by <= -1 || t === 'temple' || t === 'bridge' || t === 'obsidian') {
           AudioFX.playError();
           UI.toast('Blok fondasi / struktur kuno tidak bisa dihancurkan!');
           return;
@@ -3382,14 +3971,14 @@
         }
 
         // X & Z movement with Minecraft Sneak Edge-Guard!
-        const nx = Math.max(-17.5, Math.min(51.5, this.pos.x + mx * dt));
+        const nx = Math.max(-21.2, Math.min(53.2, this.pos.x + mx * dt));
         if (!this.collidesAt(nx, this.pos.y, this.pos.z)) {
           if (!this.isCrouching || !this.onGround || this.hasGroundSupport(nx, this.pos.y, this.pos.z)) {
             this.pos.x = nx;
           }
         }
 
-        const nz = Math.max(-51.5, Math.min(57.5, this.pos.z + mz * dt));
+        const nz = Math.max(-54.2, Math.min(59.2, this.pos.z + mz * dt));
         if (!this.collidesAt(this.pos.x, this.pos.y, nz)) {
           if (!this.isCrouching || !this.onGround || this.hasGroundSupport(this.pos.x, this.pos.y, nz)) {
             this.pos.z = nz;
