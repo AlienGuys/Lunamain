@@ -61,36 +61,49 @@
     ::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
     ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.45); border-radius: 4px; }
 
-    /* Chunky Stylized Voxel Buttons */
+    /* Authentic Minecraft Stone-Bevel Buttons */
     .vbtn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
-      border-radius: 9px;
-      border: 2px solid rgba(255,255,255,0.22);
-      border-bottom-width: 4px;
-      background: rgba(28, 39, 64, 0.94);
-      color: #fff;
+      padding: 10px 16px;
+      border-radius: 0;
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.34), inset -2px -3px 0 rgba(0,0,0,0.48);
+      background: linear-gradient(180deg, #7d8087 0%, #686b72 50%, #5b5e64 100%);
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #1e1e1e;
       font-family: var(--font-sans);
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.2px;
       cursor: pointer;
-      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      transition: filter 0.08s;
     }
-    .vbtn:hover:not(:disabled) { background: rgba(44, 62, 100, 0.98); border-color: var(--cyan); transform: translateY(-1px); }
-    .vbtn:active:not(:disabled) { transform: translateY(1px); border-bottom-width: 2px; }
-    .vbtn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .vbtn-gold { background: linear-gradient(180deg, #fbbf24, #d97706); border-color: #fef08a; border-bottom-color: #92400e; color: #0c1020; }
-    .vbtn-gold:hover:not(:disabled) { background: linear-gradient(180deg, #fcd34d, #ea580c); border-color: #fff; }
-    .vbtn-cyan { background: linear-gradient(180deg, #38bdf8, #0284c7); border-color: #bae6fd; border-bottom-color: #075985; color: #06131f; }
-    .vbtn-emerald { background: linear-gradient(180deg, #34d399, #059669); border-color: #a7f3d0; border-bottom-color: #065f46; color: #041510; }
-    .vbtn-violet { background: linear-gradient(180deg, #c084fc, #7e22ce); border-color: #e9d5ff; border-bottom-color: #581c87; color: #fff; }
-    .vbtn-rose { background: linear-gradient(180deg, #fb7185, #be123c); border-color: #fecdd3; border-bottom-color: #881337; color: #fff; }
-    .vbtn-sm { padding: 7px 12px; font-size: 12px; }
+    .vbtn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #8796de 0%, #6b7ac4 50%, #5866ad 100%);
+      color: #ffffa0;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.45), inset -2px -3px 0 rgba(0,0,0,0.45);
+    }
+    .vbtn:active:not(:disabled) {
+      box-shadow: inset -2px -2px 0 rgba(255,255,255,0.2), inset 2px 2px 0 rgba(0,0,0,0.55);
+      transform: translateY(1px);
+    }
+    .vbtn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.6); }
+    .vbtn-gold { background: linear-gradient(180deg, #d69d22 0%, #b57d14 55%, #99650b 100%); color: #fff8dc; }
+    .vbtn-gold:hover:not(:disabled) { background: linear-gradient(180deg, #eab32e 0%, #ca8f19 55%, #a8710c 100%); color: #ffffb0; }
+    .vbtn-cyan { background: linear-gradient(180deg, #2d8ec4 0%, #1d70a3 55%, #165985 100%); color: #f0f9ff; }
+    .vbtn-cyan:hover:not(:disabled) { background: linear-gradient(180deg, #3da4de 0%, #2682ba 55%, #1d6999 100%); color: #ffffb0; }
+    .vbtn-emerald { background: linear-gradient(180deg, #2e9e56 0%, #228243 55%, #196934 100%); color: #ecfdf5; }
+    .vbtn-emerald:hover:not(:disabled) { background: linear-gradient(180deg, #3ab566 0%, #2a9650 55%, #1f7a3f 100%); color: #ffffb0; }
+    .vbtn-violet { background: linear-gradient(180deg, #8648c4 0%, #6c33a8 55%, #55248a 100%); color: #faf5ff; }
+    .vbtn-violet:hover:not(:disabled) { background: linear-gradient(180deg, #9b5cd9 0%, #7d40bd 55%, #652ea1 100%); color: #ffffb0; }
+    .vbtn-rose { background: linear-gradient(180deg, #bf394b 0%, #9e2738 55%, #801b29 100%); color: #fff1f2; }
+    .vbtn-rose:hover:not(:disabled) { background: linear-gradient(180deg, #d9485b 0%, #b53143 55%, #942131 100%); color: #ffffb0; }
+    .vbtn-sm { padding: 6px 10px; font-size: 11.5px; }
 
-    /* ==================== MAIN MENU ==================== */
+    /* ==================== MINECRAFT MAIN MENU ==================== */
     #screen-menu {
       position: fixed;
       inset: 0;
@@ -99,50 +112,89 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 45%, rgba(8, 14, 28, 0.22), rgba(6, 10, 22, 0.78));
+      padding: 20px;
+      background: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.08), rgba(0,0,0,0.52));
       overflow-y: auto;
     }
     #screen-menu.hidden { display: none; }
 
-    .menu-box {
-      width: 100%;
-      max-width: 520px;
-      background: rgba(12, 19, 36, 0.86);
-      border: 2px solid rgba(56, 189, 248, 0.48);
-      border-radius: 18px;
-      padding: 28px 26px;
+    .mc-title-wrap {
+      position: relative;
       text-align: center;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+      margin-bottom: 22px;
+      padding: 6px 14px;
     }
-
     .pixel-title {
       font-family: var(--font-pixel);
-      font-size: clamp(26px, 4.8vw, 40px);
-      color: #fde047;
-      text-shadow: 0 4px 0 #b45309, 0 0 26px rgba(245,158,11,0.6);
-      letter-spacing: 2px;
-      line-height: 1.3;
+      font-size: clamp(32px, 6.2vw, 56px);
+      color: #e6e6e6;
+      text-shadow:
+        0 3px 0 #9e9e9e,
+        0 6px 0 #666666,
+        0 9px 0 #3a3a3a,
+        4px 11px 0 #000000,
+        -2px -2px 0 #1f1f1f;
+      letter-spacing: 3px;
+      line-height: 1.25;
     }
     .pixel-subtitle {
       font-family: var(--font-pixel);
-      font-size: clamp(10px, 1.8vw, 13px);
-      color: #7dd3fc;
-      margin-top: 8px;
+      font-size: clamp(10px, 1.7vw, 13px);
+      color: #fde047;
+      text-shadow: 2px 2px 0 #000;
+      margin-top: 10px;
       letter-spacing: 2px;
     }
-    .menu-desc {
-      font-size: 13.5px;
-      color: #e2e8f0;
-      margin: 14px 0 20px;
-      line-height: 1.6;
+    .mc-splash {
+      position: absolute;
+      right: -12px;
+      bottom: -8px;
+      font-family: var(--font-pixel);
+      font-size: clamp(9px, 1.4vw, 12px);
+      color: #ffff00;
+      text-shadow: 2px 2px 0 #3f3f00;
+      transform: rotate(-14deg);
+      animation: mcSplashPulse 0.7s ease-in-out infinite alternate;
+      pointer-events: none;
+      white-space: nowrap;
     }
-    .menu-btns { display: flex; flex-direction: column; gap: 10px; }
-    .menu-btns .vbtn { width: 100%; padding: 13px 16px; font-size: 14px; }
-    .menu-note { margin-top: 14px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    @keyframes mcSplashPulse {
+      from { transform: rotate(-14deg) scale(1); }
+      to   { transform: rotate(-14deg) scale(1.09); }
+    }
 
-    /* ==================== IN-GAME HUD ==================== */
+    .menu-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(18, 20, 26, 0.72);
+      border: 3px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.22), inset -2px -2px 0 rgba(0,0,0,0.55), 0 18px 45px rgba(0,0,0,0.55);
+      border-radius: 0;
+      padding: 18px 20px;
+      text-align: center;
+    }
+    .menu-desc {
+      font-size: 12.5px;
+      color: #f1f5f9;
+      text-shadow: 1px 1px 0 #000;
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+    .menu-btns { display: flex; flex-direction: column; gap: 9px; }
+    .menu-btns .vbtn { width: 100%; padding: 11px 14px; font-size: 13.5px; }
+    .menu-note { margin-top: 12px; font-size: 11px; color: #cbd5e1; text-shadow: 1px 1px 0 #000; line-height: 1.5; }
+    .mc-footer-left {
+      position: fixed; bottom: 8px; left: 10px;
+      font-family: var(--font-mono); font-size: 11.5px; color: #fff; text-shadow: 1px 1px 0 #000;
+      pointer-events: none;
+    }
+    .mc-footer-right {
+      position: fixed; bottom: 8px; right: 10px;
+      font-family: var(--font-mono); font-size: 11.5px; color: #fff; text-shadow: 1px 1px 0 #000;
+      pointer-events: none;
+    }
+
+    /* ==================== MINECRAFT IN-GAME HUD ==================== */
     #hud {
       position: fixed;
       inset: 0;
@@ -152,98 +204,129 @@
     }
     #hud.active { display: block; }
 
+    /* Red Damage Vignette Flash */
+    #damage-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(220,20,20,0) 42%, rgba(220,20,20,0.68) 100%);
+      opacity: 0;
+      transition: opacity 0.14s ease-out;
+    }
+    #damage-flash.show { opacity: 1; }
+
+    /* Authentic Minecraft Crosshair */
     #crosshair {
       position: fixed;
       top: 50%; left: 50%;
-      width: 22px; height: 22px;
+      width: 20px; height: 20px;
       transform: translate(-50%, -50%);
       pointer-events: none;
+      mix-blend-mode: difference;
     }
     #crosshair::before, #crosshair::after {
       content: '';
       position: absolute;
-      background: rgba(255,255,255,0.95);
-      box-shadow: 0 0 4px rgba(0,0,0,0.95);
+      background: #ffffff;
     }
-    #crosshair::before { left: 10px; top: 2px; width: 2px; height: 18px; }
-    #crosshair::after { top: 10px; left: 2px; height: 2px; width: 18px; }
+    #crosshair::before { left: 9px; top: 1px; width: 2px; height: 18px; }
+    #crosshair::after { top: 9px; left: 1px; height: 2px; width: 18px; }
 
-    /* Top Left Info */
+    /* Crouch / Sneak Status Badge */
+    #sneak-badge {
+      position: fixed;
+      left: 50%;
+      top: calc(50% + 20px);
+      transform: translateX(-50%);
+      padding: 2px 8px;
+      background: rgba(0,0,0,0.62);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fde047;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-shadow: 1px 1px 0 #000;
+      display: none;
+      pointer-events: none;
+    }
+    #sneak-badge.show { display: block; }
+
+    /* Top Left Minecraft F3-Lite & Scoreboard */
     .hud-top-left {
       position: fixed;
-      top: 12px; left: 12px;
+      top: 10px; left: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-width: 290px;
+      gap: 6px;
+      max-width: 285px;
       pointer-events: auto;
     }
     .hud-card {
-      background: rgba(11, 17, 32, 0.80);
-      border: 1.5px solid rgba(255,255,255,0.18);
-      border-radius: 11px;
-      padding: 10px 13px;
-      backdrop-filter: blur(8px);
-      font-size: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      background: rgba(0, 0, 0, 0.54);
+      border: 2px solid rgba(0,0,0,0.75);
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.16);
+      border-radius: 0;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      text-shadow: 1px 1px 0 #000;
     }
     .region-title {
       font-family: var(--font-pixel);
-      font-size: 10px;
-      color: #fde047;
-      margin-bottom: 5px;
+      font-size: 9.5px;
+      color: #ffff55;
+      margin-bottom: 4px;
     }
     .coord-line {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: #bae6fd;
+      font-size: 11.5px;
+      color: #ffffff;
     }
     .biome-mood {
-      font-size: 11px;
-      color: #cbd5e1;
-      margin-top: 4px;
+      font-size: 10.5px;
+      color: #d4d4d8;
+      margin-top: 2px;
     }
 
     /* Top Right Quick Controls */
     .hud-top-right {
       position: fixed;
-      top: 12px; right: 12px;
+      top: 10px; right: 10px;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
-      max-width: 310px;
+      gap: 6px;
+      max-width: 330px;
       pointer-events: auto;
     }
-    .hud-btn-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .hud-btn-row { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 
-    /* Top Center RPG Compass Bar */
+    /* Top Center Compact Minecraft Boss-Style Compass Bar */
     .compass-wrap {
       position: fixed;
-      top: 12px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(360px, 56vw);
-      background: rgba(11, 17, 32, 0.80);
-      border: 1.5px solid rgba(255,255,255,0.18);
-      border-radius: 11px;
-      padding: 6px 12px 5px;
-      backdrop-filter: blur(8px);
+      width: min(340px, 50vw);
+      background: rgba(0, 0, 0, 0.54);
+      border: 2px solid rgba(0,0,0,0.78);
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.16);
+      border-radius: 0;
+      padding: 4px 10px;
       pointer-events: none;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
     .compass-track {
       position: relative;
-      height: 22px;
+      height: 20px;
       width: 100%;
       overflow: hidden;
     }
     .compass-center-tick {
       position: absolute;
       top: 0; left: 50%;
-      width: 2px; height: 22px;
-      background: #fde047;
+      width: 2px; height: 20px;
+      background: #ffff55;
       transform: translateX(-50%);
       z-index: 3;
     }
@@ -255,96 +338,228 @@
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
-      color: #cbd5e1;
+      color: #d4d4d8;
+      text-shadow: 1px 1px 0 #000;
     }
-    .compass-marker.cardinal { color: #fde68a; font-size: 12px; }
-    .compass-marker.poi { color: #38bdf8; font-size: 10.5px; }
+    .compass-marker.cardinal { color: #ffff55; font-size: 12px; }
+    .compass-marker.poi { color: #55ffff; font-size: 10.5px; }
     .compass-nearest {
       text-align: center;
       font-family: var(--font-mono);
       font-size: 10px;
-      color: #94a3b8;
-      margin-top: 2px;
+      color: #e4e4e7;
+      text-shadow: 1px 1px 0 #000;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Bottom Voxel Hotbar */
+    /* ==================== REAL MINECRAFT BOTTOM SURVIVAL BAR ==================== */
     .hotbar-wrap {
       position: fixed;
-      bottom: 12px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       pointer-events: auto;
     }
     .selected-block-label {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #fde68a;
-      background: rgba(11, 17, 32, 0.84);
-      padding: 4px 12px;
-      border-radius: 7px;
-      border: 1px solid rgba(255,255,255,0.14);
-      backdrop-filter: blur(6px);
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #000;
+      background: transparent;
+      padding: 1px 8px;
+      margin-bottom: 1px;
+      pointer-events: none;
     }
+
+    /* Hearts + Hunger/Energy Row */
+    .mc-status-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+      pointer-events: none;
+    }
+    .mc-icon-row {
+      display: flex;
+      gap: 1px;
+      align-items: center;
+    }
+    .mc-icon-row.low-hp .mc-heart {
+      animation: mcHeartShake 0.28s steps(2) infinite;
+    }
+    @keyframes mcHeartShake {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-2px); }
+      100% { transform: translateY(1px); }
+    }
+    .mc-heart, .mc-shank {
+      width: 17px;
+      height: 17px;
+      display: inline-block;
+      image-rendering: pixelated;
+    }
+
+    /* Authentic Green Minecraft XP Bar */
+    .mc-xp-wrap {
+      width: 100%;
+      position: relative;
+      height: 12px;
+      margin-bottom: 2px;
+      pointer-events: none;
+    }
+    .mc-xp-level {
+      position: absolute;
+      left: 50%;
+      top: -11px;
+      transform: translateX(-50%);
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      color: #80ff20;
+      text-shadow:
+        -1.5px 0 0 #000, 1.5px 0 0 #000,
+        0 -1.5px 0 #000, 0 1.5px 0 #000,
+        2px 2px 0 #000;
+      z-index: 3;
+      line-height: 1;
+    }
+    .mc-xp-bar {
+      width: 100%;
+      height: 9px;
+      background: #1b2218;
+      border: 2px solid #000;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .mc-xp-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0, transparent 22px, rgba(0,0,0,0.45) 22px, rgba(0,0,0,0.45) 24px);
+      pointer-events: none;
+    }
+    .mc-xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(180deg, #a6ff4d 0%, #6fe01c 55%, #3ea80f 100%);
+      transition: width 0.25s ease;
+    }
+
+    /* Authentic 9-Slot Minecraft Hotbar */
     .hotbar {
       display: flex;
-      gap: 5px;
-      padding: 6px;
-      background: rgba(11, 17, 32, 0.88);
-      border: 2px solid rgba(255,255,255,0.2);
-      border-radius: 12px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      gap: 0;
+      padding: 3px;
+      background: #2b2b2b;
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 #666, inset -2px -2px 0 #181818, 0 6px 20px rgba(0,0,0,0.55);
+      border-radius: 0;
     }
     .hotbar-slot {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      background: rgba(30, 41, 66, 0.85);
-      border: 2px solid rgba(255,255,255,0.14);
+      width: 46px;
+      height: 46px;
+      border-radius: 0;
+      background: rgba(34, 34, 34, 0.86);
+      border: 2px solid #555555;
+      box-shadow: inset 2px 2px 0 rgba(0,0,0,0.6), inset -1px -1px 0 rgba(255,255,255,0.18);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s;
     }
     .hotbar-slot.active {
-      border-color: #fde047;
-      background: rgba(245, 158, 11, 0.28);
-      transform: translateY(-3px);
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+      z-index: 4;
+      background: rgba(70, 70, 70, 0.92);
+      border: 2px solid #ffffff;
+      outline: 2px solid #c6c6c6;
+      box-shadow: 0 0 0 4px #000000, inset 2px 2px 0 rgba(255,255,255,0.35);
     }
     .slot-num {
       position: absolute;
-      top: 2px; left: 4px;
+      top: 1px; left: 3px;
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: #cbd5e1;
+      font-size: 9px;
+      color: rgba(255,255,255,0.55);
+      text-shadow: 1px 1px 0 #000;
     }
     .slot-qty {
       position: absolute;
-      bottom: 2px; right: 4px;
+      bottom: 1px; right: 3px;
       font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 1px 2px #000;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #000000;
     }
     .block-swatch {
-      width: 26px;
-      height: 26px;
-      border-radius: 4px;
-      border: 2px solid rgba(0,0,0,0.45);
+      width: 28px;
+      height: 28px;
+      border-radius: 0;
+      border: 2px solid rgba(0,0,0,0.65);
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.28), inset -2px -2px 0 rgba(0,0,0,0.38);
       image-rendering: pixelated;
       background-size: cover;
     }
+
+    /* ==================== MINECRAFT DEATH SCREEN ==================== */
+    #screen-death {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(128, 12, 12, 0.74);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      animation: mcDeathFade 0.35s ease-out;
+    }
+    #screen-death.open { display: flex; }
+    @keyframes mcDeathFade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .death-title {
+      font-family: var(--font-pixel);
+      font-size: clamp(28px, 5.5vw, 48px);
+      color: #ffffff;
+      text-shadow: 4px 4px 0 #3f0000;
+      margin-bottom: 12px;
+    }
+    .death-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffe4e6;
+      text-shadow: 2px 2px 0 #2b0000;
+      margin-bottom: 10px;
+    }
+    .death-score {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 28px;
+    }
+    .death-score span { color: #ffff55; }
+    .death-btns {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .death-btns .vbtn { width: 100%; padding: 13px 16px; font-size: 14px; }
 
     /* Mobile Touch Controls */
     #mobile-controls {
@@ -357,54 +572,64 @@
     #mobile-controls.show { display: block; }
     .joy-zone {
       position: fixed;
-      bottom: 94px; left: 16px;
-      width: 112px; height: 112px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.55);
-      border: 2px solid rgba(255,255,255,0.28);
+      bottom: 112px; left: 16px;
+      width: 110px; height: 110px;
+      border-radius: 0;
+      background: rgba(20, 20, 20, 0.55);
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.22);
       pointer-events: auto;
       touch-action: none;
     }
     .joy-knob {
       position: absolute;
       left: 50%; top: 50%;
-      width: 44px; height: 44px;
-      margin: -22px 0 0 -22px;
-      border-radius: 50%;
-      background: rgba(56, 189, 248, 0.85);
-      border: 2px solid #fff;
+      width: 40px; height: 40px;
+      margin: -20px 0 0 -20px;
+      border-radius: 0;
+      background: #8b8b8b;
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 #ddd, inset -2px -2px 0 #444;
     }
     .mob-actions {
       position: fixed;
-      bottom: 94px; right: 14px;
+      bottom: 112px; right: 12px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       pointer-events: auto;
     }
     .mob-btn {
-      width: 62px; height: 50px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 2px solid rgba(255,255,255,0.28);
+      width: 58px; height: 46px;
+      border-radius: 0;
+      background: rgba(65, 68, 74, 0.88);
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.28), inset -2px -2px 0 rgba(0,0,0,0.45);
       color: #fff;
-      font-size: 11px;
+      text-shadow: 1px 1px 0 #000;
+      font-size: 10px;
       font-weight: 800;
       touch-action: manipulation;
+    }
+    .mob-btn.active {
+      background: #c9921c;
+      color: #ffffb0;
+      box-shadow: inset -2px -2px 0 rgba(255,255,255,0.2), inset 2px 2px 0 rgba(0,0,0,0.55);
     }
 
     #pointer-hint {
       position: fixed;
-      bottom: 98px;
+      bottom: 118px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 7px 14px;
-      border-radius: 9px;
-      background: rgba(11, 17, 32, 0.84);
-      border: 1.5px solid rgba(56, 189, 248, 0.48);
-      color: #e0f2fe;
-      font-size: 11.5px;
-      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 0;
+      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid rgba(0, 0, 0, 0.85);
+      color: #f4f4f5;
+      text-shadow: 1px 1px 0 #000;
+      font-size: 11px;
+      font-weight: 700;
       pointer-events: none;
       text-align: center;
       max-width: 92vw;
@@ -412,57 +637,59 @@
     #pointer-hint.hidden { display: none; }
 
     /* HUD Quest, Cores, XP & Interact Prompt */
-    .core-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .core-row { display: flex; align-items: center; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
     .core-pill {
-      padding: 2px 7px;
-      border-radius: 999px;
+      padding: 2px 6px;
+      border-radius: 0;
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 700;
-      border: 1.5px solid rgba(255,255,255,0.2);
-      background: rgba(15,23,42,0.7);
-      color: #64748b;
+      border: 1.5px solid #000;
+      background: rgba(25,25,25,0.8);
+      color: #71717a;
     }
     .core-pill.active {
       border-color: #fde047;
-      background: rgba(245,158,11,0.28);
-      color: #fef08a;
-      box-shadow: 0 0 10px rgba(245,158,11,0.4);
+      background: rgba(180, 120, 10, 0.55);
+      color: #ffff55;
     }
-    .xp-wrap { margin-top: 7px; }
-    .xp-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #cbd5e1; margin-bottom: 3px; font-family: var(--font-mono); }
-    .xp-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
-    .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #a855f7, #f59e0b); transition: width 0.35s ease; }
-    .quest-label { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; color: #38bdf8; text-transform: uppercase; margin-bottom: 3px; }
-    .quest-text { font-size: 12px; color: #f1f5f9; line-height: 1.45; }
+    .xp-wrap { margin-top: 5px; }
+    .xp-meta { display: flex; justify-content: space-between; font-size: 10px; color: #e4e4e7; margin-bottom: 2px; font-family: var(--font-mono); }
+    .xp-track { height: 6px; border-radius: 0; background: #1c2419; border: 1px solid #000; overflow: hidden; }
+    .xp-fill { height: 100%; width: 0%; background: #80ff20; transition: width 0.3s ease; }
+    .quest-label { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: #55ffff; text-transform: uppercase; margin-bottom: 2px; }
+    .quest-text { font-size: 11.5px; color: #ffffff; line-height: 1.4; }
 
     #interact-prompt {
       position: fixed;
-      bottom: 136px;
+      bottom: 148px;
       left: 50%;
       transform: translateX(-50%) scale(0.96);
-      padding: 9px 18px;
-      border-radius: 12px;
-      background: rgba(11, 17, 32, 0.92);
-      border: 2px solid #fde047;
-      color: #fef08a;
-      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 0;
+      background: rgba(20, 20, 24, 0.90);
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.22), inset -2px -2px 0 rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.55);
+      color: #ffff55;
+      text-shadow: 1px 1px 0 #000;
+      font-size: 12.5px;
       font-weight: 800;
       pointer-events: auto;
       cursor: pointer;
       display: none;
       align-items: center;
-      gap: 9px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+      gap: 8px;
       z-index: 26;
-      transition: transform 0.15s;
+      transition: transform 0.12s;
     }
     #interact-prompt.show { display: inline-flex; transform: translateX(-50%) scale(1); }
     .key-cap {
       display: inline-flex; align-items: center; justify-content: center;
-      min-width: 24px; height: 24px; padding: 0 6px;
-      border-radius: 6px; background: #fde047; color: #0b1020;
-      font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+      min-width: 22px; height: 22px; padding: 0 5px;
+      border-radius: 0; background: #8b8b8b; border: 2px solid #000;
+      box-shadow: inset 1.5px 1.5px 0 #ddd, inset -1.5px -1.5px 0 #444;
+      color: #ffff55; text-shadow: 1px 1px 0 #000;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 800;
     }
 
     /* Educational UI Components */
@@ -610,26 +837,26 @@
     @media (max-width: 820px) {
       .compass-wrap { display: none; }
       .hotbar-slot { width: 35px; height: 35px; }
-      .block-swatch { width: 18px; height: 18px; }
+      .block-swatch { width: 20px; height: 20px; }
+      .mc-heart, .mc-shank { width: 13px; height: 13px; }
       .lab-grid { grid-template-columns: 1fr; }
       #lab-canvas-wrap { height: 250px; }
       .conf-grid { grid-template-columns: 1fr; }
-      .hud-top-left { max-width: 210px; }
+      .hud-top-left { max-width: 200px; }
       .mob-actions { grid-template-columns: repeat(3, 1fr); }
-      .mob-btn { width: 56px; height: 46px; font-size: 10px; }
+      .mob-btn { width: 54px; height: 44px; font-size: 9.5px; }
     }
 
-    /* Modals */
+    /* Authentic Minecraft Blocky GUI Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(5, 9, 20, 0.80);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
     .modal-bg.open { display: flex; }
 
@@ -639,50 +866,54 @@
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      background: var(--panel-solid);
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
+      background: #232730;
+      border: 3px solid #000000;
+      box-shadow: inset 3px 3px 0 #5b616e, inset -3px -3px 0 #12141a, 0 22px 60px rgba(0,0,0,0.82);
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.75);
     }
     .modal-head {
-      padding: 15px 20px;
-      background: rgba(255,255,255,0.04);
-      border-bottom: 1px solid var(--border);
+      padding: 13px 18px;
+      background: #303542;
+      border-bottom: 3px solid #000000;
+      box-shadow: inset 0 -2px 0 #1b1e26;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .modal-head h3 { font-size: 17px; font-weight: 800; color: var(--gold-soft); }
-    .modal-body { padding: 20px; overflow-y: auto; flex: 1; font-size: 14px; line-height: 1.65; }
+    .modal-head h3 { font-size: 16px; font-weight: 800; color: #ffff55; text-shadow: 2px 2px 0 #000; }
+    .modal-body { padding: 18px; overflow-y: auto; flex: 1; font-size: 14px; line-height: 1.65; }
 
     .subcard {
-      background: rgba(255,255,255,0.045);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 14px 16px;
+      background: #1a1d24;
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(0,0,0,0.55), inset -1px -1px 0 rgba(255,255,255,0.12);
+      border-radius: 0;
+      padding: 13px 15px;
       margin-bottom: 12px;
     }
-    .subcard h4 { color: #7dd3fc; font-size: 14.5px; margin-bottom: 6px; }
+    .subcard h4 { color: #55ffff; font-size: 14.5px; margin-bottom: 6px; text-shadow: 1px 1px 0 #000; }
 
-    /* Toast */
+    /* Minecraft Action Toast */
     #toast {
       position: fixed;
-      top: 72px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%) translateY(-14px);
       z-index: 95;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 2px solid #f59e0b;
-      color: #fef3c7;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 0;
+      background: rgba(20, 22, 28, 0.94);
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 #666, inset -2px -2px 0 #111, 0 8px 24px rgba(0,0,0,0.65);
+      color: #ffff55;
+      text-shadow: 1px 1px 0 #000;
+      font-size: 12.5px;
+      font-weight: 800;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s;
+      transition: all 0.2s;
       text-align: center;
       max-width: 90vw;
     }
@@ -713,40 +944,47 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN MENU ==================== -->
+  <!-- ==================== MINECRAFT MAIN MENU ==================== -->
   <div id="screen-menu">
-    <div class="menu-box">
+    <div class="mc-title-wrap">
       <div class="pixel-title">VECTORIA</div>
       <div class="pixel-subtitle">THE LOST DIMENSION</div>
+      <div class="mc-splash" id="mc-splash">Shift untuk Bridging!</div>
+    </div>
+    <div class="menu-box">
       <p class="menu-desc">
         Petualangan 3D Voxel Matematika SMA — <strong>VEKTOR</strong>.<br/>
-        Jelajahi 4 dimensi, bangun dunia blok, pecahkan puzzle vektor 3D, dan kalahkan The Dimensional Guardian!
+        Crouch &amp; Bridge, bangun blok, pecahkan puzzle 3D, dan kalahkan The Dimensional Guardian!
       </p>
       <div id="menu-save-info" class="save-strip"></div>
       <div class="menu-btns">
-        <button id="btn-continue" class="vbtn vbtn-emerald" style="display:none;" onclick="Game.continueAdventure()">⏯ LANJUTKAN PETUALANGAN</button>
-        <button class="vbtn vbtn-gold" onclick="Game.openObjectivesBeforeStart()">▶ PETUALANGAN BARU</button>
+        <button id="btn-continue" class="vbtn vbtn-emerald" style="display:none;" onclick="Game.continueAdventure()">▶ Lanjutkan Dunia Tersimpan</button>
+        <button class="vbtn vbtn-gold" onclick="Game.openObjectivesBeforeStart()">▶ Pemain Tunggal (Petualangan Baru)</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="vbtn vbtn-cyan" onclick="Journal.open(0)">📘 JURNAL VEKTOR</button>
-          <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 LAB 3D VEKTOR</button>
+          <button class="vbtn vbtn-cyan" onclick="Journal.open(0)">📘 Jurnal Vektor</button>
+          <button class="vbtn vbtn-violet" onclick="VectorLab.open()">🧪 Lab 3D</button>
         </div>
-        <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ PENGATURAN VISUAL &amp; AUDIO</button>
-        <button id="btn-menu-reset" class="vbtn vbtn-rose vbtn-sm" style="display:none;" onclick="SaveSystem.confirmReset('btn-menu-reset')">↺ RESET DATA SIMPANAN</button>
+        <button class="vbtn" onclick="UI.openModal('modal-settings')">⚙ Opsi Visual, Audio &amp; Kontrol...</button>
+        <button id="btn-menu-reset" class="vbtn vbtn-rose vbtn-sm" style="display:none;" onclick="SaveSystem.confirmReset('btn-menu-reset')">↺ Hapus &amp; Reset Dunia</button>
       </div>
       <div class="menu-note">
-        WASD jalan • Spasi lompat • F interaksi • J jurnal • G lab 3D • Klik Kiri pecah • Klik Kanan/Q pasang • E tas • T bioma • V kamera
+        WASD jalan • Shift/C jongkok (bridging aman!) • Ctrl / 2×W lari • Spasi lompat • F interaksi • Klik Kiri pecah • Klik Kanan/Q pasang
       </div>
     </div>
+    <div class="mc-footer-left">VECTORIA 1.21 • Minecraft-Style Voxel Engine</div>
+    <div class="mc-footer-right">Matematika SMA — VEKTOR</div>
   </div>
 
-  <!-- ==================== IN-GAME HUD ==================== -->
+  <!-- ==================== MINECRAFT IN-GAME HUD ==================== -->
   <div id="hud">
+    <div id="damage-flash"></div>
     <div id="crosshair"></div>
+    <div id="sneak-badge">⮟ JONGKOK • BRIDGING AMAN</div>
 
     <div class="hud-top-left">
       <div class="hud-card">
         <div class="region-title" id="hud-region">GREENFIELD</div>
-        <div class="coord-line" id="hud-coords">X: 0   Y: 2   Z: 0</div>
+        <div class="coord-line" id="hud-coords">XYZ: 0 / 2 / 0</div>
         <div class="biome-mood" id="hud-biome-desc">Desa Lembah Hijau • Cahaya Pagi Cerah</div>
         <div class="core-row">
           <span class="core-pill" id="hud-core-1">◆ Core 1</span>
@@ -778,12 +1016,12 @@
 
     <div class="hud-top-right">
       <div class="hud-btn-row">
-        <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(0)">📘 Jurnal [J]</button>
-        <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.open()">🧪 Lab [G]</button>
-        <button class="vbtn vbtn-sm" onclick="UI.openInventory()">▣ Tas [E]</button>
-        <button class="vbtn vbtn-sm" onclick="UI.openTravel()">✦ Bioma [T]</button>
+        <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(0)">📘 [J]</button>
+        <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.open()">🧪 [G]</button>
+        <button class="vbtn vbtn-sm" onclick="UI.openInventory()">▣ [E]</button>
+        <button class="vbtn vbtn-sm" onclick="UI.openTravel()">✦ [T]</button>
         <button class="vbtn vbtn-sm" onclick="Player.toggleCameraMode()">◉ [V]</button>
-        <button class="vbtn vbtn-sm vbtn-gold" onclick="Game.pauseGame()">❚❚ Pause</button>
+        <button class="vbtn vbtn-sm vbtn-gold" onclick="Game.pauseGame()">❚❚</button>
       </div>
     </div>
 
@@ -792,11 +1030,31 @@
       <span id="interact-prompt-text">Berinteraksi</span>
     </div>
 
-    <div id="pointer-hint">Klik layar untuk Mouse Look • [F] Interaksi • [J] Jurnal • [G] Lab 3D • Klik Kiri: Pecah • Klik Kanan/[Q]: Pasang</div>
+    <div id="pointer-hint">Klik layar untuk Mouse Look • [Shift] Jongkok &amp; Bridging Aman • [Ctrl / 2×W] Lari • [F] Interaksi • Klik Kanan/[Q]: Pasang</div>
 
+    <!-- Real Minecraft Bottom Survival HUD (Item Name + Hearts/Stamina + Green XP Bar + 9-Slot Hotbar) -->
     <div class="hotbar-wrap">
-      <div class="selected-block-label" id="hud-block-name">Rumput (1)</div>
+      <div class="selected-block-label" id="hud-block-name">Rumput</div>
+      <div class="mc-status-row">
+        <div class="mc-icon-row" id="mc-hearts"></div>
+        <div class="mc-icon-row" id="mc-hunger"></div>
+      </div>
+      <div class="mc-xp-wrap">
+        <div class="mc-xp-level" id="mc-xp-level">0</div>
+        <div class="mc-xp-bar"><div class="mc-xp-fill" id="mc-xp-fill"></div></div>
+      </div>
       <div class="hotbar" id="hotbar"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MINECRAFT DEATH SCREEN ==================== -->
+  <div id="screen-death">
+    <div class="death-title">Kamu Mati!</div>
+    <div class="death-sub" id="death-cause">Kamu jatuh dari tempat yang terlalu tinggi</div>
+    <div class="death-score">Skor XP: <span id="death-score">0</span></div>
+    <div class="death-btns">
+      <button class="vbtn" onclick="Player.respawn()">Bangkit Kembali (Respawn)</button>
+      <button class="vbtn" onclick="Game.returnToMenu()">Layar Judul</button>
     </div>
   </div>
 
@@ -804,12 +1062,13 @@
   <div id="mobile-controls">
     <div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
     <div class="mob-actions">
-      <button class="mob-btn" id="mob-interact" style="border-color:#fde047;color:#fef08a;">AKSI [F]</button>
+      <button class="mob-btn" id="mob-interact" style="color:#ffff55;">AKSI [F]</button>
       <button class="mob-btn" id="mob-jump">LOMPAT</button>
-      <button class="mob-btn" id="mob-inv" style="border-color:#38bdf8;color:#bae6fd;">TAS</button>
-      <button class="mob-btn" id="mob-break" style="border-color:#f43f5e;color:#fecdd3;">PECAH</button>
-      <button class="mob-btn" id="mob-place" style="border-color:#10b981;color:#a7f3d0;">PASANG</button>
-      <button class="mob-btn" id="mob-journal" style="border-color:#c084fc;color:#e9d5ff;">JURNAL</button>
+      <button class="mob-btn" id="mob-crouch">JONGKOK</button>
+      <button class="mob-btn" id="mob-break" style="color:#fda4af;">PECAH</button>
+      <button class="mob-btn" id="mob-place" style="color:#86efac;">PASANG</button>
+      <button class="mob-btn" id="mob-inv" style="color:#7dd3fc;">TAS</button>
+      <button class="mob-btn" id="mob-journal" style="color:#d8b4fe;grid-column:span 3;width:100%;height:34px;">📘 BUKA JURNAL VEKTOR</button>
     </div>
   </div>
 
@@ -842,7 +1101,7 @@
             Kumpulkan <strong>3 Vector Core</strong> dengan memecahkan puzzle 3D di Crystal Canyon, Frostbound Peak, dan Sky Temple, selesaikan <strong>12 soal Evaluasi Wilayah</strong>, lalu kalahkan <strong>The Dimensional Guardian</strong> untuk membuka Portal Dimensi &amp; mengunduh Sertifikat/Laporan belajarmu!
           </p>
           <p style="font-size:12px;color:#94a3b8;margin-top:6px;">
-            Kontrol: <strong>WASD</strong> jalan • <strong>Spasi</strong> lompat • <strong>F</strong> bicara/puzzle/kuis • <strong>J</strong> Jurnal • <strong>G</strong> Lab 3D • <strong>Klik Kiri</strong> pecah blok • <strong>Klik Kanan / Q</strong> pasang blok.
+            Kontrol: <strong>WASD</strong> jalan • <strong>Shift / C</strong> jongkok &amp; bridging aman (tidak jatuh dari tepi!) • <strong>Ctrl / 2×W</strong> lari • <strong>Spasi</strong> lompat • <strong>F</strong> interaksi • <strong>J</strong> Jurnal • <strong>G</strong> Lab 3D • <strong>Klik Kiri</strong> pecah • <strong>Klik Kanan / Q</strong> pasang blok (bisa ditahan untuk speed-bridge!).
           </p>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
@@ -1314,6 +1573,15 @@
         this.noise(0.35, 1600, 0.45);
         this.tone(440, 0.25, 'sawtooth', 0.24, 110, 0);
         this.tone(880, 0.35, 'triangle', 0.3, 1320, 0.15);
+      },
+      playHurt() {
+        this.noise(0.14, 520, 0.48);
+        this.tone(185, 0.12, 'sawtooth', 0.28, 72, 0);
+      },
+      playDeath() {
+        this.noise(0.28, 380, 0.45);
+        this.tone(240, 0.18, 'sawtooth', 0.28, 120, 0);
+        this.tone(150, 0.34, 'sawtooth', 0.26, 55, 0.14);
       }
     };
 
@@ -2548,7 +2816,7 @@
       },
 
       raycastDDA() {
-        const ox = Player.pos.x, oy = Player.pos.y + Player.eyeHeight, oz = Player.pos.z;
+        const ox = Player.pos.x, oy = Player.pos.y + Player.curEyeHeight, oz = Player.pos.z;
         const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(Player.pitch, Player.yaw, 0, 'YXZ')).normalize();
         const dx = dir.x, dy = dir.y, dz = dir.z;
 
@@ -2583,36 +2851,58 @@
             return { block: [x, y, z], normal, type: t };
           }
         }
+
+        // Minecraft Bedrock/Java Smooth Bridge-Assist when crouching & looking down over an edge
+        if (Player.isCrouching && Player.onGround && dir.y < -0.18) {
+          const underX = Math.floor(ox), underY = Math.floor(Player.pos.y - 0.25), underZ = Math.floor(oz);
+          if (World.isSolid(underX, underY, underZ)) {
+            const ax = Math.abs(dx), az = Math.abs(dz);
+            let nx = 0, nz = 0;
+            if (ax >= az && ax > 0.12) nx = dx > 0 ? 1 : -1;
+            else if (az > 0.12) nz = dz > 0 ? 1 : -1;
+            if ((nx || nz) && !World.getBlock(underX + nx, underY, underZ + nz)) {
+              return { block: [underX, underY, underZ], normal: [nx, 0, nz], type: World.getBlock(underX, underY, underZ), bridgeAssist: true };
+            }
+          }
+        }
         return null;
       },
 
       canPlaceAt(tx, ty, tz) {
-        if (ty < 0 || ty > 29) return false;
+        if (ty < -4 || ty > 29) return false;
         if (World.getBlock(tx, ty, tz)) return false;
         const type = HOTBAR_KEYS[Game.hotbarIdx];
         if ((Game.inventory[type] || 0) <= 0) return false;
-        const r = Player.radius - 0.02;
+        const r = Player.radius - 0.03;
         const hitX = (tx + 1 > Player.pos.x - r) && (tx < Player.pos.x + r);
         const hitY = (ty + 1 > Player.pos.y + 0.05) && (ty < Player.pos.y + Player.height);
         const hitZ = (tz + 1 > Player.pos.z - r) && (tz < Player.pos.z + r);
         return !(hitX && hitY && hitZ);
       },
 
-      update() {
+      placeCooldown: 0,
+      update(dt = 0) {
+        if (this.placeCooldown > 0) this.placeCooldown = Math.max(0, this.placeCooldown - dt);
         this.targeted = this.raycastDDA();
-        if (this.targeted && Game.mode === 'playing' && !UI.hasOpenModal()) {
+        if (this.targeted && Game.mode === 'playing' && !UI.hasOpenModal() && !Player.dead) {
           const [bx, by, bz] = this.targeted.block;
           const [nx, ny, nz] = this.targeted.normal;
           const tx = bx + nx, ty = by + ny, tz = bz + nz;
           this.targetOutline.position.set(bx + 0.5, by + 0.5, bz + 0.5);
-          this.targetOutline.visible = true;
+          this.targetOutline.visible = !this.targeted.bridgeAssist;
 
-          if (Settings.data.ghostPreview) {
+          if (Settings.data.ghostPreview || this.targeted.bridgeAssist) {
             this.ghostMesh.position.set(tx + 0.5, ty + 0.5, tz + 0.5);
             this.ghostMesh.material = this.canPlaceAt(tx, ty, tz) ? this.ghostMatOk : this.ghostMatBad;
             this.ghostMesh.visible = true;
           } else {
             this.ghostMesh.visible = false;
+          }
+
+          // Continuous hold-to-bridge (Right-Click or Q held)
+          if ((Player.rightHeld || Player.keys.KeyQ) && this.placeCooldown <= 0) {
+            this.placeTargeted(true);
+            this.placeCooldown = 0.20;
           }
         } else {
           this.targetOutline.visible = false;
@@ -2621,7 +2911,7 @@
       },
 
       breakTargeted() {
-        if (!this.targeted) return;
+        if (!this.targeted || this.targeted.bridgeAssist) return;
         const [bx, by, bz] = this.targeted.block;
         const t = this.targeted.type;
         Viewmodel.triggerSwing();
@@ -2643,20 +2933,24 @@
         SaveSystem.saveDebounced();
       },
 
-      placeTargeted() {
+      placeTargeted(silent = false) {
         if (!this.targeted) return;
         const [bx, by, bz] = this.targeted.block;
         const [nx, ny, nz] = this.targeted.normal;
         const tx = bx + nx, ty = by + ny, tz = bz + nz;
         const type = HOTBAR_KEYS[Game.hotbarIdx];
         if ((Game.inventory[type] || 0) <= 0) {
-          AudioFX.playError();
-          UI.toast('Stok blok ini habis! Buka Tas [E] untuk isi ulang atau pilih slot lain.');
+          if (!silent) {
+            AudioFX.playError();
+            UI.toast('Stok blok ini habis! Buka Tas [E] untuk isi ulang atau pilih slot lain.');
+          }
           return;
         }
         if (!this.canPlaceAt(tx, ty, tz)) {
-          AudioFX.playError();
-          UI.toast('Mundur sedikit agar blok tidak menimpa tubuhmu!');
+          if (!silent) {
+            AudioFX.playError();
+            UI.toast('Mundur sedikit agar blok tidak menimpa tubuhmu!');
+          }
           return;
         }
         Viewmodel.triggerSwing();
@@ -2731,7 +3025,7 @@
     };
 
     /* =========================================================================
-       5. PLAYER PHYSICS & CAMERA (ROCK-SOLID NO-ROLL CAMERA + MOBILE + AUDIO)
+       5. PLAYER PHYSICS & CAMERA (MINECRAFT CROUCH, BRIDGING, HEARTS & DEATH)
        ========================================================================= */
     const Player = {
       pos: new THREE.Vector3(0.5, 2.2, 4.2),
@@ -2743,6 +3037,22 @@
       radius: 0.31,
       height: 1.72,
       eyeHeight: 1.56,
+      curEyeHeight: 1.56,
+      isCrouching: false,
+      mobileCrouch: false,
+      isSprinting: false,
+      doubleTapW: false,
+      lastWTap: 0,
+      rightHeld: false,
+      hp: 20,
+      maxHp: 20,
+      hunger: 20,
+      dead: false,
+      fallPeakY: 2.2,
+      voidTick: 0,
+      regenTimer: 0,
+      staminaTimer: 0,
+      hurtTilt: 0,
       bobTime: 0,
       stepTimer: 0,
       keys: {},
@@ -2751,6 +3061,71 @@
       draggingLook: false,
       dragMoved: false,
       lastMouse: { x: 0, y: 0 },
+
+      resetVitals() {
+        this.hp = this.maxHp;
+        this.hunger = 20;
+        this.dead = false;
+        this.isCrouching = false;
+        this.mobileCrouch = false;
+        this.hurtTilt = 0;
+        this.voidTick = 0;
+        this.fallPeakY = this.pos.y;
+        const dEl = document.getElementById('screen-death');
+        if (dEl) dEl.classList.remove('open');
+        const cb = document.getElementById('mob-crouch');
+        if (cb) cb.classList.remove('active');
+        UI.renderSurvivalBars();
+      },
+
+      takeDamage(amount, cause = 'Kamu terluka parah') {
+        if (this.dead || amount <= 0) return;
+        this.hp = Math.max(0, this.hp - amount);
+        this.hurtTilt = 0.16;
+        const fl = document.getElementById('damage-flash');
+        if (fl) {
+          fl.classList.add('show');
+          clearTimeout(this._dmgT);
+          this._dmgT = setTimeout(() => fl.classList.remove('show'), 220);
+        }
+        UI.renderSurvivalBars();
+        if (this.hp <= 0) {
+          this.die(cause);
+        } else {
+          AudioFX.playHurt();
+        }
+      },
+
+      die(cause = 'Kamu jatuh dari tempat yang terlalu tinggi') {
+        if (this.dead) return;
+        this.dead = true;
+        this.hp = 0;
+        this.rightHeld = false;
+        this.keys = {};
+        Game.mode = 'dead';
+        UI.closeAllModals();
+        if (document.pointerLockElement) document.exitPointerLock();
+        AudioFX.playDeath();
+        document.getElementById('death-cause').textContent = cause;
+        document.getElementById('death-score').textContent = Progress.data ? Progress.data.xp : 0;
+        document.getElementById('screen-death').classList.add('open');
+        document.getElementById('sneak-badge').classList.remove('show');
+        if (Viewmodel.group) Viewmodel.group.visible = false;
+        UI.renderSurvivalBars();
+      },
+
+      respawn() {
+        AudioFX.playClick();
+        const reg = Game.currentRegion || 'GREENFIELD';
+        if (reg === 'THE SKY TEMPLE') this.teleport(0.5, 14.5, 25.5, Math.PI);
+        else if (reg === 'CRYSTAL CANYON') this.teleport(21.5, 2.2, 0.5, -Math.PI / 2);
+        else if (reg === 'FROSTBOUND PEAK') this.teleport(0.5, 2.2, -21.5, 0);
+        else this.teleport(0.5, 2.2, 4.2, 0);
+        this.resetVitals();
+        Game.mode = 'playing';
+        Settings.apply();
+        UI.toast('✦ Kamu bangkit kembali di titik aman wilayah!');
+      },
 
       initControls() {
         const canvas = document.getElementById('game-canvas');
@@ -2762,18 +3137,28 @@
           const tag = document.activeElement ? document.activeElement.tagName : '';
           const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
           if (e.code === 'Escape') {
+            if (this.dead) return;
             if (UI.hasOpenModal()) UI.closeAllModals();
             else if (Game.mode === 'playing') Game.pauseGame();
             return;
           }
-          if (typing || Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          if (typing || Game.mode !== 'playing' || UI.hasOpenModal() || this.dead) return;
+          if (e.code === 'KeyW' && !this.keys.KeyW) {
+            const now = performance.now();
+            if (now - this.lastWTap < 280) this.doubleTapW = true;
+            this.lastWTap = now;
+          }
           this.keys[e.code] = true;
           if (e.code === 'Space') e.preventDefault();
           if (e.code === 'KeyF') { e.preventDefault(); Interact.triggerCurrent(); }
           if (e.code === 'KeyJ') { e.preventDefault(); Journal.open(0); }
           if (e.code === 'KeyG') { e.preventDefault(); VectorLab.open(); }
           if (e.code === 'KeyE') { e.preventDefault(); UI.openInventory(); }
-          if (e.code === 'KeyQ') { e.preventDefault(); Builder.placeTargeted(); }
+          if (e.code === 'KeyQ' && !e.repeat) {
+            e.preventDefault();
+            Builder.placeTargeted();
+            Builder.placeCooldown = 0.22;
+          }
           if (e.code === 'KeyT') { e.preventDefault(); UI.openTravel(); }
           if (e.code === 'KeyV') { e.preventDefault(); this.toggleCameraMode(); }
           if (e.code.startsWith('Digit')) {
@@ -2782,14 +3167,19 @@
           }
         });
 
-        window.addEventListener('keyup', (e) => { this.keys[e.code] = false; });
+        window.addEventListener('keyup', (e) => {
+          this.keys[e.code] = false;
+          if (e.code === 'KeyW') this.doubleTapW = false;
+        });
 
         canvas.addEventListener('mousedown', (e) => {
           AudioFX.ensure();
-          if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          if (Game.mode !== 'playing' || UI.hasOpenModal() || this.dead) return;
           if (e.button === 2) {
             e.preventDefault();
+            this.rightHeld = true;
             Builder.placeTargeted();
+            Builder.placeCooldown = 0.22;
             return;
           }
           if (e.button === 0) {
@@ -2804,11 +3194,13 @@
           }
         });
         window.addEventListener('mouseup', (e) => {
-          if (this.draggingLook && !this.dragMoved && !this.pointerLocked && e.button === 0 && Game.mode === 'playing' && !UI.hasOpenModal()) {
+          if (e.button === 2) this.rightHeld = false;
+          if (this.draggingLook && !this.dragMoved && !this.pointerLocked && e.button === 0 && Game.mode === 'playing' && !UI.hasOpenModal() && !this.dead) {
             Builder.breakTargeted();
           }
           this.draggingLook = false;
         });
+        window.addEventListener('blur', () => { this.keys = {}; this.rightHeld = false; this.doubleTapW = false; });
         canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
         document.addEventListener('pointerlockchange', () => {
@@ -2817,7 +3209,7 @@
         });
 
         document.addEventListener('mousemove', (e) => {
-          if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          if (Game.mode !== 'playing' || UI.hasOpenModal() || this.dead) return;
           const sens = Settings.data.sensitivity * 0.00055;
           if (this.pointerLocked) {
             this.yaw -= e.movementX * sens;
@@ -2833,7 +3225,7 @@
         });
 
         window.addEventListener('wheel', (e) => {
-          if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          if (Game.mode !== 'playing' || UI.hasOpenModal() || this.dead) return;
           const dir = e.deltaY > 0 ? 1 : -1;
           Game.selectHotbar((Game.hotbarIdx + dir + HOTBAR_KEYS.length) % HOTBAR_KEYS.length);
         }, { passive: true });
@@ -2864,7 +3256,7 @@
         const canvas = document.getElementById('game-canvas');
         let tid = null, lx = 0, ly = 0;
         canvas.addEventListener('touchstart', (e) => {
-          if (Game.mode !== 'playing' || UI.hasOpenModal()) return;
+          if (Game.mode !== 'playing' || UI.hasOpenModal() || this.dead) return;
           for (const t of e.changedTouches) {
             if (t.clientX > window.innerWidth * 0.35 && tid === null) { tid = t.identifier; lx = t.clientX; ly = t.clientY; }
           }
@@ -2886,6 +3278,11 @@
 
         document.getElementById('mob-jump').addEventListener('touchstart', (e) => { e.preventDefault(); this.keys.Space = true; });
         document.getElementById('mob-jump').addEventListener('touchend', () => { this.keys.Space = false; });
+        document.getElementById('mob-crouch').addEventListener('click', () => {
+          this.mobileCrouch = !this.mobileCrouch;
+          document.getElementById('mob-crouch').classList.toggle('active', this.mobileCrouch);
+          AudioFX.playClick();
+        });
         document.getElementById('mob-interact').addEventListener('click', () => Interact.triggerCurrent());
         document.getElementById('mob-inv').addEventListener('click', () => UI.openInventory());
         document.getElementById('mob-break').addEventListener('click', () => Builder.breakTargeted());
@@ -2914,15 +3311,30 @@
         return false;
       },
 
+      // Real Minecraft Sneak Edge-Guard: checks if solid ground supports the player footprint!
+      hasGroundSupport(nx, ny, nz) {
+        const r = this.radius - 0.02;
+        const minX = Math.floor(nx - r), maxX = Math.floor(nx + r);
+        const minZ = Math.floor(nz - r), maxZ = Math.floor(nz + r);
+        const checkY = Math.floor(ny - 0.18);
+        for (let x = minX; x <= maxX; x++)
+          for (let z = minZ; z <= maxZ; z++)
+            if (World.isSolid(x, checkY, z)) return true;
+        return false;
+      },
+
       teleport(x, y, z, yaw = 0) {
         this.pos.set(x, y, z);
         this.vel.set(0, 0, 0);
+        this.fallPeakY = y;
         this.yaw = yaw;
         this.pitch = -0.05;
         if (World.camera) World.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
       },
 
       update(dt) {
+        if (this.dead) return;
+
         let forward = 0, strafe = 0;
         if (this.keys.KeyW || this.keys.ArrowUp) forward += 1;
         if (this.keys.KeyS || this.keys.ArrowDown) forward -= 1;
@@ -2933,78 +3345,154 @@
         const len = Math.hypot(forward, strafe);
         if (len > 1) { forward /= len; strafe /= len; }
 
-        const sprint = !!(this.keys.ShiftLeft || this.keys.ShiftRight);
-        const speed = sprint ? 9.0 : 5.8;
+        // Real Minecraft controls: Shift/C = Crouch (Safe Bridging!), Ctrl or Double-Tap W = Sprint
+        this.isCrouching = !!(this.keys.ShiftLeft || this.keys.ShiftRight || this.keys.KeyC || this.mobileCrouch);
+        const wantSprint = !!(this.keys.ControlLeft || this.keys.ControlRight || this.doubleTapW) && forward > 0.2;
+        this.isSprinting = wantSprint && !this.isCrouching && this.hunger > 4;
+
+        document.getElementById('sneak-badge').classList.toggle('show', this.isCrouching);
+
+        // Smooth eye height & FOV transitions like real Minecraft
+        const targetEye = this.isCrouching ? 1.22 : this.eyeHeight;
+        this.curEyeHeight += (targetEye - this.curEyeHeight) * Math.min(1, dt * 16);
+        const targetFov = this.isSprinting ? 78 : (this.isCrouching ? 70 : 72);
+        if (Math.abs(World.camera.fov - targetFov) > 0.05) {
+          World.camera.fov += (targetFov - World.camera.fov) * Math.min(1, dt * 10);
+          World.camera.updateProjectionMatrix();
+        }
+
+        const speed = this.isCrouching ? 2.3 : (this.isSprinting ? 8.6 : 5.6);
         const sinY = Math.sin(this.yaw), cosY = Math.cos(this.yaw);
         const mx = (-sinY * forward + cosY * strafe) * speed;
         const mz = (-cosY * forward - sinY * strafe) * speed;
 
-        if (this.keys.Space && this.onGround) {
-          this.vel.y = 8.6;
-          this.onGround = false;
-          AudioFX.tone(240, 0.08, 'sine', 0.14, 380);
+        // Water detection (cancels fall damage & allows swimming!)
+        const inWater = World.getBlock(this.pos.x, this.pos.y + 0.15, this.pos.z) === 'water';
+        if (inWater) {
+          this.fallPeakY = this.pos.y;
+          if (this.keys.Space) this.vel.y = 4.2;
+          else this.vel.y = Math.max(-3.5, this.vel.y - 7.5 * dt);
+        } else {
+          if (this.keys.Space && this.onGround) {
+            this.vel.y = 8.6;
+            this.onGround = false;
+            AudioFX.tone(240, 0.08, 'sine', 0.14, 380);
+          }
+          this.vel.y = Math.max(-24, this.vel.y - 23.0 * dt);
         }
-        this.vel.y = Math.max(-22, this.vel.y - 23.0 * dt);
 
+        // X & Z movement with Minecraft Sneak Edge-Guard!
         const nx = Math.max(-17.5, Math.min(51.5, this.pos.x + mx * dt));
-        if (!this.collidesAt(nx, this.pos.y, this.pos.z)) this.pos.x = nx;
+        if (!this.collidesAt(nx, this.pos.y, this.pos.z)) {
+          if (!this.isCrouching || !this.onGround || this.hasGroundSupport(nx, this.pos.y, this.pos.z)) {
+            this.pos.x = nx;
+          }
+        }
 
         const nz = Math.max(-51.5, Math.min(57.5, this.pos.z + mz * dt));
-        if (!this.collidesAt(this.pos.x, this.pos.y, nz)) this.pos.z = nz;
+        if (!this.collidesAt(this.pos.x, this.pos.y, nz)) {
+          if (!this.isCrouching || !this.onGround || this.hasGroundSupport(this.pos.x, this.pos.y, nz)) {
+            this.pos.z = nz;
+          }
+        }
 
+        // Y movement & Fall Damage calculation
+        const wasOnGround = this.onGround;
         const ny = this.pos.y + this.vel.y * dt;
         if (!this.collidesAt(this.pos.x, ny, this.pos.z)) {
           this.pos.y = ny;
           this.onGround = false;
+          if (this.pos.y > this.fallPeakY) this.fallPeakY = this.pos.y;
         } else {
           if (this.vel.y < 0) {
             this.pos.y = Math.floor(ny) + 1.001;
             this.onGround = true;
+            if (!wasOnGround && !inWater) {
+              const fallDist = this.fallPeakY - this.pos.y;
+              if (fallDist > 3.6) {
+                const dmg = Math.max(1, Math.floor(fallDist - 3));
+                this.takeDamage(dmg, 'Kamu jatuh dari tempat yang terlalu tinggi');
+              }
+            }
+            this.fallPeakY = this.pos.y;
           }
           this.vel.y = 0;
         }
 
-        if (this.pos.y < -8) {
-          if (this.pos.z >= 18) this.teleport(0.5, 14.5, 25.5, Math.PI);
-          else if (this.pos.x >= 17) this.teleport(21.5, 2.2, 0.5, -Math.PI / 2);
-          else if (this.pos.z <= -17) this.teleport(0.5, 2.2, -21.5, 0);
-          else this.teleport(0.5, 2.2, 4.2, 0);
-          UI.toast('Kembali ke titik aman wilayah!');
+        if (this.dead) return;
+
+        // Void Death (just like real Minecraft falling into the void!)
+        if (this.pos.y < -9) {
+          this.voidTick -= dt;
+          if (this.voidTick <= 0) {
+            this.takeDamage(6, 'Kamu terjatuh ke dalam kehampaan dimensi');
+            this.voidTick = 0.42;
+            if (this.dead) return;
+          }
+        } else {
+          this.voidTick = 0;
+        }
+
+        // Stamina / Hunger + Gentle Health Regeneration
+        if (this.isSprinting && len > 0.1) {
+          this.staminaTimer += dt;
+          if (this.staminaTimer >= 3.2) {
+            this.staminaTimer = 0;
+            if (this.hunger > 4) { this.hunger--; UI.renderSurvivalBars(); }
+          }
+        } else {
+          this.staminaTimer += dt;
+          if (this.staminaTimer >= 2.4 && this.hunger < 20) {
+            this.staminaTimer = 0;
+            this.hunger++;
+            UI.renderSurvivalBars();
+          }
+        }
+        if (this.hp < this.maxHp && this.hp > 0 && this.hunger >= 14 && this.pos.y >= -8) {
+          this.regenTimer += dt;
+          if (this.regenTimer >= 4.0) {
+            this.regenTimer = 0;
+            this.hp = Math.min(this.maxHp, this.hp + 1);
+            UI.renderSurvivalBars();
+          }
+        } else {
+          this.regenTimer = 0;
         }
 
         const moving = len > 0.1 && this.onGround;
-        this.bobTime = moving ? this.bobTime + dt * (sprint ? 13 : 9.5) : 0;
-        const bob = moving ? Math.sin(this.bobTime) * 0.05 : 0;
+        this.bobTime = moving ? this.bobTime + dt * (this.isSprinting ? 13 : (this.isCrouching ? 6.5 : 9.5)) : 0;
+        const bob = moving ? Math.sin(this.bobTime) * (this.isCrouching ? 0.025 : 0.05) : 0;
 
-        // Material-aware footsteps
         if (moving) {
           this.stepTimer -= dt;
           if (this.stepTimer <= 0) {
             const under = World.getBlock(this.pos.x, this.pos.y - 0.3, this.pos.z) || 'grass';
-            AudioFX.playFootstep(under);
-            this.stepTimer = sprint ? 0.28 : 0.42;
+            if (!this.isCrouching) AudioFX.playFootstep(under);
+            this.stepTimer = this.isSprinting ? 0.28 : (this.isCrouching ? 0.62 : 0.42);
           }
         } else {
           this.stepTimer = 0.08;
         }
 
-        World.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+        // Camera roll is 0 normally, with a brief authentic Minecraft hurt-tilt on damage!
+        if (this.hurtTilt > 0) this.hurtTilt = Math.max(0, this.hurtTilt - dt * 1.1);
+        World.camera.rotation.set(this.pitch, this.yaw, this.hurtTilt, 'YXZ');
 
         if (this.thirdPerson) {
           const dist = 4.4;
           World.camera.position.set(
             this.pos.x + Math.sin(this.yaw) * Math.cos(this.pitch) * dist,
-            this.pos.y + this.eyeHeight + 0.65 - Math.sin(this.pitch) * dist * 0.65,
+            this.pos.y + this.curEyeHeight + 0.65 - Math.sin(this.pitch) * dist * 0.65,
             this.pos.z + Math.cos(this.yaw) * Math.cos(this.pitch) * dist
           );
-          World.playerAvatar.position.set(this.pos.x, this.pos.y, this.pos.z);
-          World.playerAvatar.rotation.y = this.yaw + Math.PI;
+          World.playerAvatar.position.set(this.pos.x, this.pos.y - (this.isCrouching ? 0.18 : 0), this.pos.z);
+          World.playerAvatar.rotation.set(this.isCrouching ? 0.22 : 0, this.yaw + Math.PI, 0, 'YXZ');
         } else {
-          World.camera.position.set(this.pos.x, this.pos.y + this.eyeHeight + bob, this.pos.z);
+          World.camera.position.set(this.pos.x, this.pos.y + this.curEyeHeight + bob, this.pos.z);
         }
 
-        Viewmodel.update(dt, moving, sprint);
-        Builder.update();
+        Viewmodel.update(dt, moving, this.isSprinting);
+        Builder.update(dt);
         Compass.update();
         Interact.update();
         Interact.checkCrystals();
@@ -3012,7 +3500,7 @@
         World.sunLight.position.set(this.pos.x + 28, this.pos.y + 48, this.pos.z + 20);
         World.sunLight.target.position.set(this.pos.x, this.pos.y, this.pos.z);
 
-        document.getElementById('hud-coords').textContent = `X: ${Math.floor(this.pos.x)}   Y: ${Math.floor(this.pos.y)}   Z: ${Math.floor(this.pos.z)}`;
+        document.getElementById('hud-coords').textContent = `XYZ: ${Math.floor(this.pos.x)} / ${Math.floor(this.pos.y)} / ${Math.floor(this.pos.z)}`;
         const reg = World.getRegionName(this.pos.x, this.pos.y, this.pos.z);
         if (Game.currentRegion !== reg) {
           Game.currentRegion = reg;
@@ -4180,8 +4668,9 @@
           SaveSystem.save(false);
           this.renderBoss();
         } else {
-          AudioFX.playError();
-          this.bossFeedback = `<div class="explain-box wrong-box"><strong>Serangan tertahan perisai!</strong> Periksa ulang perhitunganmu dan coba pilih opsi lain.</div>`;
+          Player.takeDamage(2, 'Kamu dikalahkan oleh The Dimensional Guardian');
+          if (Player.dead) return;
+          this.bossFeedback = `<div class="explain-box wrong-box"><strong>Serangan tertahan perisai! (−1 ❤️)</strong> Guardian membalas seranganmu! Periksa ulang perhitunganmu dan coba pilih opsi lain.</div>`;
           this.renderBoss();
         }
       }
@@ -4510,6 +4999,62 @@
         clearTimeout(this._t);
         this._t = setTimeout(() => el.classList.remove('show'), 2800);
       },
+      renderSurvivalBars() {
+        const hEl = document.getElementById('mc-hearts');
+        const fEl = document.getElementById('mc-hunger');
+        if (!hEl || !fEl) return;
+
+        const heartSVG = (state) => {
+          const leftFill = state !== 'empty' ? '#e52521' : '#262626';
+          const rightFill = state === 'full' ? '#e52521' : '#262626';
+          const shine = state !== 'empty' ? '<rect x="3" y="3" width="2" height="2" fill="#ff9e9e"/>' : '';
+          return `<svg class="mc-heart" viewBox="0 0 11 10" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1V0z" fill="#000"/>
+            <path d="M2 1h2v1h1v7H4V8H3V7H2V6H1V2h1V1z" fill="${leftFill}"/>
+            <path d="M7 1h2v1h1v4H9v1H8v1H7v1H5V2h1V1h1z" fill="${rightFill}"/>
+            ${shine}
+          </svg>`;
+        };
+        const shankSVG = (state) => {
+          const fill = state === 'full' ? '#c97a32' : (state === 'half' ? '#9e5a1f' : '#262626');
+          const hi = state !== 'empty' ? '<rect x="3" y="3" width="2" height="2" fill="#f5c07a"/>' : '';
+          return `<svg class="mc-shank" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 1h4v1h2v4H8v1H6v1H5v1H2V8H1V5h1V3h1V1z" fill="#000"/>
+            <path d="M3 2h4v1h1v3H7v1H5v1H3V7H2V5h1V2z" fill="${fill}"/>
+            ${hi}
+          </svg>`;
+        };
+
+        let hHtml = '';
+        for (let i = 0; i < 10; i++) {
+          const pts = Player.hp - i * 2;
+          hHtml += heartSVG(pts >= 2 ? 'full' : (pts === 1 ? 'half' : 'empty'));
+        }
+        hEl.innerHTML = hHtml;
+        hEl.classList.toggle('low-hp', Player.hp > 0 && Player.hp <= 4);
+
+        let fHtml = '';
+        for (let i = 0; i < 10; i++) {
+          const pts = Player.hunger - (9 - i) * 2;
+          fHtml += shankSVG(pts >= 2 ? 'full' : (pts === 1 ? 'half' : 'empty'));
+        }
+        fEl.innerHTML = fHtml;
+      },
+
+      setRandomSplash() {
+        const splashes = [
+          'Shift untuk Bridging!',
+          'cos 60° = 1/2!',
+          'Awas Jatuh ke Canyon!',
+          'Vektor 3D Mantap!',
+          'MLG Air di Greenfield!',
+          'a · b = 0 itu Ortogonal!',
+          'Kumpulkan 3 Vector Core!'
+        ];
+        const el = document.getElementById('mc-splash');
+        if (el) el.textContent = splashes[Math.floor(Math.random() * splashes.length)];
+      },
+
       updateHUD() {
         const d = Progress.data;
         if (!d) return;
@@ -4522,6 +5067,14 @@
         document.getElementById('hud-puz-lbl').textContent = `Puzzle ${d.solvedPuzzles.length}/5`;
         document.getElementById('hud-xp-fill').style.width = `${Math.min(100, Math.round((d.xp / 1200) * 100))}%`;
         document.getElementById('hud-quest-text').textContent = Progress.getActiveQuestText();
+        // Real Minecraft Green XP Level & Bar
+        const lvl = Math.floor((d.xp || 0) / 100);
+        const pct = (d.xp || 0) % 100;
+        const lvEl = document.getElementById('mc-xp-level');
+        const flEl = document.getElementById('mc-xp-fill');
+        if (lvEl) lvEl.textContent = lvl;
+        if (flEl) flEl.style.width = `${pct}%`;
+        this.renderSurvivalBars();
       },
       refreshMenuSaveBanner() {
         const has = SaveSystem.hasSave();
@@ -4556,7 +5109,7 @@
           </div>
         `).join('');
         const activeKey = HOTBAR_KEYS[Game.hotbarIdx];
-        document.getElementById('hud-block-name').textContent = `${BLOCK_DEFS[activeKey].name} (${Game.hotbarIdx + 1}) • Klik Kiri: Pecah | Klik Kanan/[Q]: Pasang | [F] Interaksi`;
+        document.getElementById('hud-block-name').textContent = `${BLOCK_DEFS[activeKey].name}`;
         Viewmodel.setBlockType(activeKey);
       },
       openInventory() {
@@ -4640,6 +5193,7 @@
         Settings.load();
         if (!World.init()) return;
         Player.initControls();
+        UI.setRandomSplash();
         UI.renderHotbar();
         UI.updateHUD();
         UI.refreshMenuSaveBanner();
@@ -4691,10 +5245,11 @@
         this.mode = 'playing';
         Settings.apply();
         Player.teleport(0.5, 2.2, 4.2, 0);
+        Player.resetVitals();
         UI.renderHotbar();
         UI.updateHUD();
         SaveSystem.save(false);
-        UI.toast('Selamat datang di VECTORIA! Temui Pak Bima di dekat air mancur [F].');
+        UI.toast('Selamat datang di VECTORIA! Tahan [Shift] untuk jongkok & bridging aman!');
       },
 
       continueAdventure() {
@@ -4707,6 +5262,7 @@
         UI.closeAllModals();
         document.getElementById('screen-menu').classList.add('hidden');
         document.getElementById('hud').classList.add('active');
+        Player.resetVitals();
         this.mode = 'playing';
         Settings.apply();
         document.getElementById('hud-region').textContent = this.currentRegion;
@@ -4743,12 +5299,14 @@
         AudioFX.playClick();
         SaveSystem.save(false);
         UI.closeAllModals();
+        Player.resetVitals();
         if (document.pointerLockElement) document.exitPointerLock();
         document.getElementById('hud').classList.remove('active');
         document.getElementById('mobile-controls').classList.remove('show');
         document.getElementById('screen-menu').classList.remove('hidden');
         if (Viewmodel.group) Viewmodel.group.visible = false;
         this.mode = 'menu';
+        UI.setRandomSplash();
         UI.refreshMenuSaveBanner();
       },
 
