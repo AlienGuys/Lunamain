@@ -720,6 +720,96 @@
       border-color: rgba(251, 113, 133, 0.5);
       color: #ffe4e6;
     }
+
+    /* Rich Modul Ajar Pedagogical Components */
+    .edu-banner {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.28), rgba(88, 28, 135, 0.28));
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.18);
+      padding: 13px 16px;
+      margin-bottom: 14px;
+    }
+    .edu-banner h4 { color: #ffff55; font-size: 16px; margin-bottom: 4px; text-shadow: 1px 1px 0 #000; }
+    .edu-banner p { font-size: 13px; color: #e2e8f0; margin: 0; }
+    .edu-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+    .edu-table {
+      width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px;
+      background: rgba(10, 14, 24, 0.72); border: 2px solid #000;
+    }
+    .edu-table th {
+      background: #2b3242; color: #ffff55; padding: 8px 10px; text-align: left;
+      border: 1px solid rgba(255,255,255,0.15); font-size: 12.5px;
+    }
+    .edu-table td {
+      padding: 8px 10px; border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; vertical-align: top;
+    }
+    .edu-diagram {
+      background: #0c1220;
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.1);
+      padding: 10px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    .edu-diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .edu-diagram-cap { font-size: 11.5px; color: #94a3b8; margin-top: 6px; font-style: italic; }
+    .edu-warn {
+      background: rgba(244, 63, 94, 0.14);
+      border-left: 4px solid #fb7185;
+      border-top: 1px solid rgba(251,113,133,0.3);
+      border-right: 1px solid rgba(251,113,133,0.3);
+      border-bottom: 1px solid rgba(251,113,133,0.3);
+      padding: 11px 14px; margin: 10px 0; font-size: 13px; color: #ffe4e6;
+    }
+    .edu-tip {
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 4px solid #fbbf24;
+      border-top: 1px solid rgba(251,191,36,0.3);
+      border-right: 1px solid rgba(251,191,36,0.3);
+      border-bottom: 1px solid rgba(251,191,36,0.3);
+      padding: 11px 14px; margin: 10px 0; font-size: 13px; color: #fef3c7;
+    }
+    .edu-example {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      padding: 12px 14px; margin: 10px 0; font-size: 13.2px;
+    }
+    .edu-example-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .lvl-badge {
+      padding: 2px 8px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800;
+      border: 1px solid #000; color: #0b1020;
+    }
+    .lvl-dasar { background: #4ade80; }
+    .lvl-menengah { background: #38bdf8; }
+    .lvl-hots { background: #f472b6; }
+    .step-line { margin: 4px 0; padding-left: 8px; border-left: 2px solid rgba(56,189,248,0.4); }
+    .col-vec {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      vertical-align: middle; line-height: 1.15; padding: 1px 6px; margin: 0 2px;
+      border-left: 2px solid #7dd3fc; border-right: 2px solid #7dd3fc; border-radius: 5px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #e0f2fe;
+    }
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 10px; }
+    .formula-card {
+      background: #141821; border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.12);
+      padding: 11px 13px;
+    }
+    .formula-card strong { display: block; color: #ffff55; font-size: 12.5px; margin-bottom: 4px; }
+    .formula-card .f-eq { font-family: var(--font-mono); font-size: 13px; color: #55ffff; margin: 4px 0; }
+    .formula-card .f-note { font-size: 11.5px; color: #cbd5e1; }
+    .drill-box {
+      background: rgba(16, 185, 129, 0.10);
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(52, 211, 153, 0.35);
+      padding: 13px 15px; margin-top: 12px;
+    }
+    @media (max-width: 720px) {
+      .edu-grid-2 { grid-template-columns: 1fr; }
+    }
     .vec-input-row {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0;
     }
@@ -1153,9 +1243,9 @@
 
   <!-- Mathematics Journal Modal -->
   <div id="modal-journal" class="modal-bg">
-    <div class="modal-card" style="max-width:780px;">
+    <div class="modal-card" style="max-width:920px;">
       <div class="modal-head">
-        <h3>📘 Jurnal Matematika SMA — VEKTOR</h3>
+        <h3>📘 Modul Ajar Matematika SMA — VEKTOR (Kurikulum Merdeka)</h3>
         <button class="vbtn vbtn-sm" onclick="UI.closeModal('modal-journal')">Tutup ✕</button>
       </div>
       <div class="modal-body">
@@ -4362,42 +4452,61 @@
       npcs: {
         bima: {
           name: 'Pak Bima',
-          role: 'Pemandu Desa Greenfield • Dasar-Dasar Vektor',
+          role: 'Pemandu Desa Greenfield • Bab 1: Dasar-Dasar Vektor',
           chapter: 0,
           text: `
             <p>Selamat datang di <strong>VECTORIA</strong>, Petualang! Dimensi kita retak karena <strong>The Dimensional Guardian</strong> di Sky Temple mengacaukan keseimbangan vektor ruang 3D.</p>
-            <p style="margin-top:8px;">Di Greenfield, perhatikan bahwa setiap blok dan langkahmu memiliki koordinat <strong>(x, y, z)</strong>. Vektor adalah besaran yang memiliki <strong>panjang (magnitudo)</strong> dan <strong>arah</strong>.</p>
-            <p style="margin-top:8px;">Tugasmu: jelajahi <strong>Crystal Canyon</strong> (Timur) dan <strong>Frostbound Peak</strong> (Utara) untuk mengumpulkan minimal <strong>2 Vector Core</strong> agar Portal Sky Temple di Selatan desa terbuka, lalu raih Core ke-3 di Sky Temple! Jangan lupa coba <strong>Lab Vektor 3D [G]</strong> dan kerjakan <strong>Evaluasi Greenfield</strong> di barat air mancur.</p>
+            <div class="math-box">
+              <strong>Bekal Bab 1 (Dasar Vektor ℝ² &amp; ℝ³):</strong><br/>
+              • Vektor antar titik: <strong>AB = B − A</strong> (Ujung dikurang Pangkal)<br/>
+              • Panjang vektor: <strong>|a| = √(a₁² + a₂² + a₃²)</strong><br/>
+              • Vektor satuan: <strong>û = u / |u|</strong> (panjangnya selalu 1)
+            </div>
+            <p>Tugasmu: jelajahi <strong>Crystal Canyon</strong> (Timur) dan <strong>Frostbound Peak</strong> (Utara) untuk mengumpulkan minimal <strong>2 Vector Core</strong> agar Portal Sky Temple terbuka! Sebelum berangkat, baca <strong>Modul Ajar Bab 1</strong>, coba <strong>Lab 3D [G]</strong>, dan selesaikan <strong>Evaluasi Greenfield</strong> di barat air mancur.</p>
           `
         },
         lyra: {
           name: 'Lyra',
-          role: 'Peneliti Kristal • Operasi Vektor & Perpindahan',
+          role: 'Peneliti Kristal • Bab 2: Operasi Vektor & Perpindahan',
           chapter: 1,
           text: `
             <p>Halo! Aku Lyra. Jembatan menuju sisi timur Crystal Canyon hancur akibat badai gravitasi vektor!</p>
-            <p style="margin-top:8px;">Untuk membangun kembali <strong>Jembatan Perpindahan (Puzzle 01)</strong>, ingat konsep penjumlahan posisi dan vektor perpindahan: jika titik awal <strong>A</strong> digeser oleh vektor <strong>v</strong>, maka posisi akhir <strong>B = A + v</strong>.</p>
-            <p style="margin-top:8px;">Setelah menyeberang, selaraskan kristal raksasa pada <strong>Puzzle 02</strong> menggunakan pengurangan vektor <strong>u = b − a</strong> untuk memperoleh <strong>Vector Core 1</strong>!</p>
+            <div class="math-box">
+              <strong>Bekal Bab 2 (Operasi Vektor):</strong><br/>
+              • Perpindahan posisi: <strong>B = A + v</strong><br/>
+              • Selisih vektor arah: <strong>u = b − a</strong> &nbsp;|&nbsp; Skalar: <strong>k·a = (ka₁, ka₂, ka₃)</strong><br/>
+              • Aturan Segitiga: <strong>AB + BC = AC</strong>
+            </div>
+            <p>Gunakan <strong>B = A + v</strong> pada <strong>Puzzle 01</strong> untuk membangun jembatan vektor melintasi ngarai, lalu selesaikan <strong>Puzzle 02</strong> di sisi timur untuk meraih <strong>Vector Core 1</strong>!</p>
           `
         },
         rendra: {
           name: 'Rendra',
-          role: 'Penjelajah Pegunungan • Perbandingan Vektor (Rasio)',
+          role: 'Penjelajah Pegunungan • Bab 2: Perbandingan Ruas Garis',
           chapter: 1,
           text: `
-            <p>Brrr... selamat datang di <strong>Frostbound Peak</strong>! Jurang es di depan memutus jalan menuju reruntuhan kuno tempat <strong>Evaluasi Frostbound</strong> berada.</p>
-            <p style="margin-top:8px;">Untuk mengaktifkan jembatan kristal pada <strong>Puzzle 03</strong>, kita perlu menempatkan titik penopang <strong>P</strong> yang membagi ruas garis <strong>AB</strong> dengan perbandingan internal <strong>m : n</strong> menggunakan rumus <strong>P = (m·B + n·A) / (m + n)</strong>.</p>
-            <p style="margin-top:8px;">Selesaikan Puzzle 03 untuk mendapatkan <strong>Vector Core 2</strong> dan membuka jalan menuju reruntuhan puncak!</p>
+            <p>Brrr... selamat datang di <strong>Frostbound Peak</strong>! Jurang es di depan memutus jalan menuju reruntuhan puncak.</p>
+            <div class="math-box">
+              <strong>Bekal Bab 2 (Rumus "Kali Silang Jauh"):</strong><br/>
+              • Pembagian <strong>Internal</strong> (AP : PB = m : n): <strong>P = (m·B + n·A) / (m + n)</strong><br/>
+              • Pembagian <strong>Eksternal</strong> (AQ : QB = m : n): <strong>Q = (m·B − n·A) / (m − n)</strong>
+            </div>
+            <p>Selesaikan <strong>Puzzle 03</strong> untuk membangun jembatan es &amp; meraih <strong>Vector Core 2</strong>, lalu lanjut ke reruntuhan puncak untuk Evaluasi Frostbound!</p>
           `
         },
         aethel: {
           name: 'Penjaga Aethel',
-          role: 'Penjaga Kuil Langit • Sudut & Proyeksi Ortogonal',
+          role: 'Penjaga Kuil Langit • Bab 3: Dot Product, Sudut & Proyeksi',
           chapter: 2,
           text: `
-            <p>Luar biasa! Kamu berhasil mencapai <strong>The Sky Temple</strong>. Di sini, kekuatan kuno bekerja berdasarkan <strong>perkalian titik (dot product)</strong>, <strong>sudut antar vektor</strong>, dan <strong>proyeksi ortogonal</strong>.</p>
-            <p style="margin-top:8px;">Selaraskan dua berkas cahaya pada <strong>Puzzle 04</strong> dengan menghitung sudut θ melalui <strong>cos θ = (u · v) / (|u| |v|)</strong>. Lalu aktifkan laser proyeksi pada <strong>Puzzle 05</strong> untuk meraih <strong>Vector Core 3</strong>.</p>
-            <p style="margin-top:8px;">Dengan 3 Vector Core lengkap, hadapi <strong>The Dimensional Guardian</strong> di ujung kuil untuk memulihkan Portal Dimensi!</p>
+            <p>Luar biasa! Kamu berhasil menjejakkan kaki di <strong>The Sky Temple</strong>. Seluruh mekanisme kuil ini dikendalikan oleh <strong>perkalian titik</strong>, <strong>sudut antar vektor</strong>, dan <strong>proyeksi ortogonal</strong>.</p>
+            <div class="math-box">
+              <strong>Bekal Bab 3 (Sudut &amp; Proyeksi 3D):</strong><br/>
+              • <strong>cos θ = (u · v) / (|u| |v|)</strong> &nbsp;|&nbsp; Tegak lurus ⇔ <strong>u · v = 0</strong><br/>
+              • Proyeksi Skalar: <strong>comp<sub>b</sub>(a) = (a · b) / |b|</strong><br/>
+              • Proyeksi Vektor: <strong>proj<sub>b</sub>(a) = ((a · b) / |b|²) · b</strong>
+            </div>
+            <p>Selaraskan cahaya pada <strong>Puzzle 04</strong>, aktifkan laser proyeksi pada <strong>Puzzle 05</strong> untuk meraih <strong>Vector Core 3</strong>, lalu hadapi <strong>The Dimensional Guardian</strong>!</p>
           `
         }
       },
@@ -4414,8 +4523,9 @@
         document.getElementById('dlg-role').textContent = npc.role;
         document.getElementById('dlg-body').innerHTML = npc.text;
         document.getElementById('dlg-actions').innerHTML = `
-          <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(${npc.chapter})">📘 Buka Materi di Jurnal</button>
-          <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.open()">🧪 Coba di Lab 3D</button>
+          <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(${npc.chapter})">📘 Modul Bab ${npc.chapter + 1}</button>
+          <button class="vbtn vbtn-sm" onclick="Journal.open(3)">📐 Kartu Rumus</button>
+          <button class="vbtn vbtn-sm vbtn-emerald" onclick="Journal.open(4)">🎯 Bank Latihan</button>
           <button class="vbtn vbtn-sm vbtn-gold" onclick="UI.closeModal('modal-dialogue')">Siap, Mengerti!</button>
         `;
         UI.openModal('modal-dialogue');
@@ -4656,6 +4766,18 @@
         this.startLoop();
       },
 
+      openPreset(mode, a, b) {
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        setVal('lab-ax', a[0]); setVal('lab-ay', a[1]); setVal('lab-az', a[2]);
+        setVal('lab-bx', b[0]); setVal('lab-by', b[1]); setVal('lab-bz', b[2]);
+        this.mode = mode;
+        ['add', 'sub', 'angle', 'proj'].forEach(k => {
+          const el = document.getElementById('lab-tab-' + k);
+          if (el) el.classList.toggle('active', k === mode);
+        });
+        this.open();
+      },
+
       close() {
         if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
         UI.closeModal('modal-lab');
@@ -4787,105 +4909,665 @@
     };
 
     /* =========================================================================
-       10. MATHEMATICS JOURNAL — 3 COMPLETE SMA VEKTOR CHAPTERS (PHASE 4)
+       10. MODUL AJAR MATEMATIKA SMA — VEKTOR (5-TAB MASTER COMPENDIUM)
        ========================================================================= */
     const Journal = {
+      currentTab: 0,
+      drillSolved: {},
+      practiceStreak: 0,
+      practiceCurrent: null,
+      practiceTopic: 'all',
+
       chapters: [
         {
-          title: 'Journal 01: Dasar Vektor',
+          title: 'Bab 1: Dasar Vektor',
           html: `
+            <div class="edu-banner">
+              <h4>BAB 1 • KONSEP DASAR VEKTOR DI BIDANG (ℝ²) &amp; RUANG (ℝ³)</h4>
+              <p>Pelajari hakikat besaran vektor, 3 cara penulisan notasi vektor SMA, rumus panjang (magnitudo), jenis-jenis vektor khusus, serta trik cepat menghindari jebakan soal.</p>
+            </div>
+
             <div class="subcard">
-              <h4>1. Pengertian Vektor di Bidang (ℝ²) &amp; Ruang (ℝ³)</h4>
-              <p><strong>Vektor</strong> adalah besaran yang memiliki <em>besar (panjang/magnitudo)</em> dan <em>arah</em>. Dalam koordinat Kartesius:</p>
+              <h4>1.1 Skalar vs Vektor &amp; Kaitan dengan Dunia VECTORIA</h4>
+              <p>Dalam matematika dan fisika, besaran dibagi menjadi dua kelompok utama. Setiap kali kamu berjalan, melompat, atau membangun blok di koordinat <code>(x, y, z)</code> di Greenfield, kamu sebenarnya sedang menerapkan <strong>vektor perpindahan 3D</strong>!</p>
+              <table class="edu-table">
+                <thead>
+                  <tr><th>Aspek</th><th>Besaran Skalar</th><th>Besaran Vektor</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Definisi</strong></td><td>Hanya memiliki <em>nilai / besar</em> saja.</td><td>Memiliki <em>besar (panjang)</em> sekaligus <em>arah</em>.</td></tr>
+                  <tr><td><strong>Contoh Nyata</strong></td><td>Suhu (28°C), massa (5 kg), waktu (10 s), jarak tempuh.</td><td>Perpindahan (5 blok ke Timur), kecepatan, gaya dorong, lintasan laser 3D.</td></tr>
+                  <tr><td><strong>Notasi</strong></td><td>Huruf biasa: <code>k, m, t</code></td><td>Huruf tebal <strong>a</strong>, panah <strong>a⃗</strong>, atau pangkal-ujung <strong>AB</strong>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="subcard">
+              <h4>1.2 Representasi Geometris &amp; 3 Notasi Aljabar Vektor</h4>
+              <div class="edu-diagram">
+                <svg viewBox="0 0 520 185" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="arrCyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#38bdf8"/></marker>
+                    <marker id="arrGold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#fbbf24"/></marker>
+                  </defs>
+                  <!-- Grid & Axes -->
+                  <line x1="40" y1="150" x2="250" y2="150" stroke="#64748b" stroke-width="1.5"/>
+                  <line x1="60" y1="168" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+                  <text x="255" y="154" fill="#94a3b8" font-size="11" font-family="monospace">X</text>
+                  <text x="55" y="15" fill="#94a3b8" font-size="11" font-family="monospace">Y</text>
+                  <!-- Dashed components -->
+                  <line x1="100" y1="120" x2="210" y2="120" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5,4"/>
+                  <line x1="210" y1="120" x2="210" y2="48" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="5,4"/>
+                  <!-- Vector AB -->
+                  <line x1="100" y1="120" x2="206" y2="51" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrCyan)"/>
+                  <circle cx="100" cy="120" r="4.5" fill="#fde047"/>
+                  <circle cx="210" cy="48" r="4.5" fill="#34d399"/>
+                  <text x="72" y="136" fill="#fde047" font-size="11" font-family="monospace">A(x₁, y₁)</text>
+                  <text x="215" y="44" fill="#34d399" font-size="11" font-family="monospace">B(x₂, y₂)</text>
+                  <text x="135" y="135" fill="#34d399" font-size="11" font-family="monospace">Δx = x₂ − x₁</text>
+                  <text x="216" y="90" fill="#f472b6" font-size="11" font-family="monospace">Δy = y₂ − y₁</text>
+                  <text x="112" y="75" fill="#38bdf8" font-size="12" font-weight="bold" font-family="monospace">AB = B − A</text>
+                  <!-- Right panel: 3D axes -->
+                  <line x1="370" y1="115" x2="475" y2="115" stroke="#f87171" stroke-width="1.6"/>
+                  <line x1="370" y1="115" x2="370" y2="25" stroke="#4ade80" stroke-width="1.6"/>
+                  <line x1="370" y1="115" x2="315" y2="158" stroke="#60a5fa" stroke-width="1.6"/>
+                  <line x1="370" y1="115" x2="442" y2="55" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrGold)"/>
+                  <text x="480" y="119" fill="#f87171" font-size="11" font-family="monospace">X (i)</text>
+                  <text x="364" y="18" fill="#4ade80" font-size="11" font-family="monospace">Y (j)</text>
+                  <text x="292" y="170" fill="#60a5fa" font-size="11" font-family="monospace">Z (k)</text>
+                  <text x="424" y="45" fill="#fde047" font-size="11" font-weight="bold" font-family="monospace">OP = (x, y, z)</text>
+                  <text x="374" y="130" fill="#cbd5e1" font-size="10" font-family="monospace">O(0,0,0)</text>
+                </svg>
+                <div class="edu-diagram-cap">Kiri: Vektor perpindahan AB = B − A pada bidang ℝ². Kanan: Vektor posisi OP = (x, y, z) pada ruang 3D ℝ³.</div>
+              </div>
               <div class="math-box">
-                • Di ℝ²: <strong>a = (a₁, a₂)</strong> = a₁ i + a₂ j<br/>
-                • Di ℝ³: <strong>a = (a₁, a₂, a₃)</strong> = a₁ i + a₂ j + a₃ k<br/>
-                • Vektor dari titik A(x₁, y₁, z₁) ke B(x₂, y₂, z₂): <strong>AB = B − A = (x₂−x₁, y₂−y₁, z₂−z₁)</strong>
+                <strong>3 Cara Menulis Vektor yang Sama di ℝ³:</strong><br/>
+                1. <strong>Vektor Baris:</strong> a = (a₁, a₂, a₃) = (3, −4, 12)<br/>
+                2. <strong>Vektor Kolom:</strong> a = <span class="col-vec"><span>3</span><span>−4</span><span>12</span></span><br/>
+                3. <strong>Kombinasi Basis Satuan:</strong> a = 3i − 4j + 12k &nbsp;(dengan i = (1,0,0), j = (0,1,0), k = (0,0,1))<br/>
+                • <strong>Vektor dari Titik A ke B:</strong> <strong>AB = B − A = (x₂ − x₁, y₂ − y₁, z₂ − z₁)</strong>
               </div>
             </div>
+
             <div class="subcard">
-              <h4>2. Panjang (Modulus / Magnitudo) Vektor</h4>
+              <h4>1.3 Panjang (Modulus / Magnitudo) Vektor &amp; Jarak Dua Titik</h4>
+              <p>Panjang vektor dihitung menggunakan perluasan <strong>Teorema Pythagoras</strong> pada 2 dimensi (ℝ²) maupun 3 dimensi (ℝ³):</p>
               <div class="math-box">
-                |a| = √(a₁² + a₂² + a₃²)<br/>
-                Contoh: Jika a = (3, −4, 12), maka |a| = √(3² + (−4)² + 12²) = √(9 + 16 + 144) = √169 = <strong>13</strong>.
+                • Di ℝ²: <strong>|a| = √(a₁² + a₂²)</strong><br/>
+                • Di ℝ³: <strong>|a| = √(a₁² + a₂² + a₃²)</strong><br/>
+                • Jarak titik A(x₁,y₁,z₁) ke B(x₂,y₂,z₂): <strong>|AB| = √((x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²)</strong>
+              </div>
+              <div class="edu-tip">
+                <strong>💡 Trik Cepat Triple Pythagoras &amp; Kuadrupel 3D (Sering Keluar di Ujian SMA!):</strong><br/>
+                • 2D: (3, 4) → <strong>5</strong> &nbsp;|&nbsp; (6, 8) → <strong>10</strong> &nbsp;|&nbsp; (5, 12) → <strong>13</strong> &nbsp;|&nbsp; (8, 15) → <strong>17</strong><br/>
+                • 3D: (1, 2, 2) → <strong>3</strong> &nbsp;|&nbsp; (2, 3, 6) → <strong>7</strong> &nbsp;|&nbsp; (1, 4, 8) → <strong>9</strong> &nbsp;|&nbsp; (4, 4, 7) → <strong>9</strong> &nbsp;|&nbsp; (3, 4, 12) → <strong>13</strong>
               </div>
             </div>
+
             <div class="subcard">
-              <h4>3. Jenis-Jenis Vektor Khusus</h4>
-              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;">
-                <li><strong>Vektor Posisi:</strong> Vektor yang pangkalnya di titik asal O(0,0,0), contoh OP = (x, y, z).</li>
-                <li><strong>Vektor Satuan (û):</strong> Vektor yang panjangnya 1, dirumuskan <code>û = u / |u|</code>. Contoh untuk u = (6, 8) dengan |u| = 10, maka û = (6/10, 8/10) = <strong>(3/5, 4/5)</strong>.</li>
-                <li><strong>Vektor Nol (0):</strong> Semua komponennya 0, panjangnya 0, arahnya tak tentu.</li>
-                <li><strong>Vektor Sama &amp; Berlawanan:</strong> Dua vektor sama jika panjang &amp; arahnya sama (a = b); berlawanan jika panjangnya sama tetapi arah berlawanan (a = −b).</li>
-              </ul>
+              <h4>1.4 Enam Jenis Vektor Khusus yang Wajib Dikuasai</h4>
+              <table class="edu-table">
+                <thead>
+                  <tr><th>Jenis Vektor</th><th>Pengertian &amp; Rumus</th><th>Contoh</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Vektor Posisi</strong></td><td>Pangkalnya di titik asal O(0,0,0).</td><td>P(2, −1, 5) ⇒ p = OP = (2, −1, 5)</td></tr>
+                  <tr><td><strong>Vektor Satuan (û)</strong></td><td>Vektor searah u dengan panjang tepat <strong>1</strong>: <code>û = u / |u|</code></td><td>u = (6, 8), |u| = 10 ⇒ û = (3/5, 4/5)</td></tr>
+                  <tr><td><strong>Vektor Nol (0)</strong></td><td>Semua komponen bernilai 0; panjang = 0, arah tak tentu.</td><td>0 = (0, 0, 0)</td></tr>
+                  <tr><td><strong>Vektor Sama</strong></td><td>Panjang dan arah identik (meski posisi pangkal berbeda).</td><td>a = (2, 3) dan b = (2, 3) ⇒ a = b</td></tr>
+                  <tr><td><strong>Vektor Berlawanan</strong></td><td>Panjang sama tetapi arah tepat berkebalikan (180°).</td><td>Jika a = (4, −1, 2), maka −a = (−4, 1, −2)</td></tr>
+                  <tr><td><strong>Vektor Sejajar (Kolinear)</strong></td><td>Satu vektor merupakan kelipatan skalar vektor lain: <code>b = k·a</code></td><td>a = (1, −2, 3) sejajar dengan b = (3, −6, 9) (k = 3)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="subcard">
+              <h4>1.5 Contoh Soal Bertingkat (Dasar → Menengah → HOTS)</h4>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 1 — Menentukan Vektor Perpindahan &amp; Panjangnya</strong><span class="lvl-badge lvl-dasar">DASAR</span></div>
+                <p>Diketahui titik A(1, −2, 3) dan B(4, 2, −9). Tentukan vektor AB dan panjangnya |AB|!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> AB = B − A = (4 − 1, 2 − (−2), −9 − 3) = <strong>(3, 4, −12)</strong>.</div>
+                <div class="step-line"><strong>Langkah 2:</strong> |AB| = √(3² + 4² + (−12)²) = √(9 + 16 + 144) = √169 = <strong>13</strong>.</div>
+              </div>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 2 — Mencari Vektor Satuan di Ruang 3D</strong><span class="lvl-badge lvl-menengah">MENENGAH</span></div>
+                <p>Tentukan vektor satuan yang searah dengan u = 2i − 3j + 6k!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> Hitung modulus |u| = √(2² + (−3)² + 6²) = √(4 + 9 + 36) = √49 = <strong>7</strong>.</div>
+                <div class="step-line"><strong>Langkah 2:</strong> Bagi setiap komponen dengan 7: û = u / |u| = <strong>(2/7, −3/7, 6/7)</strong>.</div>
+              </div>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 3 — Menentukan Nilai Variabel dari Dua Vektor Sejajar</strong><span class="lvl-badge lvl-hots">HOTS</span></div>
+                <p>Jika p = (2, m, −4) sejajar dengan q = (−6, 9, n), tentukan nilai m + n!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> Syarat sejajar: q = k·p ⇒ (−6, 9, n) = (2k, mk, −4k).</div>
+                <div class="step-line"><strong>Langkah 2:</strong> Dari komponen x: 2k = −6 ⇒ <strong>k = −3</strong>.</div>
+                <div class="step-line"><strong>Langkah 3:</strong> Komponen y: m(−3) = 9 ⇒ <strong>m = −3</strong>. Komponen z: n = −4(−3) = <strong>12</strong>.</div>
+                <div class="step-line"><strong>Kesimpulan:</strong> m + n = −3 + 12 = <strong>9</strong>.</div>
+              </div>
+              <div class="edu-warn">
+                <strong>⚠ Jebakan Umum yang Sering Terjadi:</strong><br/>
+                1. Menulis AB = A − B (SALAH!). Ingat rumus <strong>"Ujung dikurang Pangkal"</strong>: AB = <strong>B − A</strong>.<br/>
+                2. Salah hitung kuadrat negatif: (−4)² = <strong>+16</strong>, BUKAN −16! Panjang vektor tidak pernah negatif.
+              </div>
+            </div>
+
+            <div class="drill-box">
+              <h4 style="color:#4ade80;margin-bottom:6px;">⚡ Cek Pemahaman Kilat — Bab 1</h4>
+              <p style="font-size:13px;margin-bottom:8px;"><strong>Soal A:</strong> Berapakah panjang vektor v = (6, −8, 0)?</p>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                <input id="dr-1a" type="number" class="vec-input" style="max-width:120px;" placeholder="Angka..." />
+                <button class="vbtn vbtn-sm vbtn-emerald" onclick="Journal.checkDrill('1a', 10, 'dr-1a', '|v| = √(6² + (−8)² + 0²) = √(36 + 64) = √100 = 10.')">Periksa</button>
+                <span id="dr-fb-1a" style="font-size:12.5px;"></span>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.openPreset('add', [3, 4, 0], [0, 0, 5])">🧪 Visualisasikan Vektor 3D di Lab</button>
+              </div>
             </div>
           `
         },
         {
-          title: 'Journal 02: Operasi & Perbandingan',
+          title: 'Bab 2: Operasi & Perbandingan',
           html: `
+            <div class="edu-banner">
+              <h4>BAB 2 • OPERASI VEKTOR &amp; PERBANDINGAN RUAS GARIS (INTERNAL &amp; EKSTERNAL)</h4>
+              <p>Kuasai penjumlahan, pengurangan, perkalian skalar, aturan segitiga &amp; jajargenjang, serta rumus pembagian ruas garis yang digunakan pada Puzzle Jembatan Canyon &amp; Frostbound Peak!</p>
+            </div>
+
             <div class="subcard">
-              <h4>1. Operasi Aljabar &amp; Geometris Vektor</h4>
+              <h4>2.1 Operasi Aljabar Vektor &amp; Makna Perkalian Skalar</h4>
               <div class="math-box">
-                • Penjumlahan: a + b = (a₁+b₁, a₂+b₂, a₃+b₃)<br/>
-                • Pengurangan: a − b = (a₁−b₁, a₂−b₂, a₃−b₃)<br/>
-                • Perkalian Skalar: k·a = (k·a₁, k·a₂, k·a₃)<br/>
-                • Aturan Segitiga: <strong>AB + BC = AC</strong> (ujung vektor pertama bertemu pangkal vektor kedua)<br/>
-                • Aturan Jajargenjang: Pangkal a dan b berimpit, diagonal dari pangkal adalah <strong>a + b</strong>.
+                Jika a = (a₁, a₂, a₃) dan b = (b₁, b₂, b₃), serta skalar k ∈ ℝ:<br/>
+                • <strong>Penjumlahan:</strong> a + b = (a₁ + b₁, a₂ + b₂, a₃ + b₃)<br/>
+                • <strong>Pengurangan:</strong> a − b = a + (−b) = (a₁ − b₁, a₂ − b₂, a₃ − b₃)<br/>
+                • <strong>Perkalian Skalar:</strong> k·a = (k·a₁, k·a₂, k·a₃) &nbsp;dan&nbsp; <strong>|k·a| = |k| · |a|</strong>
+              </div>
+              <div class="edu-grid-2">
+                <div class="subcard" style="margin:0;">
+                  <h4 style="font-size:13px;">Pengaruh Nilai Skalar k terhadap k·a</h4>
+                  <ul style="padding-left:16px;font-size:12.5px;color:#e2e8f0;line-height:1.6;">
+                    <li><strong>k &gt; 1:</strong> Searah dengan a dan <em>diperpanjang</em>.</li>
+                    <li><strong>0 &lt; k &lt; 1:</strong> Searah dengan a dan <em>diperpendek</em>.</li>
+                    <li><strong>k = −1:</strong> Panjang sama, <em>berbalik arah 180°</em>.</li>
+                    <li><strong>k &lt; 0:</strong> Berlawanan arah dengan a.</li>
+                  </ul>
+                </div>
+                <div class="subcard" style="margin:0;">
+                  <h4 style="font-size:13px;">Sifat-Sifat Operasi Vektor</h4>
+                  <ul style="padding-left:16px;font-size:12.5px;color:#e2e8f0;line-height:1.6;">
+                    <li><strong>Komutatif:</strong> a + b = b + a</li>
+                    <li><strong>Asosiatif:</strong> (a + b) + c = a + (b + c)</li>
+                    <li><strong>Distributif:</strong> k(a + b) = ka + kb &amp; (k + m)a = ka + ma</li>
+                    <li><strong>Identitas:</strong> a + 0 = a &nbsp;|&nbsp; Invers: a + (−a) = 0</li>
+                  </ul>
+                </div>
               </div>
             </div>
+
             <div class="subcard">
-              <h4>2. Perbandingan Ruas Garis (Internal &amp; Eksternal)</h4>
-              <p>Jika titik P membagi ruas garis AB dengan perbandingan <strong>AP : PB = m : n</strong>:</p>
-              <div class="math-box">
-                • Pembagian <strong>Internal</strong> (P di antara A dan B): <strong>P = (m·B + n·A) / (m + n)</strong><br/>
-                • Pembagian <strong>Eksternal</strong> (Q di luar AB, AQ : QB = m : n): <strong>Q = (m·B − n·A) / (m − n)</strong>
+              <h4>2.2 Operasi Geometris: Aturan Segitiga &amp; Jajargenjang</h4>
+              <div class="edu-diagram">
+                <svg viewBox="0 0 540 175" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="mC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#38bdf8"/></marker>
+                    <marker id="mG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#fbbf24"/></marker>
+                    <marker id="mE" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#34d399"/></marker>
+                  </defs>
+                  <!-- Left: Triangle Rule -->
+                  <text x="125" y="18" fill="#ffff55" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ATURAN SEGITIGA (Ujung-Pangkal)</text>
+                  <line x1="35" y1="138" x2="148" y2="138" stroke="#38bdf8" stroke-width="3" marker-end="url(#mC)"/>
+                  <line x1="155" y1="138" x2="212" y2="48" stroke="#fbbf24" stroke-width="3" marker-end="url(#mG)"/>
+                  <line x1="35" y1="138" x2="210" y2="47" stroke="#34d399" stroke-width="3" marker-end="url(#mE)"/>
+                  <text x="26" y="155" fill="#e2e8f0" font-size="11" font-family="monospace">A</text>
+                  <text x="155" y="155" fill="#e2e8f0" font-size="11" font-family="monospace">B</text>
+                  <text x="218" y="42" fill="#e2e8f0" font-size="11" font-family="monospace">C</text>
+                  <text x="85" y="154" fill="#38bdf8" font-size="11" font-family="monospace">AB = a</text>
+                  <text x="192" y="102" fill="#fbbf24" font-size="11" font-family="monospace">BC = b</text>
+                  <text x="72" y="82" fill="#34d399" font-size="12" font-weight="bold" font-family="monospace">AC = a + b</text>
+                  <!-- Right: Parallelogram Rule -->
+                  <text x="405" y="18" fill="#ffff55" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ATURAN JAJARGENJANG (Pangkal Berimpit)</text>
+                  <line x1="305" y1="138" x2="418" y2="138" stroke="#38bdf8" stroke-width="3" marker-end="url(#mC)"/>
+                  <line x1="305" y1="138" x2="362" y2="48" stroke="#fbbf24" stroke-width="3" marker-end="url(#mG)"/>
+                  <line x1="425" y1="138" x2="485" y2="44" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+                  <line x1="365" y1="44" x2="485" y2="44" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+                  <line x1="305" y1="138" x2="480" y2="47" stroke="#34d399" stroke-width="3" marker-end="url(#mE)"/>
+                  <text x="355" y="154" fill="#38bdf8" font-size="11" font-family="monospace">a</text>
+                  <text x="318" y="86" fill="#fbbf24" font-size="11" font-family="monospace">b</text>
+                  <text x="412" y="84" fill="#34d399" font-size="12" font-weight="bold" font-family="monospace">a + b</text>
+                </svg>
+                <div class="edu-diagram-cap">Aturan Segitiga: AB + BC = AC (berantai). Aturan Jajargenjang: diagonal dari titik pangkal bersama adalah a + b.</div>
               </div>
-              <p style="font-size:13px;color:#cbd5e1;">
-                <strong>Contoh Internal:</strong> A(1,2,4), B(7,8,−2), AP:PB = 1:2 ⇒ P = (1·(7,8,−2) + 2·(1,2,4)) / 3 = (9,12,6)/3 = <strong>(3, 4, 2)</strong>.<br/>
-                <strong>Contoh Eksternal:</strong> A(1,2,0), B(5,4,2), AQ:QB = 3:1 ⇒ Q = (3·(5,4,2) − 1·(1,2,0)) / (3−1) = (14,10,6)/2 = <strong>(7, 5, 3)</strong>.
-              </p>
+            </div>
+
+            <div class="subcard">
+              <h4>2.3 Perbandingan Ruas Garis (Internal, Titik Tengah &amp; Eksternal)</h4>
+              <div class="edu-diagram">
+                <svg viewBox="0 0 540 135" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Internal -->
+                  <text x="20" y="20" fill="#4ade80" font-size="11.5" font-weight="bold" font-family="sans-serif">A. Pembagian INTERNAL (P di antara A dan B)</text>
+                  <line x1="40" y1="48" x2="250" y2="48" stroke="#38bdf8" stroke-width="3"/>
+                  <circle cx="40" cy="48" r="5" fill="#fbbf24"/><circle cx="120" cy="48" r="5.5" fill="#4ade80"/><circle cx="250" cy="48" r="5" fill="#fbbf24"/>
+                  <text x="35" y="68" fill="#fde047" font-size="11" font-family="monospace">A</text>
+                  <text x="115" y="68" fill="#4ade80" font-size="11" font-weight="bold" font-family="monospace">P</text>
+                  <text x="245" y="68" fill="#fde047" font-size="11" font-family="monospace">B</text>
+                  <text x="75" y="40" fill="#e2e8f0" font-size="11" font-family="monospace">m</text>
+                  <text x="180" y="40" fill="#e2e8f0" font-size="11" font-family="monospace">n</text>
+                  <text x="40" y="94" fill="#a7f3d0" font-size="11.5" font-family="monospace">AP : PB = m : n ⇒ P = (m·B + n·A)/(m + n)</text>
+                  <!-- External -->
+                  <text x="295" y="20" fill="#f472b6" font-size="11.5" font-weight="bold" font-family="sans-serif">B. Pembagian EKSTERNAL (Q di luar AB)</text>
+                  <line x1="305" y1="48" x2="430" y2="48" stroke="#38bdf8" stroke-width="3"/>
+                  <line x1="430" y1="48" x2="510" y2="48" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="5,4"/>
+                  <circle cx="305" cy="48" r="5" fill="#fbbf24"/><circle cx="430" cy="48" r="5" fill="#fbbf24"/><circle cx="510" cy="48" r="5.5" fill="#f472b6"/>
+                  <text x="300" y="68" fill="#fde047" font-size="11" font-family="monospace">A</text>
+                  <text x="425" y="68" fill="#fde047" font-size="11" font-family="monospace">B</text>
+                  <text x="505" y="68" fill="#f472b6" font-size="11" font-weight="bold" font-family="monospace">Q</text>
+                  <text x="395" y="38" fill="#38bdf8" font-size="10.5" font-family="monospace">m (A→Q)</text>
+                  <text x="462" y="64" fill="#f472b6" font-size="10.5" font-family="monospace">−n</text>
+                  <text x="295" y="94" fill="#fbcfe8" font-size="11.5" font-family="monospace">AQ : QB = m : n ⇒ Q = (m·B − n·A)/(m − n)</text>
+                  <text x="20" y="122" fill="#fde68a" font-size="11" font-family="sans-serif">★ Kasus Khusus Titik Tengah (m : n = 1 : 1): M = (A + B) / 2</text>
+                </svg>
+              </div>
+              <div class="edu-tip">
+                <strong>💡 Trik Hafal Anti-Tertukar ("Kali Silang Jauh"):</strong><br/>
+                Pada <code>AP : PB = m : n</code>, angka <strong>m</strong> berada di sebelah titik <strong>A</strong>, sehingga dikalikan ke titik yang jauh yaitu <strong>B</strong> (<code>m·B</code>)! Sebaliknya, <strong>n</strong> di sebelah <strong>B</strong> dikalikan ke <strong>A</strong> (<code>n·A</code>).<br/>
+                • <strong>Internal (di dalam):</strong> pakai tanda <strong>+</strong> ⇒ <code>(m·B + n·A) / (m + n)</code>.<br/>
+                • <strong>Eksternal (di luar):</strong> pakai tanda <strong>−</strong> ⇒ <code>(m·B − n·A) / (m − n)</code>.
+              </div>
+            </div>
+
+            <div class="subcard">
+              <h4>2.4 Contoh Soal Bertingkat (Dasar → Menengah → HOTS)</h4>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 1 — Kombinasi Linear Aljabar</strong><span class="lvl-badge lvl-dasar">DASAR</span></div>
+                <p>Jika a = (3, −1, 2) dan b = (−2, 4, 1), tentukan 2a − 3b!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> 2a = (6, −2, 4) dan 3b = (−6, 12, 3).</div>
+                <div class="step-line"><strong>Langkah 2:</strong> 2a − 3b = (6 − (−6), −2 − 12, 4 − 3) = <strong>(12, −14, 1)</strong>.</div>
+              </div>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 2 — Pembagian Ruas Garis Internal</strong><span class="lvl-badge lvl-menengah">MENENGAH</span></div>
+                <p>Titik P membagi ruas garis AB di dalam dengan AP : PB = 1 : 2. Jika A(2, −1, 5) dan B(8, 5, −1), tentukan P!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> m = 1, n = 2. Gunakan P = (1·B + 2·A) / (1 + 2).</div>
+                <div class="step-line"><strong>Langkah 2:</strong> P = ((8 + 4)/3, (5 − 2)/3, (−1 + 10)/3) = (12/3, 3/3, 9/3) = <strong>(4, 1, 3)</strong>.</div>
+              </div>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 3 — Pembagian Ruas Garis Eksternal</strong><span class="lvl-badge lvl-hots">HOTS</span></div>
+                <p>Titik Q terletak pada perpanjangan AB sehingga AQ : QB = 5 : 2. Jika A(1, 3, −2) dan B(4, 6, 4), tentukan koordinat Q!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> Karena di luar (eksternal), pakai rumus minus dengan m = 5, n = 2: Q = (5B − 2A) / (5 − 2).</div>
+                <div class="step-line"><strong>Langkah 2:</strong> 5B = (20, 30, 20) dan 2A = (2, 6, −4).</div>
+                <div class="step-line"><strong>Langkah 3:</strong> Q = ((20−2)/3, (30−6)/3, (20−(−4))/3) = (18/3, 24/3, 24/3) = <strong>(6, 8, 8)</strong>.</div>
+              </div>
+              <div class="edu-warn">
+                <strong>⚠ Jebakan Umum:</strong> Jangan mengalikan <code>m·A + n·B</code>! Selalu <strong>kali silang</strong> (<code>m·B + n·A</code>). Cek logika: jika AP : PB = 1 : 2, titik P harus lebih dekat ke A, sehingga bobot A (2) memang harus lebih besar dari bobot B (1)!
+              </div>
+            </div>
+
+            <div class="drill-box">
+              <h4 style="color:#4ade80;margin-bottom:6px;">⚡ Cek Pemahaman Kilat — Bab 2</h4>
+              <p style="font-size:13px;margin-bottom:8px;"><strong>Soal:</strong> Titik M adalah titik tengah ruas garis A(2, 4, −6) dan B(6, −2, 10). Berapakah nilai komponen <strong>x</strong> dari titik M?</p>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                <input id="dr-2a" type="number" class="vec-input" style="max-width:120px;" placeholder="Mx = ?" />
+                <button class="vbtn vbtn-sm vbtn-emerald" onclick="Journal.checkDrill('2a', 4, 'dr-2a', 'M = (A + B)/2 = ((2+6)/2, (4−2)/2, (−6+10)/2) = (4, 1, 2), jadi Mx = 4.')">Periksa</button>
+                <span id="dr-fb-2a" style="font-size:12.5px;"></span>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.openPreset('add', [3, 1, 2], [-1, 3, 1])">🧪 Uji Aturan Jajargenjang di Lab 3D</button>
+              </div>
             </div>
           `
         },
         {
-          title: 'Journal 03: Sudut & Proyeksi',
+          title: 'Bab 3: Sudut & Proyeksi',
           html: `
-            <div class="subcard">
-              <h4>1. Perkalian Titik (Dot Product) &amp; Sudut Antar Vektor</h4>
-              <div class="math-box">
-                • Dot Product: <strong>a · b = a₁b₁ + a₂b₂ + a₃b₃ = |a| |b| cos θ</strong><br/>
-                • Sudut antara a dan b: <strong>cos θ = (a · b) / (|a| |b|)</strong><br/>
-                • Syarat <strong>Tegak Lurus (Ortogonal)</strong>: <strong>a · b = 0</strong> (karena cos 90° = 0).
-              </div>
-              <p style="font-size:13px;color:#cbd5e1;">
-                <strong>Contoh:</strong> u = (1,1,0), v = (0,1,1) ⇒ u · v = 1, |u| = √2, |v| = √2 ⇒ cos θ = 1/2 ⇒ <strong>θ = 60°</strong>.
-              </p>
+            <div class="edu-banner">
+              <h4>BAB 3 • PERKALIAN TITIK (DOT PRODUCT), SUDUT &amp; PROYEKSI ORTOGONAL</h4>
+              <p>Kuasai inti geometri vektor ruang 3D di The Sky Temple: hasil kali skalar, uji tegak lurus (ortogonal), sudut antar vektor, dan perbedaan krusial antara proyeksi skalar vs proyeksi vektor!</p>
             </div>
+
             <div class="subcard">
-              <h4>2. Proyeksi Skalar vs Proyeksi Vektor Ortogonal</h4>
+              <h4>3.1 Dua Wajah Perkalian Titik (Dot Product) &amp; Identitas Penting</h4>
               <div class="math-box">
-                • Proyeksi Skalar Ortogonal a pada b (berupa bilangan):<br/>
-                  <strong>comp<sub>b</sub>(a) = (a · b) / |b|</strong><br/>
-                • Proyeksi Vektor Ortogonal a pada b (berupa vektor searah b):<br/>
-                  <strong>proj<sub>b</sub>(a) = ((a · b) / |b|²) · b</strong>
+                • <strong>Bentuk Komponen (Aljabar):</strong> a · b = a₁b₁ + a₂b₂ + a₃b₃ &nbsp;(hasil berupa <em>bilangan/skalar</em>)<br/>
+                • <strong>Bentuk Geometris:</strong> a · b = |a| · |b| · cos θ &nbsp;(θ = sudut antara a dan b, 0° ≤ θ ≤ 180°)<br/>
+                • <strong>Rumus Sudut:</strong> <strong>cos θ = (a · b) / (|a| · |b|)</strong><br/>
+                • <strong>Identitas Kuadrat Panjang:</strong> |a ± b|² = |a|² + |b|² ± 2(a · b) &nbsp;dan&nbsp; a · a = |a|²
               </div>
-              <p style="font-size:13px;color:#cbd5e1;">
-                <strong>Contoh:</strong> a = (4,5,0) pada b = (2,2,1): a·b = 18, |b| = 3 ⇒ comp<sub>b</sub>(a) = 18/3 = <strong>6</strong>, dan proj<sub>b</sub>(a) = (18/9)(2,2,1) = <strong>(4, 4, 2)</strong>.
-              </p>
+              <div class="edu-grid-2">
+                <div class="subcard" style="margin:0;">
+                  <h4 style="font-size:13px;">Klasifikasi Sudut dari Tanda (a · b)</h4>
+                  <ul style="padding-left:16px;font-size:12.5px;color:#e2e8f0;line-height:1.65;">
+                    <li><strong style="color:#4ade80;">a · b &gt; 0</strong> ⇒ Sudut <strong>Lancip</strong> (0° ≤ θ &lt; 90°)</li>
+                    <li><strong style="color:#fde047;">a · b = 0</strong> ⇒ <strong>Tegak Lurus / Ortogonal</strong> (θ = 90°)</li>
+                    <li><strong style="color:#fb7185;">a · b &lt; 0</strong> ⇒ Sudut <strong>Tumpul</strong> (90° &lt; θ ≤ 180°)</li>
+                  </ul>
+                </div>
+                <div class="subcard" style="margin:0;">
+                  <h4 style="font-size:13px;">Tabel Nilai cos θ Sudut Istimewa</h4>
+                  <table class="edu-table" style="margin:4px 0;font-size:11.5px;">
+                    <tr><th>θ</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>120°</td><td>180°</td></tr>
+                    <tr><th>cos θ</th><td>1</td><td>½√3</td><td>½√2</td><td><strong>½</strong></td><td><strong>0</strong></td><td>−½</td><td>−1</td></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="subcard">
+              <h4>3.2 Proyeksi Skalar vs Proyeksi Vektor Ortogonal ("Bayangan Sinar")</h4>
+              <p>Bayangkan sinar matahari jatuh <strong>tegak lurus</strong> ke arah vektor alas <strong>b</strong>. Bayangan yang dibentuk vektor <strong>a</strong> pada garis <strong>b</strong> adalah <strong>proyeksi ortogonal a pada b</strong>!</p>
+              <div class="edu-diagram">
+                <svg viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="pC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#38bdf8"/></marker>
+                    <marker id="pG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#fbbf24"/></marker>
+                    <marker id="pE" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#34d399"/></marker>
+                  </defs>
+                  <!-- Base vector b -->
+                  <line x1="65" y1="128" x2="455" y2="128" stroke="#fbbf24" stroke-width="3" marker-end="url(#pG)"/>
+                  <!-- Vector a -->
+                  <line x1="65" y1="128" x2="292" y2="36" stroke="#38bdf8" stroke-width="3" marker-end="url(#pC)"/>
+                  <!-- Perpendicular dashed drop line -->
+                  <line x1="296" y1="34" x2="296" y2="128" stroke="#c084fc" stroke-width="2" stroke-dasharray="5,4"/>
+                  <!-- Right angle box -->
+                  <rect x="282" y="114" width="14" height="14" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+                  <!-- Projection vector -->
+                  <line x1="65" y1="128" x2="290" y2="128" stroke="#34d399" stroke-width="5" marker-end="url(#pE)"/>
+                  <!-- Angle arc -->
+                  <path d="M 118 128 A 53 53 0 0 0 112 108" fill="none" stroke="#fde047" stroke-width="2"/>
+                  <text x="125" y="116" fill="#fde047" font-size="12" font-family="monospace">θ</text>
+                  <text x="160" y="66" fill="#38bdf8" font-size="13" font-weight="bold" font-family="monospace">vektor a</text>
+                  <text x="412" y="148" fill="#fbbf24" font-size="12" font-weight="bold" font-family="monospace">vektor alas b</text>
+                  <text x="135" y="150" fill="#34d399" font-size="12" font-weight="bold" font-family="monospace">proj_b(a) (berupa vektor)</text>
+                  <text x="306" y="84" fill="#d8b4fe" font-size="11" font-family="sans-serif">Garis tegak lurus (90°)</text>
+                  <text x="306" y="100" fill="#cbd5e1" font-size="10.5" font-family="monospace">Panjang berarah = comp_b(a)</text>
+                </svg>
+                <div class="edu-diagram-cap">Bayangan tegak lurus vektor a pada alas b menghasilkan proyeksi skalar comp_b(a) dan proyeksi vektor proj_b(a).</div>
+              </div>
+              <table class="edu-table">
+                <thead>
+                  <tr><th>Jenis Proyeksi (a pada b)</th><th>Rumus</th><th>Bentuk Hasil &amp; Catatan</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Proyeksi Skalar Ortogonal</strong></td><td><code>comp<sub>b</sub>(a) = (a · b) / |b|</code></td><td>Berupa <strong>bilangan real</strong> (bisa positif, nol, atau negatif jika θ tumpul).</td></tr>
+                  <tr><td><strong>Panjang Proyeksi Ortogonal</strong></td><td><code>|comp<sub>b</sub>(a)| = |a · b| / |b|</code></td><td>Selalu <strong>≥ 0</strong> (nilai mutlak dari proyeksi skalar).</td></tr>
+                  <tr><td><strong>Proyeksi Vektor Ortogonal</strong></td><td><code>proj<sub>b</sub>(a) = ((a · b) / |b|²) · b</code></td><td>Berupa <strong>vektor baru</strong> yang segaris dengan vektor alas <strong>b</strong>!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="subcard">
+              <h4>3.3 Contoh Soal Bertingkat (Dasar → Menengah → HOTS)</h4>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 1 — Syarat Dua Vektor Tegak Lurus (Ortogonal)</strong><span class="lvl-badge lvl-dasar">DASAR</span></div>
+                <p>Agar vektor u = (3, −2, t) tegak lurus terhadap v = (4, 5, −1), tentukan nilai t!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> Syarat tegak lurus: u · v = 0.</div>
+                <div class="step-line"><strong>Langkah 2:</strong> (3)(4) + (−2)(5) + (t)(−1) = 0 ⇒ 12 − 10 − t = 0 ⇒ <strong>t = 2</strong>.</div>
+              </div>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 2 — Menentukan Sudut Antara Dua Vektor di ℝ³</strong><span class="lvl-badge lvl-menengah">MENENGAH</span></div>
+                <p>Hitung besar sudut θ antara vektor a = (1, 0, 1) dan b = (0, 1, 1)!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> a · b = (1)(0) + (0)(1) + (1)(1) = <strong>1</strong>.</div>
+                <div class="step-line"><strong>Langkah 2:</strong> |a| = √(1² + 0² + 1²) = √2, dan |b| = √(0² + 1² + 1²) = √2.</div>
+                <div class="step-line"><strong>Langkah 3:</strong> cos θ = 1 / (√2 · √2) = 1/2 ⇒ <strong>θ = 60°</strong>.</div>
+              </div>
+              <div class="edu-example">
+                <div class="edu-example-head"><strong>Contoh 3 — Proyeksi Skalar &amp; Proyeksi Vektor Ortogonal</strong><span class="lvl-badge lvl-hots">HOTS</span></div>
+                <p>Diketahui a = (4, 5, −2) dan b = (2, 1, 2). Tentukan proyeksi skalar dan proyeksi vektor a pada b!</p>
+                <div class="step-line"><strong>Langkah 1:</strong> a · b = 4(2) + 5(1) + (−2)(2) = 8 + 5 − 4 = <strong>9</strong>.</div>
+                <div class="step-line"><strong>Langkah 2:</strong> |b| = √(2² + 1² + 2²) = √9 = <strong>3</strong>, sehingga |b|² = <strong>9</strong>.</div>
+                <div class="step-line"><strong>Langkah 3:</strong> Proyeksi skalar: comp<sub>b</sub>(a) = 9 / 3 = <strong>3</strong>.</div>
+                <div class="step-line"><strong>Langkah 4:</strong> Proyeksi vektor: proj<sub>b</sub>(a) = (9 / 9) · (2, 1, 2) = <strong>(2, 1, 2)</strong>.</div>
+              </div>
+              <div class="edu-warn">
+                <strong>⚠ Jebakan Umum Terbesar pada Proyeksi:</strong><br/>
+                1. <strong>Jangan tertukar alas!</strong> Jika soal menyebut <em>"proyeksi a pada b"</em>, penyebutnya selalu <strong>|b|</strong> atau <strong>|b|²</strong> (vektor setelah kata <em>"pada"</em>).<br/>
+                2. <strong>Skalar vs Vektor:</strong> Proyeksi <em>skalar</em> membagi dengan <strong>|b|</strong> (ada akar), sedangkan proyeksi <em>vektor</em> membagi dengan <strong>|b|²</strong> (tanpa akar!) lalu dikali vektor <strong>b</strong>.
+              </div>
+            </div>
+
+            <div class="drill-box">
+              <h4 style="color:#4ade80;margin-bottom:6px;">⚡ Cek Pemahaman Kilat — Bab 3</h4>
+              <p style="font-size:13px;margin-bottom:8px;"><strong>Soal:</strong> Agar vektor (k, 2, −1) tegak lurus (ortogonal) dengan vektor (3, −6, 0), berapakah nilai <strong>k</strong>?</p>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                <input id="dr-3a" type="number" class="vec-input" style="max-width:120px;" placeholder="k = ?" />
+                <button class="vbtn vbtn-sm vbtn-emerald" onclick="Journal.checkDrill('3a', 4, 'dr-3a', 'Syarat tegak lurus: 3k + 2(−6) + (−1)(0) = 0 ⇒ 3k − 12 = 0 ⇒ k = 4.')">Periksa</button>
+                <span id="dr-fb-3a" style="font-size:12.5px;"></span>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                <button class="vbtn vbtn-sm vbtn-violet" onclick="VectorLab.openPreset('proj', [4, 5, 0], [2, 2, 1])">🧪 Uji Proyeksi 3D di Lab</button>
+              </div>
             </div>
           `
+        },
+        {
+          title: '📐 Kartu Rumus Cepat',
+          html: `
+            <div class="edu-banner">
+              <h4>KARTU RUMUS CEPAT (CHEAT SHEET) — MATEMATIKA SMA: VEKTOR</h4>
+              <p>Seluruh 12 rumus inti Vektor ℝ² &amp; ℝ³ dalam satu layar — ideal untuk tinjauan cepat sebelum memecahkan Puzzle 3D, Evaluasi 12 Soal, atau Final Boss!</p>
+            </div>
+            <div class="formula-grid">
+              <div class="formula-card"><strong>1. Vektor Antar Dua Titik</strong><div class="f-eq">AB = B − A = (x₂−x₁, y₂−y₁, z₂−z₁)</div><div class="f-note">Selalu: Ujung dikurang Pangkal.</div></div>
+              <div class="formula-card"><strong>2. Panjang / Modulus Vektor</strong><div class="f-eq">|a| = √(a₁² + a₂² + a₃²)</div><div class="f-note">Hasil selalu bilangan real ≥ 0.</div></div>
+              <div class="formula-card"><strong>3. Vektor Satuan (Unit Vector)</strong><div class="f-eq">û = u / |u|</div><div class="f-note">Panjang vektor satuan selalu = 1.</div></div>
+              <div class="formula-card"><strong>4. Syarat Sejajar / Kolinear</strong><div class="f-eq">b = k · a &nbsp;(k ≠ 0)</div><div class="f-note">Tiga titik A, B, C segaris jika AB = k·AC.</div></div>
+              <div class="formula-card"><strong>5. Penjumlahan &amp; Pengurangan</strong><div class="f-eq">a ± b = (a₁±b₁, a₂±b₂, a₃±b₃)</div><div class="f-note">Aturan Segitiga: AB + BC = AC.</div></div>
+              <div class="formula-card"><strong>6. Perkalian Skalar</strong><div class="f-eq">k·a = (ka₁, ka₂, ka₃)</div><div class="f-note">Panjang: |k·a| = |k| · |a|.</div></div>
+              <div class="formula-card"><strong>7. Pembagian Ruas Internal</strong><div class="f-eq">P = (m·B + n·A) / (m + n)</div><div class="f-note">Untuk AP : PB = m : n (kali silang +).</div></div>
+              <div class="formula-card"><strong>8. Pembagian Ruas Eksternal</strong><div class="f-eq">Q = (m·B − n·A) / (m − n)</div><div class="f-note">Untuk AQ : QB = m : n (kali silang −).</div></div>
+              <div class="formula-card"><strong>9. Perkalian Titik (Dot Product)</strong><div class="f-eq">a · b = a₁b₁ + a₂b₂ + a₃b₃</div><div class="f-note">Juga berlaku: a · b = |a||b| cos θ.</div></div>
+              <div class="formula-card"><strong>10. Sudut &amp; Syarat Ortogonal</strong><div class="f-eq">cos θ = (a · b) / (|a| · |b|)</div><div class="f-note">Tegak lurus (90°) ⇔ <strong>a · b = 0</strong>.</div></div>
+              <div class="formula-card"><strong>11. Proyeksi Skalar (a pada b)</strong><div class="f-eq">comp<sub>b</sub>(a) = (a · b) / |b|</div><div class="f-note">Hasil berupa bilangan; panjangnya |comp|.</div></div>
+              <div class="formula-card"><strong>12. Proyeksi Vektor (a pada b)</strong><div class="f-eq">proj<sub>b</sub>(a) = ((a · b) / |b|²) · b</div><div class="f-note">Hasil berupa vektor searah/berlawanan b.</div></div>
+            </div>
+          `
+        },
+        {
+          title: '🎯 Bank Latihan',
+          html: '' // Dynamically rendered by renderPracticeTab()
         }
       ],
 
       open(idx = 0) {
         AudioFX.playClick();
+        this.currentTab = idx;
         const tabs = document.getElementById('journal-tabs');
         tabs.innerHTML = this.chapters.map((c, i) => `
           <button class="tab-btn ${i === idx ? 'active' : ''}" onclick="Journal.open(${i})">${c.title}</button>
         `).join('');
-        document.getElementById('journal-body').innerHTML = this.chapters[idx].html;
+        if (idx === 4) {
+          if (!this.practiceCurrent) this.generatePractice();
+          this.renderPracticeTab();
+        } else {
+          document.getElementById('journal-body').innerHTML = this.chapters[idx].html;
+        }
         UI.openModal('modal-journal');
+      },
+
+      checkDrill(key, expected, inputId, explain) {
+        const val = document.getElementById(inputId).value.trim();
+        const fb = document.getElementById('dr-fb-' + key);
+        if (val === '') {
+          AudioFX.playError();
+          fb.innerHTML = `<span style="color:#fda4af;">Isi angka dulu!</span>`;
+          return;
+        }
+        if (VecMath.eqNum(+val, expected)) {
+          AudioFX.playSuccess();
+          fb.innerHTML = `<span style="color:#4ade80;font-weight:700;">✓ Tepat!</span> <span style="color:#cbd5e1;">${explain}</span>`;
+          if (!this.drillSolved[key]) {
+            this.drillSolved[key] = true;
+            Progress.addXP(15);
+            UI.toast('✓ Cek Pemahaman Benar! +15 XP');
+          }
+        } else {
+          AudioFX.playError();
+          fb.innerHTML = `<span style="color:#fda4af;font-weight:700;">✕ Belum tepat.</span> <span style="color:#cbd5e1;">Coba cek ulang rumus di atas!</span>`;
+        }
+      },
+
+      setPracticeTopic(topic) {
+        AudioFX.playClick();
+        this.practiceTopic = topic;
+        this.generatePractice();
+        this.renderPracticeTab();
+      },
+
+      generatePractice() {
+        const topics = ['mag', 'ops', 'ratio', 'ortho', 'proj'];
+        const pick = this.practiceTopic === 'all' ? topics[Math.floor(Math.random() * topics.length)] : this.practiceTopic;
+        const rInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+        const rSign = () => (Math.random() < 0.5 ? 1 : -1);
+
+        if (pick === 'mag') {
+          const triples = [[[1,2,2],3], [[2,3,6],7], [[4,4,7],9], [[3,4,12],13], [[6,8,0],10], [[2,6,9],11]];
+          const [base, ans] = triples[Math.floor(Math.random() * triples.length)];
+          const v = base.map(n => n * rSign());
+          this.practiceCurrent = {
+            tag: 'Magnitudo Vektor', type: 'scalar', solved: false,
+            prompt: `Hitung panjang (modulus) dari vektor <strong>v = ${VecMath.fmtVec(v)}</strong>!`,
+            ans,
+            explain: `|v| = √((${v[0]})² + (${v[1]})² + (${v[2]})²) = √(${v[0]*v[0]} + ${v[1]*v[1]} + ${v[2]*v[2]}) = √${ans*ans} = <strong>${ans}</strong>.`
+          };
+        } else if (pick === 'ops') {
+          const a = [rInt(-4, 4), rInt(-4, 4), rInt(-4, 4)];
+          const b = [rInt(-4, 4), rInt(-4, 4), rInt(-4, 4)];
+          const p = rInt(1, 3), q = [1, 2, -1, -2][Math.floor(Math.random() * 4)];
+          const ans = VecMath.add(VecMath.scale(a, p), VecMath.scale(b, q));
+          const signTxt = q >= 0 ? `+ ${q === 1 ? '' : q}b` : `− ${Math.abs(q) === 1 ? '' : Math.abs(q)}b`;
+          this.practiceCurrent = {
+            tag: 'Operasi Aljabar Vektor', type: 'vec', solved: false,
+            prompt: `Diketahui <strong>a = ${VecMath.fmtVec(a)}</strong> dan <strong>b = ${VecMath.fmtVec(b)}</strong>. Tentukan hasil dari <strong>${p === 1 ? '' : p}a ${signTxt}</strong>!`,
+            ans,
+            explain: `${p}${VecMath.fmtVec(a)} ${q >= 0 ? '+' : '−'} ${Math.abs(q)}${VecMath.fmtVec(b)} = <strong>${VecMath.fmtVec(ans)}</strong>.`
+          };
+        } else if (pick === 'ratio') {
+          const isExt = Math.random() < 0.4;
+          const m = isExt ? rInt(3, 5) : rInt(1, 3);
+          const n = isExt ? rInt(1, m - 2) : rInt(1, 3);
+          const denom = isExt ? (m - n) : (m + n);
+          const A = [rInt(-4, 4), rInt(-4, 4), rInt(-4, 4)];
+          const step = [rInt(-2, 2), rInt(-2, 2), rInt(-2, 2)];
+          const B = A.map((v, i) => v + denom * step[i]);
+          const ans = isExt ? VecMath.sectionExternal(A, B, m, n) : VecMath.sectionInternal(A, B, m, n);
+          this.practiceCurrent = {
+            tag: isExt ? 'Perbandingan Eksternal' : 'Perbandingan Internal', type: 'vec', solved: false,
+            prompt: isExt
+              ? `Titik Q membagi ruas garis AB secara <strong>eksternal</strong> dengan AQ : QB = <strong>${m} : ${n}</strong>. Jika A${VecMath.fmtVec(A)} dan B${VecMath.fmtVec(B)}, tentukan koordinat <strong>Q</strong>!`
+              : `Titik P membagi ruas garis AB secara <strong>internal</strong> dengan AP : PB = <strong>${m} : ${n}</strong>. Jika A${VecMath.fmtVec(A)} dan B${VecMath.fmtVec(B)}, tentukan koordinat <strong>P</strong>!`,
+            ans,
+            explain: isExt
+              ? `Q = (${m}·B − ${n}·A) / (${m} − ${n}) = <strong>${VecMath.fmtVec(ans)}</strong>.`
+              : `P = (${m}·B + ${n}·A) / (${m} + ${n}) = <strong>${VecMath.fmtVec(ans)}</strong>.`
+          };
+        } else if (pick === 'ortho') {
+          const k = rInt(-5, 5);
+          const v3 = [1, -1, 2, -2][Math.floor(Math.random() * 4)];
+          const u1 = rInt(-3, 3) || 2, v1 = rInt(-3, 3) || 1;
+          const rem = -(u1 * v1 + k * v3);
+          const u2 = 1, v2 = rem;
+          this.practiceCurrent = {
+            tag: 'Dot Product & Ortogonal', type: 'scalar', solved: false,
+            prompt: `Agar vektor <strong>u = (${u1}, ${u2}, k)</strong> tegak lurus (ortogonal) dengan vektor <strong>v = (${v1}, ${v2}, ${v3})</strong>, berapakah nilai <strong>k</strong>?`,
+            ans: k,
+            explain: `u · v = 0 ⇒ (${u1})(${v1}) + (${u2})(${v2}) + (${v3})k = 0 ⇒ ${u1*v1 + u2*v2} + (${v3})k = 0 ⇒ <strong>k = ${k}</strong>.`
+          };
+        } else {
+          const bases = [[2,2,1], [2,1,2], [1,2,2], [2,-2,1], [1,-2,2]];
+          const b = bases[Math.floor(Math.random() * bases.length)];
+          const mult = [1, 2, -1, -2][Math.floor(Math.random() * 4)];
+          // Construct a = mult*b + orthoVec so a.b = 9*mult and proj_b(a) = mult*b!
+          const ortho = [b[1], -b[0], 0];
+          const a = VecMath.add(VecMath.scale(b, mult), ortho);
+          const comp = VecMath.scalarProj(a, b);
+          const proj = VecMath.vectorProj(a, b);
+          this.practiceCurrent = {
+            tag: 'Proyeksi Vektor Ortogonal', type: 'vec', solved: false,
+            prompt: `Tentukan <strong>proyeksi vektor ortogonal proj<sub>b</sub>(a)</strong> dari <strong>a = ${VecMath.fmtVec(a)}</strong> pada <strong>b = ${VecMath.fmtVec(b)}</strong>!`,
+            ans: proj,
+            explain: `a · b = ${VecMath.dot(a, b)}, |b|² = 9 (sehingga comp<sub>b</sub>(a) = ${VecMath.fmtNum(comp)}). Maka proj<sub>b</sub>(a) = (${VecMath.dot(a,b)}/9)${VecMath.fmtVec(b)} = <strong>${VecMath.fmtVec(proj)}</strong>.`
+          };
+        }
+      },
+
+      renderPracticeTab() {
+        const p = this.practiceCurrent;
+        const topics = [
+          ['all', 'Semua Topik'], ['mag', 'Magnitudo'], ['ops', 'Operasi Aljabar'],
+          ['ratio', 'Perbandingan'], ['ortho', 'Ortogonal'], ['proj', 'Proyeksi 3D']
+        ];
+        const inputsHtml = p.type === 'scalar'
+          ? `<div class="vec-input-row"><div class="vec-field" style="max-width:180px;"><label>Jawaban Angka</label><input id="pr-val" type="number" step="any" class="vec-input" placeholder="?" /></div></div>`
+          : `<div class="vec-input-row">
+              <div class="vec-field"><label>x</label><input id="pr-x" type="number" step="any" class="vec-input" placeholder="?" /></div>
+              <div class="vec-field"><label>y</label><input id="pr-y" type="number" step="any" class="vec-input" placeholder="?" /></div>
+              <div class="vec-field"><label>z</label><input id="pr-z" type="number" step="any" class="vec-input" placeholder="?" /></div>
+            </div>`;
+
+        document.getElementById('journal-body').innerHTML = `
+          <div class="edu-banner">
+            <h4>🎯 BANK LATIHAN TAK TERBATAS (GENERATOR SOAL VEKTOR SMA)</h4>
+            <p>Latih kecepatan &amp; ketelitianmu kapan saja! Semua soal dihitung dan diverifikasi otomatis dengan angka bulat bersih. Streak Saat Ini: <strong style="color:#4ade80;">🔥 ${this.practiceStreak}</strong></p>
+          </div>
+          <div class="tab-row">
+            ${topics.map(([k, lbl]) => `<button class="tab-btn ${this.practiceTopic === k ? 'active' : ''}" onclick="Journal.setPracticeTopic('${k}')">${lbl}</button>`).join('')}
+          </div>
+          <div class="subcard">
+            <div class="edu-example-head">
+              <strong style="color:#7dd3fc;">Topik: ${p.tag}</strong>
+              <button class="vbtn vbtn-sm" onclick="Journal.generatePractice();Journal.renderPracticeTab();">🎲 Ganti Soal Baru</button>
+            </div>
+            <p style="font-size:15px;color:#fff;margin:8px 0;">${p.prompt}</p>
+            ${inputsHtml}
+            <div id="pr-feedback"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.revealPractice()">👁 Lihat Pembahasan</button>
+              <button class="vbtn vbtn-emerald" onclick="Journal.submitPractice()">✓ Periksa Jawaban</button>
+            </div>
+          </div>
+        `;
+      },
+
+      submitPractice() {
+        const p = this.practiceCurrent;
+        if (!p) return;
+        let ok = false;
+        if (p.type === 'scalar') {
+          const v = document.getElementById('pr-val').value.trim();
+          if (v === '') { AudioFX.playError(); document.getElementById('pr-feedback').innerHTML = `<div class="explain-box wrong-box">Masukkan angka jawaban terlebih dahulu!</div>`; return; }
+          ok = VecMath.eqNum(+v, p.ans);
+        } else {
+          const vx = document.getElementById('pr-x').value.trim();
+          const vy = document.getElementById('pr-y').value.trim();
+          const vz = document.getElementById('pr-z').value.trim();
+          if (vx === '' || vy === '' || vz === '') { AudioFX.playError(); document.getElementById('pr-feedback').innerHTML = `<div class="explain-box wrong-box">Lengkapi semua komponen (x, y, z)!</div>`; return; }
+          ok = VecMath.eqVec([+vx, +vy, +vz], p.ans);
+        }
+        if (ok) {
+          AudioFX.playSuccess();
+          if (!p.solved) {
+            p.solved = true;
+            this.practiceStreak++;
+            Progress.addXP(10);
+          }
+          document.getElementById('pr-feedback').innerHTML = `
+            <div class="explain-box">
+              <strong>✓ BENAR! (+10 XP • Streak 🔥 ${this.practiceStreak})</strong><br/>${p.explain}
+              <div style="margin-top:8px;"><button class="vbtn vbtn-sm vbtn-gold" onclick="Journal.generatePractice();Journal.renderPracticeTab();">Soal Berikutnya →</button></div>
+            </div>`;
+        } else {
+          AudioFX.playError();
+          this.practiceStreak = 0;
+          document.getElementById('pr-feedback').innerHTML = `<div class="explain-box wrong-box"><strong>✕ Belum tepat!</strong> Periksa ulang tanda positif/negatif atau klik <em>Lihat Pembahasan</em>.</div>`;
+        }
+      },
+
+      revealPractice() {
+        AudioFX.playClick();
+        const p = this.practiceCurrent;
+        if (!p) return;
+        p.solved = true;
+        document.getElementById('pr-feedback').innerHTML = `
+          <div class="explain-box">
+            <strong>📖 Pembahasan Langkah demi Langkah:</strong><br/>${p.explain}
+            <div style="margin-top:8px;"><button class="vbtn vbtn-sm vbtn-gold" onclick="Journal.generatePractice();Journal.renderPracticeTab();">Buat Soal Baru →</button></div>
+          </div>`;
       }
     };
 
