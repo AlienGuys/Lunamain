@@ -501,13 +501,16 @@
       text-shadow: 2px 2px 0 #000000;
     }
     .block-swatch {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 0;
-      border: 2px solid rgba(0,0,0,0.65);
-      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.28), inset -2px -2px 0 rgba(0,0,0,0.38);
+      border: none;
+      background-color: transparent;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.65));
       image-rendering: pixelated;
-      background-size: cover;
     }
 
     /* ==================== MINECRAFT DEATH SCREEN ==================== */
@@ -619,7 +622,7 @@
 
     #pointer-hint {
       position: fixed;
-      bottom: 118px;
+      bottom: 132px;
       left: 50%;
       transform: translateX(-50%);
       padding: 5px 12px;
@@ -662,7 +665,7 @@
 
     #interact-prompt {
       position: fixed;
-      bottom: 148px;
+      bottom: 164px;
       left: 50%;
       transform: translateX(-50%) scale(0.96);
       padding: 7px 14px;
@@ -1073,7 +1076,10 @@
 
     <div class="hud-top-left">
       <div class="hud-card">
-        <div class="region-title" id="hud-region">GREENFIELD</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+          <div class="region-title" id="hud-region" style="margin-bottom:0;">GREENFIELD</div>
+          <div id="hud-clock" onclick="DayCycle.cyclePreset()" title="Klik atau tekan [N] untuk ubah waktu" style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;color:#fde68a;cursor:pointer;padding:1px 5px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);">☀ 08:30</div>
+        </div>
         <div class="coord-line" id="hud-coords">XYZ: 0 / 2 / 0</div>
         <div class="biome-mood" id="hud-biome-desc">Desa Lembah Hijau • Cahaya Pagi Cerah</div>
         <div class="core-row">
@@ -1407,6 +1413,19 @@
           <input id="set-sens" type="range" min="1" max="10" value="5" style="width:100%;" oninput="Settings.set('sensitivity', +this.value)" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:700;">Siklus Siang &amp; Malam Otomatis</span>
+          <button id="set-daycycle-btn" class="vbtn vbtn-sm vbtn-emerald" onclick="Settings.toggle('dayCycle')">AKTIF</button>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">Atur Waktu Langit Cepat (Hotkey: [N])</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            <button class="vbtn vbtn-sm" onclick="DayCycle.setTime(8.5)">☀ Pagi</button>
+            <button class="vbtn vbtn-sm vbtn-cyan" onclick="DayCycle.setTime(12.5)">🌤 Siang</button>
+            <button class="vbtn vbtn-sm vbtn-gold" onclick="DayCycle.setTime(17.75)">🌅 Senja</button>
+            <button class="vbtn vbtn-sm vbtn-violet" onclick="DayCycle.setTime(22.5)">🌙 Malam</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:13px;font-weight:700;">Bayangan Matahari Real-Time</span>
           <button id="set-shadow-btn" class="vbtn vbtn-sm vbtn-emerald" onclick="Settings.toggle('shadows')">AKTIF</button>
         </div>
@@ -1446,7 +1465,7 @@
     };
 
     const Settings = {
-      data: { sensitivity: 5, shadows: true, pixelated: false, ghostPreview: true, mobileMode: 'auto', bgmVol: 45, sfxVol: 70, muted: false },
+      data: { sensitivity: 5, shadows: true, pixelated: false, ghostPreview: true, mobileMode: 'auto', bgmVol: 45, sfxVol: 70, muted: false, dayCycle: true },
       load() {
         try {
           const s = JSON.parse(SafeStore.get(CFG_KEY) || 'null');
@@ -1477,6 +1496,11 @@
         }
         const sb = document.getElementById('set-shadow-btn');
         if (sb) sb.textContent = this.data.shadows ? 'AKTIF' : 'MATI';
+        const dcb = document.getElementById('set-daycycle-btn');
+        if (dcb) {
+          dcb.textContent = this.data.dayCycle ? 'AKTIF' : 'JEDA';
+          dcb.className = 'vbtn vbtn-sm ' + (this.data.dayCycle ? 'vbtn-emerald' : 'vbtn-gold');
+        }
         const pb = document.getElementById('set-pixel-btn');
         if (pb) pb.textContent = this.data.pixelated ? 'RETRO PIXEL' : 'CRISP HD';
         const gb = document.getElementById('set-ghost-btn');
@@ -1949,8 +1973,120 @@
       const tex = new THREE.CanvasTexture(c);
       tex.magFilter = THREE.NearestFilter;
       tex.minFilter = THREE.NearestMipmapLinearFilter;
-      return { tex, dataUrl: c.toDataURL() };
+      tex.encoding = THREE.sRGBEncoding;
+      if (kind === 'water') {
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+      }
+      return { tex, dataUrl: c.toDataURL(), canvas: c };
     }
+
+    function renderIsoSwatch(topCanvas, sideCanvas) {
+      const c = document.createElement('canvas');
+      c.width = 32; c.height = 32;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      // Top isometric diamond face
+      ctx.save();
+      ctx.setTransform(0.875, 0.4375, -0.875, 0.4375, 16, 2);
+      ctx.drawImage(topCanvas, 0, 0, 16, 16);
+      ctx.restore();
+      // Left isometric face (slightly shaded)
+      ctx.save();
+      ctx.setTransform(0.875, 0.4375, 0, 0.9375, 2, 9);
+      ctx.drawImage(sideCanvas, 0, 0, 16, 16);
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.fillRect(0, 0, 16, 16);
+      ctx.restore();
+      // Right isometric face (deeper shadow)
+      ctx.save();
+      ctx.setTransform(0.875, -0.4375, 0, 0.9375, 16, 16);
+      ctx.drawImage(sideCanvas, 0, 0, 16, 16);
+      ctx.fillStyle = 'rgba(0,0,0,0.34)';
+      ctx.fillRect(0, 0, 16, 16);
+      ctx.restore();
+      // Subtle crisp dark rim
+      ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(16, 2); ctx.lineTo(30, 9); ctx.lineTo(30, 24);
+      ctx.lineTo(16, 31); ctx.lineTo(2, 24); ctx.lineTo(2, 9); ctx.closePath();
+      ctx.stroke();
+      return c.toDataURL();
+    }
+
+    /* =========================================================================
+       2B. DYNAMIC DAY / NIGHT CYCLE CONTROLLER (SUN, MOON, SUNSET, NIGHT GLOW)
+       ========================================================================= */
+    const DayCycle = {
+      time: 8.5,          // Starts at crisp golden morning (08:30)
+      speed: 0.115,       // Full 24h cycle in ~3.5 real minutes
+      presets: [
+        { h: 8.5,   label: '☀ Pagi (08:30)' },
+        { h: 12.5,  label: '🌤 Siang (12:30)' },
+        { h: 17.75, label: '🌅 Senja (17:45)' },
+        { h: 22.5,  label: '🌙 Malam (22:30)' }
+      ],
+      sunDir: new THREE.Vector3(0.6, 0.75, -0.25).normalize(),
+      dayFactor: 1,
+      sunsetFactor: 0,
+      nightFactor: 0,
+      _lastMin: -1,
+
+      setTime(h) {
+        this.time = ((h % 24) + 24) % 24;
+        AudioFX.playClick();
+        const f = this.formatClock();
+        UI.toast(`Waktu diubah ke ${f.icon} ${f.hhmm} (${f.phase})`);
+        this.updateClockUI(true);
+      },
+
+      cyclePreset() {
+        const idx = this.presets.findIndex(p => Math.abs(p.h - this.time) < 1.8);
+        const next = this.presets[(idx + 1) % this.presets.length];
+        this.setTime(next.h);
+      },
+
+      formatClock() {
+        const hh = Math.floor(this.time) % 24;
+        const mm = Math.floor((this.time - Math.floor(this.time)) * 60);
+        const hhmm = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+        let icon = '☀', phase = 'Siang';
+        if (this.time >= 5.2 && this.time < 7.2) { icon = '🌅'; phase = 'Fajar'; }
+        else if (this.time >= 7.2 && this.time < 11.2) { icon = '☀'; phase = 'Pagi'; }
+        else if (this.time >= 11.2 && this.time < 15.5) { icon = '🌤'; phase = 'Siang'; }
+        else if (this.time >= 15.5 && this.time < 18.8) { icon = '🌇'; phase = 'Senja'; }
+        else { icon = '🌙'; phase = 'Malam'; }
+        return { icon, hhmm, phase, hh, mm };
+      },
+
+      updateClockUI(force = false) {
+        const f = this.formatClock();
+        const key = f.hh * 60 + Math.floor(f.mm / 5);
+        if (!force && key === this._lastMin) return;
+        this._lastMin = key;
+        const el = document.getElementById('hud-clock');
+        if (el) el.textContent = `${f.icon} ${f.hhmm}`;
+      },
+
+      update(dt) {
+        if (Settings.data.dayCycle) {
+          this.time = (this.time + dt * this.speed) % 24;
+        }
+        // Sun rises at 06:00 (angle 0), zenith at 12:00 (PI/2), sets at 18:00 (PI)
+        const angle = ((this.time - 6) / 24) * Math.PI * 2;
+        const elev = Math.sin(angle);
+        const horiz = Math.cos(angle);
+        this.sunDir.set(horiz * 0.92, elev, -0.34).normalize();
+
+        // Smooth day / sunset / night weights
+        this.dayFactor = Math.max(0, Math.min(1, (elev + 0.12) / 0.42));
+        this.nightFactor = 1 - this.dayFactor;
+        this.sunsetFactor = Math.max(0, 1 - Math.abs(elev - 0.05) / 0.26);
+
+        this.updateClockUI(false);
+      }
+    };
 
     /* =========================================================================
        3. THREE.JS 3D WORLD ENGINE (SHADOWS, 4 RICH BIOMES, FLORA & AMBIENCE)
@@ -2013,39 +2149,112 @@
         }
         this.renderer.shadowMap.enabled = Settings.data.shadows;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.outputEncoding = THREE.sRGBEncoding;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.08;
         this.renderer.setClearColor(this.curSky);
 
         this.scene = new THREE.Scene();
-        this.scene.fog = new THREE.Fog(this.curFog, 48, 138);
+        this.scene.fog = new THREE.FogExp2(this.curFog.getHex(), 0.0085);
 
-        this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.08, 190);
-        this.scene.add(this.camera); // Required so First-Person 3D Viewmodel attached to camera renders!
+        this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.08, 220);
+        this.scene.add(this.camera);
 
-        // Warm Hemisphere + Shadow-Casting Directional Sun
-        this.hemiLight = new THREE.HemisphereLight(0xeef9ff, 0x4b6b45, 0.86);
+        // Procedural Atmospheric Gradient Sky Dome Shader (Zenith -> Horizon -> Sun/Moon Halo!)
+        this.skyUniforms = {
+          uZenith:      { value: new THREE.Color(0x2a7de1) },
+          uHorizon:     { value: new THREE.Color(0x9be0ff) },
+          uBottom:      { value: new THREE.Color(0x3a526e) },
+          uSunDir:      { value: new THREE.Vector3(0.6, 0.75, -0.25).normalize() },
+          uSunGlow:     { value: new THREE.Color(0xffe4a0) },
+          uNightFactor: { value: 0.0 }
+        };
+        const skyMat = new THREE.ShaderMaterial({
+          uniforms: this.skyUniforms,
+          side: THREE.BackSide,
+          depthWrite: false,
+          fog: false,
+          vertexShader: `
+            varying vec3 vDir;
+            void main() {
+              vDir = normalize(position);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uZenith;
+            uniform vec3 uHorizon;
+            uniform vec3 uBottom;
+            uniform vec3 uSunDir;
+            uniform vec3 uSunGlow;
+            uniform float uNightFactor;
+            varying vec3 vDir;
+            void main() {
+              vec3 d = normalize(vDir);
+              float h = d.y;
+              vec3 sky = mix(uHorizon, uZenith, pow(clamp(h, 0.0, 1.0), 0.52));
+              sky = mix(sky, uBottom, clamp(-h * 2.8, 0.0, 1.0));
+              float sunAmt = max(dot(d, normalize(uSunDir)), 0.0);
+              sky += uSunGlow * (pow(sunAmt, 7.0) * 0.36 + pow(sunAmt, 42.0) * 0.55) * (1.0 - uNightFactor * 0.85);
+              float moonAmt = max(dot(d, -normalize(uSunDir)), 0.0);
+              sky += vec3(0.42, 0.58, 0.92) * pow(moonAmt, 20.0) * uNightFactor * 0.38;
+              gl_FragColor = vec4(sky, 1.0);
+            }
+          `
+        });
+        this.skyDome = new THREE.Mesh(new THREE.SphereGeometry(178, 24, 16), skyMat);
+        this.scene.add(this.skyDome);
+
+        // Warm Hemisphere + Shadow-Casting Directional Sun/Moon
+        this.hemiLight = new THREE.HemisphereLight(0xeef9ff, 0x4b6b45, 0.78);
         this.scene.add(this.hemiLight);
 
-        this.sunLight = new THREE.DirectionalLight(0xfff5d8, 1.05);
+        this.sunLight = new THREE.DirectionalLight(0xfff5d8, 1.2);
         this.sunLight.position.set(36, 58, 26);
         this.sunLight.castShadow = true;
         this.sunLight.shadow.mapSize.set(2048, 2048);
         this.sunLight.shadow.camera.near = 5;
-        this.sunLight.shadow.camera.far = 150;
-        const d = 56;
+        this.sunLight.shadow.camera.far = 165;
+        const d = 58;
         this.sunLight.shadow.camera.left = -d;
         this.sunLight.shadow.camera.right = d;
         this.sunLight.shadow.camera.top = d;
         this.sunLight.shadow.camera.bottom = -d;
-        this.sunLight.shadow.bias = -0.0006;
+        this.sunLight.shadow.bias = -0.0005;
+        this.sunLight.shadow.normalBias = 0.02;
         this.scene.add(this.sunLight);
         this.scene.add(this.sunLight.target);
 
-        // Glowing Voxel Sun + Halo
-        const sunGrp = new THREE.Group();
-        sunGrp.add(new THREE.Mesh(new THREE.BoxGeometry(9, 9, 9), new THREE.MeshBasicMaterial({ color: 0xfef08a })));
-        sunGrp.add(new THREE.Mesh(new THREE.BoxGeometry(13, 13, 13), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.22 })));
-        sunGrp.position.set(62, 74, -48);
-        this.scene.add(sunGrp);
+        // Orbiting Voxel Sun + Multi-Layer Halo
+        this.sunBody = new THREE.Group();
+        this.sunBody.add(new THREE.Mesh(new THREE.BoxGeometry(11, 11, 11), new THREE.MeshBasicMaterial({ color: 0xfff7b8, fog: false })));
+        this.sunBody.add(new THREE.Mesh(new THREE.BoxGeometry(16, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.24, fog: false })));
+        this.scene.add(this.sunBody);
+
+        // Orbiting Voxel Moon with Craters + Silver Halo
+        this.moonBody = new THREE.Group();
+        const moonCore = new THREE.Mesh(new THREE.BoxGeometry(8.5, 8.5, 8.5), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, fog: false }));
+        const moonGlow = new THREE.Mesh(new THREE.BoxGeometry(13, 13, 13), new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.2, fog: false }));
+        this.moonBody.add(moonCore, moonGlow);
+        this.scene.add(this.moonBody);
+
+        // Dynamic Player Held Lantern / Crystal Light!
+        this.playerLight = new THREE.PointLight(0xffcf70, 0, 16, 1.6);
+        this.scene.add(this.playerLight);
+
+        // Regional Atmospheric Warm/Mystical Night Lights
+        this.accentLights = [];
+        const addAccent = (pos, col, baseInt, dist, flicker = false) => {
+          const l = new THREE.PointLight(col, baseInt, dist, 1.6);
+          l.position.set(pos[0], pos[1], pos[2]);
+          this.scene.add(l);
+          this.accentLights.push({ light: l, baseInt, flicker });
+        };
+        addAccent([0.5, 4.2, -1.5],  0xffe099, 1.35, 22);       // Greenfield Central Fountain Plaza
+        addAccent([9.5, 4.0, -7.5],  0xffc970, 1.15, 18);       // Greenfield Guild Hall Porch
+        addAccent([43.5, 5.5, -1.5], 0x38bdf8, 1.35, 24);       // Crystal Canyon Sanctuary Glow
+        addAccent([-1.5, 2.8, -23.5],0xff8c38, 1.65, 20, true); // Frostbound Campfire (flickers!)
+        addAccent([0.5, 16.5, 42.0], 0xc084fc, 1.45, 28);       // Sky Temple Sanctuary
 
         this.boxGeo = new THREE.BoxGeometry(1, 1, 1);
         this.buildMaterials();
@@ -2069,13 +2278,19 @@
       },
 
       buildMaterials() {
-        const mk = (tex, def) => new THREE.MeshLambertMaterial({
-          map: tex,
-          transparent: !!def.transparent,
-          opacity: def.opacity ?? 1,
-          emissive: def.emissive ? new THREE.Color(def.emissive) : new THREE.Color(0x000000),
-          emissiveIntensity: def.emInt ?? 0
-        });
+        const glossy = { water: [0.12, 0.15], ice: [0.16, 0.12], crystal: [0.18, 0.28], goldblock: [0.22, 0.72], glowstone: [0.25, 0.1], bridge: [0.22, 0.35], obsidian: [0.28, 0.4] };
+        const mk = (tex, def, key) => {
+          const [rough, metal] = glossy[key] || [0.88, 0.03];
+          return new THREE.MeshStandardMaterial({
+            map: tex,
+            roughness: rough,
+            metalness: metal,
+            transparent: !!def.transparent,
+            opacity: def.opacity ?? 1,
+            emissive: def.emissive ? new THREE.Color(def.emissive) : new THREE.Color(0x000000),
+            emissiveIntensity: def.emInt ?? 0
+          });
+        };
 
         const dirtT = paintTile('dirt');
         const gTop = paintTile('grass_top'), gSide = paintTile('grass_side');
@@ -2087,32 +2302,32 @@
         Object.keys(BLOCK_DEFS).forEach(k => {
           const def = BLOCK_DEFS[k];
           if (k === 'grass') {
-            this.swatches.grass = gSide.dataUrl;
-            const s = mk(gSide.tex, def), t = mk(gTop.tex, def), b = mk(dirtT.tex, def);
+            this.swatches.grass = renderIsoSwatch(gTop.canvas, gSide.canvas);
+            const s = mk(gSide.tex, def, k), t = mk(gTop.tex, def, k), b = mk(dirtT.tex, def, k);
             this.materials.grass = [s, s, t, b, s, s];
           } else if (k === 'snow') {
-            this.swatches.snow = sTop.dataUrl;
-            const s = mk(sSide.tex, def), t = mk(sTop.tex, def);
+            this.swatches.snow = renderIsoSwatch(sTop.canvas, sSide.canvas);
+            const s = mk(sSide.tex, def, k), t = mk(sTop.tex, def, k);
             this.materials.snow = [s, s, t, s, s, s];
           } else if (k === 'log') {
-            this.swatches.log = lSide.dataUrl;
-            const s = mk(lSide.tex, def), t = mk(lTop.tex, def);
+            this.swatches.log = renderIsoSwatch(lTop.canvas, lSide.canvas);
+            const s = mk(lSide.tex, def, k), t = mk(lTop.tex, def, k);
             this.materials.log = [s, s, t, t, s, s];
           } else if (k === 'darklog') {
-            this.swatches.darklog = dlSide.dataUrl;
-            const s = mk(dlSide.tex, def), t = mk(lTop.tex, def);
+            this.swatches.darklog = renderIsoSwatch(lTop.canvas, dlSide.canvas);
+            const s = mk(dlSide.tex, def, k), t = mk(lTop.tex, def, k);
             this.materials.darklog = [s, s, t, t, s, s];
           } else if (k === 'hay') {
-            this.swatches.hay = haySide.dataUrl;
-            const s = mk(haySide.tex, def);
-            this.materials.hay = s;
+            this.swatches.hay = renderIsoSwatch(haySide.canvas, haySide.canvas);
+            this.materials.hay = mk(haySide.tex, def, k);
           } else if (k === 'dirt') {
-            this.swatches.dirt = dirtT.dataUrl;
-            this.materials.dirt = mk(dirtT.tex, def);
+            this.swatches.dirt = renderIsoSwatch(dirtT.canvas, dirtT.canvas);
+            this.materials.dirt = mk(dirtT.tex, def, k);
           } else {
             const p = paintTile(k);
-            this.swatches[k] = p.dataUrl;
-            this.materials[k] = mk(p.tex, def);
+            this.swatches[k] = renderIsoSwatch(p.canvas, p.canvas);
+            this.materials[k] = mk(p.tex, def, k);
+            if (k === 'water') this.waterTex = p.tex;
           }
         });
       },
@@ -2281,7 +2496,9 @@
         this.setBlock(ox + 2, oy, oz + 4, null, false);
         this.setBlock(ox + 2, oy + 1, oz + 4, null, false);
         this.setBlock(ox + 2, oy + 6, oz + 3, 'glowstone', false);
-        this.setBlock(ox + 3, oy + 6, oz + 2, 'glowstone', false);
+        this.setBlock(ox + 3, oy + 5, oz + 2, 'glowstone', false);
+        // Protruding East-facing timber axle housing (flush with roof & base at x = -11.0)
+        this.setBlock(ox + 4, oy + 7, oz + 2, 'log', false);
         // Conical roof cap
         this.fillBox(ox, oy + 10, oz, ox + 4, oy + 10, oz + 4, 'roof');
         this.fillBox(ox + 1, oy + 11, oz + 1, ox + 3, oy + 11, oz + 3, 'roof');
@@ -2738,12 +2955,12 @@
       },
 
       createClouds() {
-        const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
-        for (let i = 0; i < 18; i++) {
+        this.cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, metalness: 0.0, transparent: true, opacity: 0.9 });
+        for (let i = 0; i < 20; i++) {
           const grp = new THREE.Group();
           const w = 5 + (i % 4) * 2.5, d = 4 + (i % 3) * 2;
-          grp.add(new THREE.Mesh(new THREE.BoxGeometry(w, 1.3, d), mat));
-          const top = new THREE.Mesh(new THREE.BoxGeometry(w * 0.6, 1.1, d * 0.6), mat);
+          grp.add(new THREE.Mesh(new THREE.BoxGeometry(w, 1.3, d), this.cloudMat));
+          const top = new THREE.Mesh(new THREE.BoxGeometry(w * 0.6, 1.1, d * 0.6), this.cloudMat);
           top.position.y = 1.0;
           grp.add(top);
           grp.position.set(-45 + (i * 13) % 115, 34 + (i % 4) * 2.5, -48 + (i * 17) % 110);
@@ -2807,23 +3024,48 @@
           }
         }
 
-        // 2. Animated Rotating 3D Windmill Sails on Greenfield Windmill (facing South toward Village Plaza!)
+        // 2. Animated Rotating 3D Windmill Sails on East (+X) Face of Greenfield Windmill (facing Village Plaza!)
+        const armMat = new THREE.MeshStandardMaterial({ color: 0x784b27, roughness: 0.88 });
+        const hubMat = new THREE.MeshStandardMaterial({ color: 0x4a2e19, roughness: 0.85 });
+        const capMat = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.55, metalness: 0.35 });
+        const sailMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.92 });
+        // Static wall collar & axle shaft extending East from the log housing (x = -11.0) to the hub (x = -10.42)
+        const wallMount = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.08, 1.08), armMat);
+        wallMount.position.set(-10.96, 8.5, -10.5);
+        wallMount.castShadow = true;
+        const axleShaft = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.48, 0.48), hubMat);
+        axleShaft.position.set(-10.72, 8.5, -10.5);
+        axleShaft.castShadow = true;
+        this.scene.add(axleShaft, wallMount);
+
         const wheel = new THREE.Group();
-        const hub = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x573923 }));
-        wheel.add(hub);
-        const armMat = new THREE.MeshLambertMaterial({ color: 0x784b27 });
-        const sailMat = new THREE.MeshLambertMaterial({ color: 0xfef3c7 });
+        const hub = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.88, 0.88), hubMat);
+        hub.castShadow = true;
+        const hubCap = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.46, 0.46), capMat);
+        hubCap.position.x = 0.28;
+        wheel.add(hub, hubCap);
         for (let i = 0; i < 4; i++) {
           const blade = new THREE.Group();
-          const spar = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 0.18), armMat);
-          spar.position.y = 2.2;
-          const cloth = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.2, 0.08), sailMat);
-          cloth.position.set(0.62, 2.55, 0.06);
-          blade.add(spar, cloth);
-          blade.rotation.z = (i * Math.PI) / 2;
+          const spar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 3.85, 0.24), armMat);
+          spar.position.y = 1.92;
+          spar.castShadow = true;
+          const outerRail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.86, 0.12), armMat);
+          outerRail.position.set(0.03, 2.38, 1.18);
+          outerRail.castShadow = true;
+          const cloth = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.78, 1.08), sailMat);
+          cloth.position.set(0.03, 2.38, 0.62);
+          cloth.castShadow = true;
+          blade.add(spar, outerRail, cloth);
+          // Wooden cross-lattice bars cleanly framing both sides of the sail cloth
+          [1.02, 1.92, 2.82, 3.74].forEach(cy => {
+            const rung = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.13, 1.24), armMat);
+            rung.position.set(0.03, cy, 0.62);
+            blade.add(rung);
+          });
+          blade.rotation.x = (i * Math.PI) / 2;
           wheel.add(blade);
         }
-        wheel.position.set(-13.5, 8.5, -9.85);
+        wheel.position.set(-10.42, 8.5, -10.5);
         this.scene.add(wheel);
         this.windmillWheel = wheel;
 
@@ -2987,6 +3229,18 @@
           this.scene.add(band);
           this.auroraBands.push({ mesh: band, baseY: band.position.y, phase: i * 1.8 });
         });
+
+        // 11. Glowing Night Fireflies drifting across Greenfield Meadows & River!
+        this.fireflies = [];
+        const ffGeo = new THREE.BoxGeometry(0.11, 0.11, 0.11);
+        const ffMat = new THREE.MeshBasicMaterial({ color: 0xd9f99d, transparent: true, opacity: 0.0 });
+        for (let i = 0; i < 24; i++) {
+          const f = new THREE.Mesh(ffGeo, ffMat);
+          const bx = -14 + Math.random() * 28, by = 1.4 + Math.random() * 2.6, bz = -13 + Math.random() * 25;
+          f.position.set(bx, by, bz);
+          this.scene.add(f);
+          this.fireflies.push({ mesh: f, bx, by, bz, phase: Math.random() * 6.28 });
+        }
       },
 
       createVectorArrow(origin, vec, colorHex, radius = 0.08) {
@@ -3257,16 +3511,97 @@
       },
 
       updateAtmosphere(dt, regionName) {
+        DayCycle.update(dt);
         const b = BIOMES[regionName] || BIOMES.GREENFIELD;
-        const t = Math.min(1, dt * 2.2);
-        this.curSky.lerp(b.sky, t);
-        this.curFog.lerp(b.fog, t);
-        this.renderer.setClearColor(this.curSky);
+        const t = Math.min(1, dt * 2.4);
+        const isSky = regionName === 'THE SKY TEMPLE';
+
+        // Effective day/sunset/night weights (Sky Temple stays eternally mystical twilight!)
+        const df = isSky ? 0.25 : DayCycle.dayFactor;
+        const sf = isSky ? 0.22 : DayCycle.sunsetFactor;
+        const nf = isSky ? 0.78 : DayCycle.nightFactor;
+
+        // Compute dynamic Zenith, Horizon, Sun/Moon Light & Cloud colors
+        const nightZenith = new THREE.Color(0x060b1c);
+        const nightHoriz  = new THREE.Color(0x131f3d);
+        const sunsetZen   = new THREE.Color(0x3a2a6a);
+        const sunsetHoriz = new THREE.Color(0xff844b);
+
+        const targetZenith = b.sky.clone().multiplyScalar(0.75).lerp(sunsetZen, sf * 0.72).lerp(nightZenith, nf * 0.92);
+        const targetHoriz  = b.fog.clone().lerp(sunsetHoriz, sf * 0.85).lerp(nightHoriz, nf * 0.90);
+        const targetSunCol = b.sun.clone().lerp(new THREE.Color(0xff9248), sf * 0.85).lerp(new THREE.Color(0x93c5fd), nf * 0.92);
+        const targetSunInt = isSky ? 0.92 : (b.sunInt * (0.28 + df * 0.92));
+
+        this.curSky.lerp(targetZenith, t);
+        this.curFog.lerp(targetHoriz, t);
+        this.renderer.setClearColor(this.curFog);
         this.scene.fog.color.copy(this.curFog);
-        this.sunLight.color.lerp(b.sun, t);
-        this.sunLight.intensity += (b.sunInt - this.sunLight.intensity) * t;
-        this.hemiLight.color.lerp(b.hemiSky, t);
-        this.hemiLight.groundColor.lerp(b.hemiGnd, t);
+
+        if (this.skyUniforms) {
+          this.skyUniforms.uZenith.value.copy(this.curSky);
+          this.skyUniforms.uHorizon.value.copy(this.curFog);
+          this.skyUniforms.uBottom.value.copy(this.curFog).multiplyScalar(0.45);
+          this.skyUniforms.uSunDir.value.copy(DayCycle.sunDir);
+          this.skyUniforms.uSunGlow.value.copy(sf > 0.25 ? new THREE.Color(0xffa45b) : new THREE.Color(0xfff0b3));
+          this.skyUniforms.uNightFactor.value = nf;
+        }
+
+        // Keep Sky Dome & Orbiting Sun/Moon centered around camera so they sit at infinity!
+        const camPos = this.camera.position;
+        if (this.skyDome) this.skyDome.position.copy(camPos);
+        if (this.sunBody) {
+          this.sunBody.position.copy(camPos).addScaledVector(DayCycle.sunDir, 138);
+          this.sunBody.lookAt(camPos);
+          this.sunBody.visible = DayCycle.sunDir.y > -0.18;
+        }
+        if (this.moonBody) {
+          this.moonBody.position.copy(camPos).addScaledVector(DayCycle.sunDir, -138);
+          this.moonBody.lookAt(camPos);
+          this.moonBody.visible = DayCycle.sunDir.y < 0.22;
+        }
+
+        // Dynamic Directional Sun/Moon Shadow Orbit centered on Player!
+        const focus = Game.mode === 'menu' ? new THREE.Vector3(0, 2, -2) : Player.pos;
+        const lightDir = DayCycle.sunDir.y >= 0.02
+          ? DayCycle.sunDir.clone()
+          : DayCycle.sunDir.clone().negate();
+        lightDir.y = Math.max(0.28, lightDir.y);
+        lightDir.normalize();
+        this.sunLight.position.copy(focus).addScaledVector(lightDir, 62);
+        this.sunLight.target.position.copy(focus);
+        this.sunLight.color.lerp(targetSunCol, t);
+        this.sunLight.intensity += (targetSunInt - this.sunLight.intensity) * t;
+
+        // Hemisphere & Cloud tinting
+        const targetHemiSky = b.hemiSky.clone().lerp(new THREE.Color(0xffb485), sf * 0.5).lerp(new THREE.Color(0x283e6e), nf * 0.85);
+        const targetHemiGnd = b.hemiGnd.clone().lerp(new THREE.Color(0x111827), nf * 0.85);
+        this.hemiLight.color.lerp(targetHemiSky, t);
+        this.hemiLight.groundColor.lerp(targetHemiGnd, t);
+        this.hemiLight.intensity = 0.36 + df * 0.48;
+
+        if (this.cloudMat) {
+          const cloudTarget = new THREE.Color(0xffffff).lerp(new THREE.Color(0xffbfa0), sf * 0.78).lerp(new THREE.Color(0x334155), nf * 0.82);
+          this.cloudMat.color.lerp(cloudTarget, t);
+        }
+
+        // Dynamic Held Lantern / Crystal Light & Cozy Night Village Lights!
+        if (this.playerLight) {
+          const held = HOTBAR_KEYS[Game.hotbarIdx];
+          if (Game.mode === 'playing' && (held === 'glowstone' || held === 'crystal')) {
+            this.playerLight.position.set(Player.pos.x, Player.pos.y + Player.curEyeHeight - 0.1, Player.pos.z);
+            this.playerLight.color.setHex(held === 'glowstone' ? 0xffcf70 : 0x38bdf8);
+            this.playerLight.intensity = (held === 'glowstone' ? 0.55 : 0.45) + nf * 1.45;
+          } else {
+            this.playerLight.intensity = 0;
+          }
+        }
+        if (this.accentLights) {
+          const nowT = Game.clock ? Game.clock.elapsedTime : 0;
+          this.accentLights.forEach(a => {
+            const flk = a.flicker ? (0.88 + Math.sin(nowT * 13) * 0.14) : 1;
+            a.light.intensity = a.baseInt * (0.32 + nf * 1.25) * flk;
+          });
+        }
       },
 
       spawnBreakParticles(x, y, z, colorHex, count = 9) {
@@ -3338,8 +3673,12 @@
         if (this.materials.water) {
           this.materials.water.opacity = 0.72 + Math.sin(time * 2.5) * 0.06;
         }
+        if (this.waterTex) {
+          this.waterTex.offset.y = (time * 0.18) % 1;
+          this.waterTex.offset.x = Math.sin(time * 0.4) * 0.06;
+        }
         if (this.windmillWheel) {
-          this.windmillWheel.rotation.z -= dt * 0.55;
+          this.windmillWheel.rotation.x -= dt * 0.55;
         }
         if (this.sakuraPetals) {
           this.sakuraPetals.forEach(p => {
@@ -3382,17 +3721,32 @@
         }
         const skyMode = Game.currentRegion === 'THE SKY TEMPLE';
         const frostMode = Game.currentRegion === 'FROSTBOUND PEAK';
+        const nightAmt = skyMode ? 0.95 : DayCycle.nightFactor;
         if (this.starField) {
-          const targetOp = skyMode ? 0.92 : (frostMode ? 0.35 : 0.0);
+          const targetOp = Math.max(nightAmt * 0.95, frostMode ? 0.32 : 0.0);
           this.starField.material.opacity += (targetOp - this.starField.material.opacity) * Math.min(1, dt * 2);
           this.starField.rotation.y += dt * 0.012;
         }
         if (this.auroraBands) {
           this.auroraBands.forEach(ab => {
-            const targetOp = (skyMode || frostMode) ? (0.16 + Math.sin(time * 1.4 + ab.phase) * 0.06) : 0.0;
+            const showAurora = skyMode || frostMode || nightAmt > 0.55;
+            const targetOp = showAurora ? ((0.14 + Math.sin(time * 1.4 + ab.phase) * 0.06) * Math.max(0.5, nightAmt)) : 0.0;
             ab.mesh.material.opacity += (targetOp - ab.mesh.material.opacity) * Math.min(1, dt * 2);
             ab.mesh.position.y = ab.baseY + Math.sin(time * 0.7 + ab.phase) * 1.2;
           });
+        }
+        if (this.fireflies && this.fireflies.length) {
+          const ffOp = nightAmt > 0.25 ? Math.min(0.95, (nightAmt - 0.25) * 1.3) : 0.0;
+          this.fireflies[0].mesh.material.opacity = ffOp;
+          if (ffOp > 0.01) {
+            this.fireflies.forEach(f => {
+              f.mesh.position.set(
+                f.bx + Math.sin(time * 0.9 + f.phase) * 1.4,
+                f.by + Math.sin(time * 1.8 + f.phase * 1.3) * 0.55,
+                f.bz + Math.cos(time * 0.8 + f.phase) * 1.4
+              );
+            });
+          }
         }
       }
     };
@@ -3840,6 +4194,7 @@
           }
           if (e.code === 'KeyT') { e.preventDefault(); UI.openTravel(); }
           if (e.code === 'KeyV') { e.preventDefault(); this.toggleCameraMode(); }
+          if (e.code === 'KeyN') { e.preventDefault(); DayCycle.cyclePreset(); }
           if (e.code.startsWith('Digit')) {
             const n = parseInt(e.code.replace('Digit', ''), 10);
             if (n >= 1 && n <= HOTBAR_KEYS.length) Game.selectHotbar(n - 1);
@@ -4175,9 +4530,6 @@
         Compass.update();
         Interact.update();
         Interact.checkCrystals();
-
-        World.sunLight.position.set(this.pos.x + 28, this.pos.y + 48, this.pos.z + 20);
-        World.sunLight.target.position.set(this.pos.x, this.pos.y, this.pos.z);
 
         document.getElementById('hud-coords').textContent = `XYZ: ${Math.floor(this.pos.x)} / ${Math.floor(this.pos.y)} / ${Math.floor(this.pos.z)}`;
         const reg = World.getRegionName(this.pos.x, this.pos.y, this.pos.z);
@@ -6375,7 +6727,7 @@
         bar.innerHTML = HOTBAR_KEYS.map((k, idx) => `
           <div class="hotbar-slot ${Game.hotbarIdx === idx ? 'active' : ''}" onclick="Game.selectHotbar(${idx})" title="${BLOCK_DEFS[k].name} (${idx + 1})">
             <span class="slot-num">${idx + 1}</span>
-            <div class="block-swatch" style="background-image:url('${World.swatches[k] || ''}');background-color:${BLOCK_DEFS[k].color};"></div>
+            <div class="block-swatch" style="background-image:url('${World.swatches[k] || ''}');"></div>
             <span class="slot-qty">${Game.inventory[k] || 0}</span>
           </div>
         `).join('');
@@ -6395,7 +6747,7 @@
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;">
               ${HOTBAR_KEYS.map((k, i) => `
                 <button class="vbtn vbtn-sm ${Game.hotbarIdx === i ? 'vbtn-gold' : ''}" style="justify-content:flex-start;" onclick="Game.selectHotbar(${i});UI.openInventory()">
-                  <span class="block-swatch" style="width:20px;height:20px;background-image:url('${World.swatches[k] || ''}');background-color:${BLOCK_DEFS[k].color};"></span>
+                  <span class="block-swatch" style="width:24px;height:24px;background-image:url('${World.swatches[k] || ''}');"></span>
                   <span>${BLOCK_DEFS[k].name} (${Game.inventory[k] || 0})</span>
                 </button>
               `).join('')}
