@@ -622,7 +622,7 @@
 
     #pointer-hint {
       position: fixed;
-      bottom: 132px;
+      bottom: 158px;
       left: 50%;
       transform: translateX(-50%);
       padding: 5px 12px;
@@ -702,9 +702,169 @@
     .rm-badge.todo { background: #334155; color: #cbd5e1; }
     .next-callout { background: rgba(245, 158, 11, 0.14); border: 1.5px solid rgba(250, 204, 21, 0.45); border-left: 4px solid #facc15; padding: 10px 12px; margin-top: 12px; font-size: 13px; color: #fef9c3; }
 
+    /* Authentic Minecraft Purple Boss Health Bar */
+    #boss-bar-wrap {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(360px, 68vw);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      pointer-events: none;
+      z-index: 24;
+    }
+    #boss-bar-wrap.show { display: flex; }
+    .boss-bar-title {
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      color: #f5d0fe;
+      text-shadow: 2px 2px 0 #000;
+      letter-spacing: 0.6px;
+    }
+    .boss-bar-track {
+      width: 100%;
+      height: 11px;
+      background: #23112e;
+      border: 2px solid #000;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 4px 12px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    .boss-bar-track::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0, transparent 32.8%, rgba(0,0,0,0.7) 32.8%, rgba(0,0,0,0.7) 33.8%);
+      pointer-events: none;
+    }
+    .boss-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(180deg, #e879f9 0%, #a855f7 55%, #7e22ce 100%);
+      transition: width 0.35s ease;
+    }
+
+    /* Golden Heal Flash */
+    #heal-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(250,204,21,0) 45%, rgba(250,204,21,0.45) 100%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+    }
+    #heal-flash.show { opacity: 1; }
+
+    /* Survival Gadget Pills (Golden Apple, MLG Water Bucket, 3D Vector Tape Measure) */
+    .gadget-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+      pointer-events: auto;
+    }
+    .gadget-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      background: rgba(18, 20, 26, 0.84);
+      border: 2px solid #000;
+      box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.22), inset -1.5px -1.5px 0 rgba(0,0,0,0.5);
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-shadow: 1px 1px 0 #000;
+      cursor: pointer;
+    }
+    .gadget-pill:hover { background: rgba(55, 65, 92, 0.92); color: #ffff55; }
+    .gadget-pill.active { border-color: #38bdf8; background: rgba(14, 116, 144, 0.72); color: #ffff55; }
+    .gadget-pill.empty { opacity: 0.55; }
+
+    /* Live 3D Vector Tape Measure HUD Card */
+    #measure-card {
+      display: none;
+      max-width: 310px;
+      background: rgba(10, 18, 34, 0.88);
+      border: 2px solid #000;
+      box-shadow: inset 2px 2px 0 rgba(56, 189, 248, 0.35), 0 8px 20px rgba(0,0,0,0.55);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e0f2fe;
+      line-height: 1.5;
+      pointer-events: auto;
+    }
+    #measure-card.show { display: block; }
+
+    /* Authentic Minecraft Bottom-Left Translucent Chat & Slash Command Bar */
+    #mc-chat-wrap {
+      position: fixed;
+      left: 12px;
+      bottom: 124px;
+      width: min(370px, 72vw);
+      z-index: 28;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    #mc-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 148px;
+      overflow-y: auto;
+      transition: opacity 0.4s ease;
+    }
+    #mc-chat-log.faded { opacity: 0; }
+    #mc-chat-wrap.open #mc-chat-log { opacity: 1; pointer-events: auto; }
+    .chat-line {
+      background: rgba(0, 0, 0, 0.54);
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #f8fafc;
+      text-shadow: 1px 1px 0 #000;
+      line-height: 1.38;
+      border-left: 2px solid rgba(255,255,255,0.22);
+      word-break: break-word;
+    }
+    .chat-line.sys { color: #fde047; border-left-color: #fde047; }
+    .chat-line.math { color: #7dd3fc; border-left-color: #38bdf8; }
+    .chat-line.good { color: #86efac; border-left-color: #34d399; }
+    .chat-line.warn { color: #fda4af; border-left-color: #f43f5e; }
+    #mc-chat-input-wrap {
+      display: none;
+      pointer-events: auto;
+      gap: 4px;
+    }
+    #mc-chat-wrap.open #mc-chat-input-wrap { display: flex; }
+    #mc-chat-input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.84);
+      border: 2px solid #38bdf8;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 9px;
+      outline: none;
+    }
+    @media (max-width: 820px) {
+      #mc-chat-wrap { bottom: 230px; width: 64vw; }
+      .gadget-row { gap: 4px; }
+      .gadget-pill { padding: 2px 5px; font-size: 9.5px; }
+    }
+
     #interact-prompt {
       position: fixed;
-      bottom: 164px;
+      bottom: 192px;
       left: 50%;
       transform: translateX(-50%) scale(0.96);
       padding: 7px 14px;
@@ -1110,14 +1270,22 @@
   <!-- ==================== MINECRAFT IN-GAME HUD ==================== -->
   <div id="hud">
     <div id="damage-flash"></div>
+    <div id="heal-flash"></div>
     <div id="crosshair"></div>
     <div id="sneak-badge">⮟ JONGKOK • BRIDGING AMAN</div>
+    <div id="boss-bar-wrap">
+      <div class="boss-bar-title" id="boss-bar-title">⚔ THE DIMENSIONAL GUARDIAN (3/3 PERISAI)</div>
+      <div class="boss-bar-track"><div class="boss-bar-fill" id="boss-bar-fill"></div></div>
+    </div>
 
     <div class="hud-top-left">
       <div class="hud-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
           <div class="region-title" id="hud-region" style="margin-bottom:0;">GREENFIELD</div>
-          <div id="hud-clock" onclick="DayCycle.cyclePreset()" title="Klik atau tekan [N] untuk ubah waktu" style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;color:#fde68a;cursor:pointer;padding:1px 5px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);">☀ 08:30</div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div id="hud-fps" style="display:none;font-family:var(--font-mono);font-size:10px;font-weight:800;color:#86efac;padding:1px 5px;background:rgba(16,185,129,0.16);border:1px solid rgba(74,222,128,0.35);">60 FPS</div>
+            <div id="hud-clock" onclick="DayCycle.cyclePreset()" title="Klik atau tekan [N] untuk ubah waktu" style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;color:#fde68a;cursor:pointer;padding:1px 5px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);">☀ 08:30</div>
+          </div>
         </div>
         <div class="coord-line" id="hud-coords">XYZ: 0 / 2 / 0</div>
         <div class="biome-mood" id="hud-biome-desc">Desa Lembah Hijau • Cahaya Pagi Cerah</div>
@@ -1168,6 +1336,22 @@
         <button class="vbtn vbtn-sm" onclick="Player.toggleCameraMode()" title="Kamera 1st/3rd">◉ [V]</button>
         <button class="vbtn vbtn-sm" onclick="Game.pauseGame()" title="Pause">❚❚</button>
       </div>
+      <div id="measure-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong style="color:#fde047;">📏 PENGUKUR VEKTOR 3D [X]</strong>
+          <span style="cursor:pointer;color:#fda4af;" onclick="VectorTape.clear()">[Hapus ✕]</span>
+        </div>
+        <div id="measure-card-body">Arahkan ke blok &amp; tekan [X] untuk titik A!</div>
+      </div>
+    </div>
+
+    <!-- Minecraft Translucent Chat & Slash Command Bar ([/]) -->
+    <div id="mc-chat-wrap">
+      <div id="mc-chat-log" class="faded"></div>
+      <div id="mc-chat-input-wrap">
+        <input id="mc-chat-input" type="text" placeholder="Ketik perintah: /help, /vector 3 4 0, /gamemode creative, /heal..." />
+        <button class="vbtn vbtn-sm vbtn-cyan" onclick="Chat.submitInput()">Kirim</button>
+      </div>
     </div>
 
     <div id="interact-prompt" onclick="Interact.triggerCurrent()">
@@ -1175,11 +1359,17 @@
       <span id="interact-prompt-text">Berinteraksi</span>
     </div>
 
-    <div id="pointer-hint">Klik layar untuk Mouse Look • Ikuti <strong>Cahaya Emas</strong> ke misi aktif • [M] Peta Belajar • [F] Interaksi • [Shift] Bridging</div>
+    <div id="pointer-hint">Klik layar untuk Mouse Look • Ikuti <strong>Cahaya Emas</strong> • [M] Peta • [X] Ukur Vektor • [/] Perintah • [Shift] Bridging</div>
 
-    <!-- Real Minecraft Bottom Survival HUD (Item Name + Hearts/Stamina + Green XP Bar + 9-Slot Hotbar) -->
+    <!-- Real Minecraft Bottom Survival HUD (Item Name + Gadgets + Hearts/Stamina + Green XP Bar + 9-Slot Hotbar) -->
     <div class="hotbar-wrap">
       <div class="selected-block-label" id="hud-block-name">Rumput</div>
+      <div class="gadget-row">
+        <button class="gadget-pill" id="gad-apple" onclick="SurvivalGear.eatGoldenApple()" title="Makan Apel Emas (+8 HP & +8 Stamina) [H]">🍎 <span id="gad-apple-qty">3</span> [H]</button>
+        <button class="gadget-pill" id="gad-water" onclick="SurvivalGear.useWaterBucket()" title="Ember Air MLG (Pasang / Ambil Air) [R]">🪣 <span id="gad-water-lbl">Air</span> [R]</button>
+        <button class="gadget-pill" id="gad-tape" onclick="VectorTape.markPoint()" title="Pengukur Vektor 3D (Titik A → B) [X]">📏 Ukur [X]</button>
+        <button class="gadget-pill" id="gad-chat" onclick="Chat.open('/')" title="Buka Chat & Perintah Slash [/]">💬 [/]</button>
+      </div>
       <div class="mc-status-row">
         <div class="mc-icon-row" id="mc-hearts"></div>
         <div class="mc-icon-row" id="mc-hunger"></div>
@@ -1492,6 +1682,14 @@
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:700;">Kualitas Grafis (Performa FPS)</span>
+          <button id="set-quality-btn" class="vbtn vbtn-sm vbtn-emerald" onclick="Settings.cycleQuality()">SEIMBANG</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:700;">Tampilkan Penghitung FPS</span>
+          <button id="set-fps-btn" class="vbtn vbtn-sm" onclick="Settings.toggle('showFps')">MATI</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:13px;font-weight:700;">Bayangan Matahari Real-Time</span>
           <button id="set-shadow-btn" class="vbtn vbtn-sm vbtn-emerald" onclick="Settings.toggle('shadows')">AKTIF</button>
         </div>
@@ -1531,7 +1729,7 @@
     };
 
     const Settings = {
-      data: { sensitivity: 5, shadows: true, pixelated: false, ghostPreview: true, mobileMode: 'auto', bgmVol: 45, sfxVol: 70, muted: false, dayCycle: true },
+      data: { sensitivity: 5, quality: 'medium', showFps: false, shadows: true, pixelated: false, ghostPreview: true, mobileMode: 'auto', bgmVol: 45, sfxVol: 70, muted: false, dayCycle: true },
       load() {
         try {
           const s = JSON.parse(SafeStore.get(CFG_KEY) || 'null');
@@ -1542,6 +1740,15 @@
       save() { SafeStore.set(CFG_KEY, JSON.stringify(this.data)); },
       set(k, v) { this.data[k] = v; this.apply(); this.save(); },
       toggle(k) { this.data[k] = !this.data[k]; this.apply(); this.save(); },
+      cycleQuality() {
+        const ord = ['low', 'medium', 'high'];
+        this.data.quality = ord[(ord.indexOf(this.data.quality || 'medium') + 1) % ord.length];
+        this.data.shadows = this.data.quality !== 'low';
+        this.apply();
+        this.save();
+        const names = { low: 'CEPAT (Max FPS)', medium: 'SEIMBANG', high: 'TINGGI (HD)' };
+        UI.toast(`⚡ Kualitas Grafis: ${names[this.data.quality]}`);
+      },
       cycleMobile() {
         const ord = ['auto', 'on', 'off'];
         this.data.mobileMode = ord[(ord.indexOf(this.data.mobileMode) + 1) % ord.length];
@@ -1560,6 +1767,20 @@
           muteBtn.textContent = this.data.muted ? 'BISU (MUTE)' : 'AKTIF';
           muteBtn.className = 'vbtn vbtn-sm ' + (this.data.muted ? 'vbtn-rose' : 'vbtn-emerald');
         }
+        const qb = document.getElementById('set-quality-btn');
+        if (qb) {
+          const qMap = { low: ['CEPAT (MAX FPS)', 'vbtn-gold'], medium: ['SEIMBANG', 'vbtn-emerald'], high: ['TINGGI (HD)', 'vbtn-cyan'] };
+          const [lbl, cls] = qMap[this.data.quality || 'medium'] || qMap.medium;
+          qb.textContent = lbl;
+          qb.className = 'vbtn vbtn-sm ' + cls;
+        }
+        const fb = document.getElementById('set-fps-btn');
+        if (fb) {
+          fb.textContent = this.data.showFps ? 'AKTIF' : 'MATI';
+          fb.className = 'vbtn vbtn-sm ' + (this.data.showFps ? 'vbtn-emerald' : '');
+        }
+        const fpsBadge = document.getElementById('hud-fps');
+        if (fpsBadge) fpsBadge.style.display = this.data.showFps ? 'block' : 'none';
         const sb = document.getElementById('set-shadow-btn');
         if (sb) sb.textContent = this.data.shadows ? 'AKTIF' : 'MATI';
         const dcb = document.getElementById('set-daycycle-btn');
@@ -1762,6 +1983,30 @@
         this.noise(0.28, 380, 0.45);
         this.tone(240, 0.18, 'sawtooth', 0.28, 120, 0);
         this.tone(150, 0.34, 'sawtooth', 0.26, 55, 0.14);
+      },
+      playPickup() {
+        this.tone(620 + Math.random() * 140, 0.055, 'sine', 0.22, 1180);
+      },
+      playEat() {
+        this.noise(0.08, 1400, 0.22);
+        this.tone(523.25, 0.12, 'sine', 0.25, 784, 0.05);
+        this.tone(783.99, 0.18, 'triangle', 0.26, 1046.5, 0.14);
+      },
+      playSplash() {
+        this.noise(0.18, 950, 0.34);
+        this.tone(310, 0.12, 'sine', 0.2, 160);
+      },
+      playChest() {
+        this.tone(190, 0.12, 'triangle', 0.24, 290, 0);
+        this.tone(659.25, 0.14, 'sine', 0.28, 987.77, 0.1);
+        this.tone(987.77, 0.22, 'triangle', 0.26, 1318.5, 0.2);
+      },
+      playOrb() {
+        this.tone(420, 0.18, 'sawtooth', 0.18, 180);
+      },
+      playFirework() {
+        this.noise(0.22, 1800, 0.36);
+        this.tone(880, 0.16, 'sine', 0.24, 1560, 0.02);
       }
     };
 
@@ -2105,6 +2350,10 @@
         const f = this.formatClock();
         UI.toast(`Waktu diubah ke ${f.icon} ${f.hhmm} (${f.phase})`);
         this.updateClockUI(true);
+        if (World.renderer && World.scene && World.camera) {
+          World.updateAtmosphere(1, Game.mode === 'menu' ? 'GREENFIELD' : Game.currentRegion);
+          World.renderer.render(World.scene, World.camera);
+        }
       },
 
       cyclePreset() {
@@ -2190,6 +2439,22 @@
           this.blocks.set(k, type);
           if (markDirty) this.dirtyTypes.add(type);
         }
+        if (markDirty) {
+          // Mark adjacent neighbor types dirty so newly exposed/hidden interior faces update cleanly
+          const nb = [
+            this.blocks.get(`${x+1},${y},${z}`), this.blocks.get(`${x-1},${y},${z}`),
+            this.blocks.get(`${x},${y+1},${z}`), this.blocks.get(`${x},${y-1},${z}`),
+            this.blocks.get(`${x},${y},${z+1}`), this.blocks.get(`${x},${y},${z-1}`)
+          ];
+          for (let i = 0; i < 6; i++) if (nb[i]) this.dirtyTypes.add(nb[i]);
+        }
+      },
+
+      isOpaque(x, y, z) {
+        const t = this.blocks.get(`${x},${y},${z}`);
+        if (!t) return false;
+        const d = BLOCK_DEFS[t];
+        return !!(d && d.solid && !d.transparent);
       },
 
       getBlock(x, y, z) {
@@ -2278,16 +2543,16 @@
         this.sunLight = new THREE.DirectionalLight(0xfff5d8, 1.2);
         this.sunLight.position.set(36, 58, 26);
         this.sunLight.castShadow = true;
-        this.sunLight.shadow.mapSize.set(2048, 2048);
+        this.sunLight.shadow.mapSize.set(1024, 1024);
         this.sunLight.shadow.camera.near = 5;
-        this.sunLight.shadow.camera.far = 165;
-        const d = 58;
+        this.sunLight.shadow.camera.far = 135;
+        const d = 42;
         this.sunLight.shadow.camera.left = -d;
         this.sunLight.shadow.camera.right = d;
         this.sunLight.shadow.camera.top = d;
         this.sunLight.shadow.camera.bottom = -d;
-        this.sunLight.shadow.bias = -0.0005;
-        this.sunLight.shadow.normalBias = 0.02;
+        this.sunLight.shadow.bias = -0.0006;
+        this.sunLight.shadow.normalBias = 0.025;
         this.scene.add(this.sunLight);
         this.scene.add(this.sunLight.target);
 
@@ -2308,19 +2573,45 @@
         this.playerLight = new THREE.PointLight(0xffcf70, 0, 16, 1.6);
         this.scene.add(this.playerLight);
 
-        // Regional Atmospheric Warm/Mystical Night Lights
-        this.accentLights = [];
-        const addAccent = (pos, col, baseInt, dist, flicker = false) => {
-          const l = new THREE.PointLight(col, baseInt, dist, 1.6);
-          l.position.set(pos[0], pos[1], pos[2]);
-          this.scene.add(l);
-          this.accentLights.push({ light: l, baseInt, flicker });
-        };
-        addAccent([0.5, 4.2, -1.5],  0xffe099, 1.35, 22);       // Greenfield Central Fountain Plaza
-        addAccent([9.5, 4.0, -7.5],  0xffc970, 1.15, 18);       // Greenfield Guild Hall Porch
-        addAccent([43.5, 5.5, -1.5], 0x38bdf8, 1.35, 24);       // Crystal Canyon Sanctuary Glow
-        addAccent([-1.5, 2.8, -23.5],0xff8c38, 1.65, 20, true); // Frostbound Campfire (flickers!)
-        addAccent([0.5, 16.5, 42.0], 0xc084fc, 1.45, 28);       // Sky Temple Sanctuary
+        // Single Pooled Nearest-Region Dynamic PointLight (replaces 5 separate PointLights = 3x lighter shader!)
+        this.regionLight = new THREE.PointLight(0xffe099, 0.8, 26, 1.5);
+        this.scene.add(this.regionLight);
+        this.accentSpots = [
+          { pos: [0.5, 4.2, -1.5],   col: 0xffe099, baseInt: 1.35, dist: 24, flicker: false }, // Greenfield Plaza
+          { pos: [9.5, 4.0, -7.5],   col: 0xffc970, baseInt: 1.15, dist: 20, flicker: false }, // Guild Hall Porch
+          { pos: [43.5, 5.5, -1.5],  col: 0x38bdf8, baseInt: 1.35, dist: 26, flicker: false }, // Crystal Canyon
+          { pos: [-1.5, 2.8, -23.5], col: 0xff8c38, baseInt: 1.65, dist: 22, flicker: true  }, // Frostbound Campfire
+          { pos: [0.5, 16.5, 42.0],  col: 0xc084fc, baseInt: 1.45, dist: 28, flicker: false }  // Sky Temple
+        ];
+
+        // Reusable Scratch Objects (Zero Per-Frame GC Allocations!)
+        this._dummy = new THREE.Object3D();
+        this._cZen = new THREE.Color();
+        this._cHor = new THREE.Color();
+        this._cSun = new THREE.Color();
+        this._cHSky = new THREE.Color();
+        this._cHGnd = new THREE.Color();
+        this._cCloud = new THREE.Color();
+        this._cNightZen = new THREE.Color(0x060b1c);
+        this._cNightHor = new THREE.Color(0x131f3d);
+        this._cSunsetZen = new THREE.Color(0x3a2a6a);
+        this._cSunsetHor = new THREE.Color(0xff844b);
+        this._cSunWarm = new THREE.Color(0xff9248);
+        this._cSunNight = new THREE.Color(0x93c5fd);
+        this._cGlowWarm = new THREE.Color(0xffa45b);
+        this._cGlowDay = new THREE.Color(0xfff0b3);
+        this._cHemiSunset = new THREE.Color(0xffb485);
+        this._cHemiNight = new THREE.Color(0x283e6e);
+        this._cGndNight = new THREE.Color(0x111827);
+        this._cWhite = new THREE.Color(0xffffff);
+        this._cCloudSun = new THREE.Color(0xffbfa0);
+        this._cCloudNight = new THREE.Color(0x334155);
+        this._vMenuFocus = new THREE.Vector3(0, 2, -2);
+        this._vLightDir = new THREE.Vector3();
+        this._particleGeo = new THREE.BoxGeometry(0.19, 0.19, 0.19);
+        this._particleMats = {};
+        this._lastSunFocus = new THREE.Vector3(999, 999, 999);
+        this._lastSunDir = new THREE.Vector3(999, 999, 999);
 
         this.boxGeo = new THREE.BoxGeometry(1, 1, 1);
         this.buildMaterials();
@@ -2337,6 +2628,11 @@
         this.createRegionLandmarksAndNPCs();
         Viewmodel.init();
         Builder.init();
+        Drops.init();
+        BossFight.init();
+        VectorTape.init();
+        Chests.init();
+        Chat.init();
 
         this.applyRenderSettings();
         window.addEventListener('resize', () => this.onResize());
@@ -2346,7 +2642,15 @@
       buildMaterials() {
         const glossy = { water: [0.12, 0.15], ice: [0.16, 0.12], crystal: [0.18, 0.28], goldblock: [0.22, 0.72], glowstone: [0.25, 0.1], bridge: [0.22, 0.35], obsidian: [0.28, 0.4] };
         const mk = (tex, def, key) => {
-          const [rough, metal] = glossy[key] || [0.88, 0.03];
+          // Use fast MeshLambertMaterial for matte voxel terrain, PBR MeshStandardMaterial only for glossy/emissive gems!
+          if (!glossy[key]) {
+            return new THREE.MeshLambertMaterial({
+              map: tex,
+              transparent: !!def.transparent,
+              opacity: def.opacity ?? 1
+            });
+          }
+          const [rough, metal] = glossy[key];
           return new THREE.MeshStandardMaterial({
             map: tex,
             roughness: rough,
@@ -2400,12 +2704,18 @@
 
       applyRenderSettings() {
         if (!this.renderer) return;
-        const scale = Settings.data.pixelated ? 0.62 : Math.min(window.devicePixelRatio || 1, 1.75);
+        const dpr = window.devicePixelRatio || 1;
+        let scale;
+        if (Settings.data.pixelated) scale = 0.62;
+        else if (Settings.data.quality === 'low') scale = 0.8;
+        else if (Settings.data.quality === 'high') scale = Math.min(dpr, 1.5);
+        else scale = Math.min(dpr, 1.0); // Balanced default: crisp native 1x without 2.25x-4x HiDPI GPU tax!
         this.renderer.setPixelRatio(scale);
         this.renderer.setSize(window.innerWidth, window.innerHeight, false);
         this.renderer.shadowMap.enabled = Settings.data.shadows;
         if (this.sunLight) this.sunLight.castShadow = Settings.data.shadows;
         document.body.classList.toggle('retro-pixel', !!Settings.data.pixelated);
+        if (this.scene && this.camera) this.renderer.render(this.scene, this.camera);
       },
 
       onResize() {
@@ -2944,6 +3254,8 @@
       rebuildAllMeshes() {
         Object.keys(BLOCK_DEFS).forEach(t => this.dirtyTypes.add(t));
         this.rebuildDirtyMeshes();
+        if (typeof Chests !== 'undefined') Chests.syncState();
+        if (typeof BossFight !== 'undefined') BossFight.syncBar();
       },
 
       rebuildDirtyMeshes() {
@@ -2951,12 +3263,23 @@
         const byType = {};
         this.dirtyTypes.forEach(t => { byType[t] = []; });
         for (const [k, t] of this.blocks.entries()) {
-          if (byType[t]) {
-            const p = k.split(',');
-            byType[t].push([+p[0], +p[1], +p[2]]);
+          if (!byType[t]) continue;
+          const p = k.split(',');
+          const x = +p[0], y = +p[1], z = +p[2];
+          // Hidden-Block Occlusion Culling: skip blocks completely enclosed by 6 opaque solid neighbors!
+          if (
+            BLOCK_DEFS[t].solid && !BLOCK_DEFS[t].transparent &&
+            this.isOpaque(x + 1, y, z) && this.isOpaque(x - 1, y, z) &&
+            this.isOpaque(x, y + 1, z) && this.isOpaque(x, y - 1, z) &&
+            this.isOpaque(x, y, z + 1) && this.isOpaque(x, y, z - 1)
+          ) {
+            continue;
           }
+          byType[t].push([x, y, z]);
         }
-        const dummy = new THREE.Object3D();
+        const dummy = this._dummy || new THREE.Object3D();
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 1, 1);
         this.dirtyTypes.forEach(type => {
           if (this.instancedMeshes[type]) {
             this.scene.remove(this.instancedMeshes[type]);
@@ -2966,13 +3289,15 @@
           const coords = byType[type];
           if (!coords || !coords.length) return;
           const mesh = new THREE.InstancedMesh(this.boxGeo, this.materials[type], coords.length);
-          mesh.castShadow = BLOCK_DEFS[type].solid;
+          mesh.castShadow = BLOCK_DEFS[type].solid && !BLOCK_DEFS[type].transparent;
           mesh.receiveShadow = true;
-          coords.forEach(([x, y, z], i) => {
-            dummy.position.set(x + 0.5, y + 0.5, z + 0.5);
+          mesh.frustumCulled = false;
+          for (let i = 0; i < coords.length; i++) {
+            const c = coords[i];
+            dummy.position.set(c[0] + 0.5, c[1] + 0.5, c[2] + 0.5);
             dummy.updateMatrix();
             mesh.setMatrixAt(i, dummy.matrix);
-          });
+          }
           mesh.instanceMatrix.needsUpdate = true;
           this.scene.add(mesh);
           this.instancedMeshes[type] = mesh;
@@ -3021,18 +3346,38 @@
       },
 
       createClouds() {
-        this.cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, metalness: 0.0, transparent: true, opacity: 0.9 });
+        // Batched into a SINGLE InstancedMesh (40 boxes -> 1 draw call!)
+        this.cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+        this.cloudData = [];
         for (let i = 0; i < 20; i++) {
-          const grp = new THREE.Group();
           const w = 5 + (i % 4) * 2.5, d = 4 + (i % 3) * 2;
-          grp.add(new THREE.Mesh(new THREE.BoxGeometry(w, 1.3, d), this.cloudMat));
-          const top = new THREE.Mesh(new THREE.BoxGeometry(w * 0.6, 1.1, d * 0.6), this.cloudMat);
-          top.position.y = 1.0;
-          grp.add(top);
-          grp.position.set(-45 + (i * 13) % 115, 34 + (i % 4) * 2.5, -48 + (i * 17) % 110);
-          this.scene.add(grp);
-          this.clouds.push(grp);
+          const x = -45 + (i * 13) % 115, y = 34 + (i % 4) * 2.5, z = -48 + (i * 17) % 110;
+          this.cloudData.push({ x, y, z, w, d });
         }
+        this.cloudMesh = new THREE.InstancedMesh(this.boxGeo, this.cloudMat, this.cloudData.length * 2);
+        this.cloudMesh.frustumCulled = false;
+        this.scene.add(this.cloudMesh);
+        this.updateCloudsMesh(0);
+      },
+
+      updateCloudsMesh(dt) {
+        if (!this.cloudMesh || !this.cloudData) return;
+        const dmy = this._dummy;
+        dmy.rotation.set(0, 0, 0);
+        for (let i = 0; i < this.cloudData.length; i++) {
+          const c = this.cloudData[i];
+          c.x += dt * 0.55;
+          if (c.x > 75) c.x = -50;
+          dmy.position.set(c.x, c.y, c.z);
+          dmy.scale.set(c.w, 1.3, c.d);
+          dmy.updateMatrix();
+          this.cloudMesh.setMatrixAt(i * 2, dmy.matrix);
+          dmy.position.set(c.x, c.y + 1.0, c.z);
+          dmy.scale.set(c.w * 0.6, 1.1, c.d * 0.6);
+          dmy.updateMatrix();
+          this.cloudMesh.setMatrixAt(i * 2 + 1, dmy.matrix);
+        }
+        this.cloudMesh.instanceMatrix.needsUpdate = true;
       },
 
       createEnvironmentDetails() {
@@ -3044,13 +3389,10 @@
         this.windmillWheel = null;
         this.starField = null;
 
-        // 1. 100+ Colorful 3D Voxel Flowers, Grass Tufts & River Lily Pads in Greenfield
-        const stemGeo = new THREE.BoxGeometry(0.09, 0.34, 0.09);
-        const petalGeo = new THREE.BoxGeometry(0.24, 0.2, 0.24);
-        const tuftGeo = new THREE.BoxGeometry(0.16, 0.32, 0.16);
-        const stemMat = new THREE.MeshLambertMaterial({ color: 0x22c55e });
-        const tuftMat = new THREE.MeshLambertMaterial({ color: 0x4ade80 });
-        const fMats = [0xf43f5e, 0xfde047, 0xc084fc, 0x38bdf8, 0xfb923c, 0xf9a8d4].map(c => new THREE.MeshLambertMaterial({ color: c }));
+        // 1. 100+ Colorful 3D Voxel Flowers, Grass Tufts & River Lily Pads (BATCHED into 5 InstancedMeshes instead of 185+ draw calls!)
+        const dmy = this._dummy;
+        const flowerSpots = [], tuftSpots = [], lilySpots = [], reedSpots = [];
+        const fColors = [0xf43f5e, 0xfde047, 0xc084fc, 0x38bdf8, 0xfb923c, 0xf9a8d4].map(c => new THREE.Color(c));
 
         for (let i = 0; i < 110; i++) {
           const rx = -17 + Math.floor(((Math.sin(i * 17.3) * 0.5 + 0.5) * 33));
@@ -3059,42 +3401,68 @@
           if (this.getBlock(rx, 0, rz) !== 'grass' || this.getBlock(rx, 1, rz)) continue;
           const ox = rx + 0.2 + (i % 5) * 0.14;
           const oz = rz + 0.2 + ((i * 3) % 5) * 0.14;
-          if (i % 2 === 0) {
-            const g = new THREE.Group();
-            const st = new THREE.Mesh(stemGeo, stemMat); st.position.y = 0.17;
-            const pt = new THREE.Mesh(petalGeo, fMats[i % fMats.length]); pt.position.y = 0.36;
-            g.add(st, pt); g.position.set(ox, 1, oz);
-            this.scene.add(g);
-          } else {
-            const t = new THREE.Mesh(tuftGeo, tuftMat);
-            t.position.set(ox, 1.15, oz);
-            this.scene.add(t);
-          }
+          if (i % 2 === 0) flowerSpots.push([ox, oz, fColors[i % fColors.length]]);
+          else tuftSpots.push([ox, oz]);
         }
-        // River Lily Pads & Reeds along Greenfield River
-        const lilyGeo = new THREE.BoxGeometry(0.56, 0.05, 0.56);
-        const lilyMat = new THREE.MeshLambertMaterial({ color: 0x16a34a });
-        const reedGeo = new THREE.BoxGeometry(0.11, 1.1, 0.11);
-        const reedMat = new THREE.MeshLambertMaterial({ color: 0x65a30d });
+        if (flowerSpots.length) {
+          const stemIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.34, 0.09), new THREE.MeshLambertMaterial({ color: 0x22c55e }), flowerSpots.length);
+          const petalIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.2, 0.24), new THREE.MeshLambertMaterial({ color: 0xffffff }), flowerSpots.length);
+          stemIM.frustumCulled = false; petalIM.frustumCulled = false;
+          dmy.rotation.set(0, 0, 0); dmy.scale.set(1, 1, 1);
+          flowerSpots.forEach(([ox, oz, col], idx) => {
+            dmy.position.set(ox, 1.17, oz); dmy.updateMatrix(); stemIM.setMatrixAt(idx, dmy.matrix);
+            dmy.position.set(ox, 1.36, oz); dmy.updateMatrix(); petalIM.setMatrixAt(idx, dmy.matrix);
+            petalIM.setColorAt(idx, col);
+          });
+          stemIM.instanceMatrix.needsUpdate = true;
+          petalIM.instanceMatrix.needsUpdate = true;
+          if (petalIM.instanceColor) petalIM.instanceColor.needsUpdate = true;
+          this.scene.add(stemIM, petalIM);
+        }
+        if (tuftSpots.length) {
+          const tuftIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.32, 0.16), new THREE.MeshLambertMaterial({ color: 0x4ade80 }), tuftSpots.length);
+          tuftIM.frustumCulled = false;
+          dmy.rotation.set(0, 0, 0); dmy.scale.set(1, 1, 1);
+          tuftSpots.forEach(([ox, oz], idx) => {
+            dmy.position.set(ox, 1.15, oz); dmy.updateMatrix(); tuftIM.setMatrixAt(idx, dmy.matrix);
+          });
+          tuftIM.instanceMatrix.needsUpdate = true;
+          this.scene.add(tuftIM);
+        }
         for (let z = -14; z <= 14; z += 3) {
           if (Math.abs(z) <= 2) continue;
           const rc = -8 + Math.round(Math.sin(z * 0.25));
-          const pad = new THREE.Mesh(lilyGeo, lilyMat);
-          pad.position.set(rc + 0.5 + (z % 2) * 0.4, 1.01, z + 0.5);
-          pad.rotation.y = z * 0.7;
-          this.scene.add(pad);
+          lilySpots.push([rc + 0.5 + (z % 2) * 0.4, z + 0.5, z * 0.7]);
           if (this.getBlock(rc + 2, 0, z) === 'grass' && !this.getBlock(rc + 2, 1, z)) {
-            const rd = new THREE.Mesh(reedGeo, reedMat);
-            rd.position.set(rc + 2.2, 1.5, z + 0.4);
-            this.scene.add(rd);
+            reedSpots.push([rc + 2.2, z + 0.4]);
           }
+        }
+        if (lilySpots.length) {
+          const lilyIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.56, 0.05, 0.56), new THREE.MeshLambertMaterial({ color: 0x16a34a }), lilySpots.length);
+          lilyIM.frustumCulled = false;
+          dmy.scale.set(1, 1, 1);
+          lilySpots.forEach(([x, z, rot], idx) => {
+            dmy.position.set(x, 1.01, z); dmy.rotation.set(0, rot, 0); dmy.updateMatrix(); lilyIM.setMatrixAt(idx, dmy.matrix);
+          });
+          lilyIM.instanceMatrix.needsUpdate = true;
+          this.scene.add(lilyIM);
+        }
+        if (reedSpots.length) {
+          const reedIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 1.1, 0.11), new THREE.MeshLambertMaterial({ color: 0x65a30d }), reedSpots.length);
+          reedIM.frustumCulled = false;
+          dmy.rotation.set(0, 0, 0); dmy.scale.set(1, 1, 1);
+          reedSpots.forEach(([x, z], idx) => {
+            dmy.position.set(x, 1.5, z); dmy.updateMatrix(); reedIM.setMatrixAt(idx, dmy.matrix);
+          });
+          reedIM.instanceMatrix.needsUpdate = true;
+          this.scene.add(reedIM);
         }
 
         // 2. Animated Rotating 3D Windmill Sails on East (+X) Face of Greenfield Windmill (facing Village Plaza!)
-        const armMat = new THREE.MeshStandardMaterial({ color: 0x784b27, roughness: 0.88 });
-        const hubMat = new THREE.MeshStandardMaterial({ color: 0x4a2e19, roughness: 0.85 });
-        const capMat = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.55, metalness: 0.35 });
-        const sailMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.92 });
+        const armMat = new THREE.MeshLambertMaterial({ color: 0x784b27 });
+        const hubMat = new THREE.MeshLambertMaterial({ color: 0x4a2e19 });
+        const capMat = new THREE.MeshLambertMaterial({ color: 0xd9a441 });
+        const sailMat = new THREE.MeshLambertMaterial({ color: 0xfef3c7 });
         // Static wall collar & axle shaft extending East from the log housing (x = -11.0) to the hub (x = -10.42)
         const wallMount = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.08, 1.08), armMat);
         wallMount.position.set(-10.96, 8.5, -10.5);
@@ -3135,27 +3503,28 @@
         this.scene.add(wheel);
         this.windmillWheel = wheel;
 
-        // 3. Drifting Cherry Blossom (Sakura) Petals around the Giant Sakura Tree [9, 1, 7]
-        const sakGeo = new THREE.BoxGeometry(0.14, 0.04, 0.14);
-        const sakMat = new THREE.MeshBasicMaterial({ color: 0xfbcfe8 });
+        // 3. Drifting Cherry Blossom (Sakura) Petals — 1 InstancedMesh (26 -> 1 draw call!)
+        this.sakuraMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.04, 0.14), new THREE.MeshBasicMaterial({ color: 0xfbcfe8 }), 26);
+        this.sakuraMesh.frustumCulled = false;
+        this.scene.add(this.sakuraMesh);
         for (let i = 0; i < 26; i++) {
-          const m = new THREE.Mesh(sakGeo, sakMat);
-          m.position.set(6.5 + Math.random() * 6, 1.5 + Math.random() * 6.5, 4.5 + Math.random() * 6);
-          this.scene.add(m);
-          this.sakuraPetals.push({ mesh: m, bx: m.position.x, bz: m.position.z, speed: 0.7 + Math.random() * 0.6, phase: Math.random() * 6.28 });
+          this.sakuraPetals.push({
+            bx: 6.5 + Math.random() * 6,
+            y: 1.5 + Math.random() * 6.5,
+            bz: 4.5 + Math.random() * 6,
+            speed: 0.7 + Math.random() * 0.6,
+            phase: Math.random() * 6.28
+          });
         }
 
-        // 4. Rising Voxel Chimney Smoke (Riverside Bakery & Frostbound Cabin)
-        const smokeGeo = new THREE.BoxGeometry(0.36, 0.36, 0.36);
-        const smokeMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.55 });
+        // 4. Rising Voxel Chimney Smoke — 1 InstancedMesh (12 -> 1 draw call!)
         const chimneys = [[-13.5, 9.2, 4.5], [-9.5, 8.2, -19.5]];
         chimneys.forEach(([cx, cy, cz]) => {
-          for (let i = 0; i < 6; i++) {
-            const m = new THREE.Mesh(smokeGeo, smokeMat);
-            this.scene.add(m);
-            this.smokePuffs.push({ mesh: m, cx, cy, cz, phase: i / 6 });
-          }
+          for (let i = 0; i < 6; i++) this.smokePuffs.push({ cx, cy, cz, phase: i / 6 });
         });
+        this.smokeMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.36, 0.36), new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.55 }), this.smokePuffs.length);
+        this.smokeMesh.frustumCulled = false;
+        this.scene.add(this.smokeMesh);
 
         // 5. Flickering 3D Campfire Flames at Rendra's Camp [-1.5, 2.0, -23.5]
         [0xf97316, 0xfacc15, 0xef4444].forEach((col, i) => {
@@ -3182,24 +3551,25 @@
           this.butterflies.push({ grp: b, wl, wr, bx, by, bz, phase: i * 1.1 });
         });
 
-        // 7. Fountain Sparkle Water Drops at Greenfield Plaza (0.5, 3.6, -1.5)
-        const dropGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
-        const dropMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc });
+        // 7. Fountain Sparkle Water Drops — 1 InstancedMesh (12 -> 1 draw call!)
+        this.fountainMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }), 12);
+        this.fountainMesh.frustumCulled = false;
+        this.scene.add(this.fountainMesh);
         for (let i = 0; i < 12; i++) {
-          const m = new THREE.Mesh(dropGeo, dropMat);
-          this.scene.add(m);
-          this.fountainDrops.push({ mesh: m, angle: (i / 12) * Math.PI * 2, phase: (i % 4) * 0.25 });
+          this.fountainDrops.push({ angle: (i / 12) * Math.PI * 2, phase: (i % 4) * 0.25 });
         }
 
-        // 8. Snowfall Particles in Frostbound Peak (z: -52..-18)
-        const snowGeo = new THREE.BoxGeometry(0.13, 0.13, 0.13);
-        const snowMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        // 8. Snowfall Particles in Frostbound Peak — 1 InstancedMesh (75 -> 1 draw call!)
+        this.snowMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.13, 0.13, 0.13), new THREE.MeshBasicMaterial({ color: 0xffffff }), 75);
+        this.snowMesh.frustumCulled = false;
+        this.scene.add(this.snowMesh);
         for (let i = 0; i < 75; i++) {
-          const s = new THREE.Mesh(snowGeo, snowMat);
-          const x = -16 + Math.random() * 32, y = 2 + Math.random() * 19, z = -53 + Math.random() * 35;
-          s.position.set(x, y, z);
-          this.scene.add(s);
-          this.snowflakes.push({ mesh: s, speed: 1.8 + Math.random() * 1.6 });
+          this.snowflakes.push({
+            x: -16 + Math.random() * 32,
+            y: 2 + Math.random() * 19,
+            z: -53 + Math.random() * 35,
+            speed: 1.8 + Math.random() * 1.6
+          });
         }
 
         // 9. Living Voxel Wildlife Across All 4 Biomes!
@@ -3296,16 +3666,20 @@
           this.auroraBands.push({ mesh: band, baseY: band.position.y, phase: i * 1.8 });
         });
 
-        // 11. Glowing Night Fireflies drifting across Greenfield Meadows & River!
+        // 11. Glowing Night Fireflies — 1 InstancedMesh (24 -> 1 draw call!)
         this.fireflies = [];
-        const ffGeo = new THREE.BoxGeometry(0.11, 0.11, 0.11);
-        const ffMat = new THREE.MeshBasicMaterial({ color: 0xd9f99d, transparent: true, opacity: 0.0 });
+        this.fireflyMat = new THREE.MeshBasicMaterial({ color: 0xd9f99d, transparent: true, opacity: 0.0 });
+        this.fireflyMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.11, 0.11), this.fireflyMat, 24);
+        this.fireflyMesh.frustumCulled = false;
+        this.fireflyMesh.visible = false;
+        this.scene.add(this.fireflyMesh);
         for (let i = 0; i < 24; i++) {
-          const f = new THREE.Mesh(ffGeo, ffMat);
-          const bx = -14 + Math.random() * 28, by = 1.4 + Math.random() * 2.6, bz = -13 + Math.random() * 25;
-          f.position.set(bx, by, bz);
-          this.scene.add(f);
-          this.fireflies.push({ mesh: f, bx, by, bz, phase: Math.random() * 6.28 });
+          this.fireflies.push({
+            bx: -14 + Math.random() * 28,
+            by: 1.4 + Math.random() * 2.6,
+            bz: -13 + Math.random() * 25,
+            phase: Math.random() * 6.28
+          });
         }
       },
 
@@ -3611,6 +3985,8 @@
           this.setBlock(x, y, z, diffs[k], true);
         });
         this.rebuildDirtyMeshes();
+        if (typeof Chests !== 'undefined') Chests.syncState();
+        if (typeof BossFight !== 'undefined') BossFight.syncBar();
       },
 
       getRegionName(x, y, z) {
@@ -3631,19 +4007,14 @@
         const sf = isSky ? 0.22 : DayCycle.sunsetFactor;
         const nf = isSky ? 0.78 : DayCycle.nightFactor;
 
-        // Compute dynamic Zenith, Horizon, Sun/Moon Light & Cloud colors
-        const nightZenith = new THREE.Color(0x060b1c);
-        const nightHoriz  = new THREE.Color(0x131f3d);
-        const sunsetZen   = new THREE.Color(0x3a2a6a);
-        const sunsetHoriz = new THREE.Color(0xff844b);
-
-        const targetZenith = b.sky.clone().multiplyScalar(0.75).lerp(sunsetZen, sf * 0.72).lerp(nightZenith, nf * 0.92);
-        const targetHoriz  = b.fog.clone().lerp(sunsetHoriz, sf * 0.85).lerp(nightHoriz, nf * 0.90);
-        const targetSunCol = b.sun.clone().lerp(new THREE.Color(0xff9248), sf * 0.85).lerp(new THREE.Color(0x93c5fd), nf * 0.92);
+        // Zero-GC Color Computation using Pre-Allocated Scratch Colors
+        this._cZen.copy(b.sky).multiplyScalar(0.75).lerp(this._cSunsetZen, sf * 0.72).lerp(this._cNightZen, nf * 0.92);
+        this._cHor.copy(b.fog).lerp(this._cSunsetHor, sf * 0.85).lerp(this._cNightHor, nf * 0.90);
+        this._cSun.copy(b.sun).lerp(this._cSunWarm, sf * 0.85).lerp(this._cSunNight, nf * 0.92);
         const targetSunInt = isSky ? 0.92 : (b.sunInt * (0.28 + df * 0.92));
 
-        this.curSky.lerp(targetZenith, t);
-        this.curFog.lerp(targetHoriz, t);
+        this.curSky.lerp(this._cZen, t);
+        this.curFog.lerp(this._cHor, t);
         this.renderer.setClearColor(this.curFog);
         this.scene.fog.color.copy(this.curFog);
 
@@ -3652,7 +4023,7 @@
           this.skyUniforms.uHorizon.value.copy(this.curFog);
           this.skyUniforms.uBottom.value.copy(this.curFog).multiplyScalar(0.45);
           this.skyUniforms.uSunDir.value.copy(DayCycle.sunDir);
-          this.skyUniforms.uSunGlow.value.copy(sf > 0.25 ? new THREE.Color(0xffa45b) : new THREE.Color(0xfff0b3));
+          this.skyUniforms.uSunGlow.value.copy(sf > 0.25 ? this._cGlowWarm : this._cGlowDay);
           this.skyUniforms.uNightFactor.value = nf;
         }
 
@@ -3660,41 +4031,51 @@
         const camPos = this.camera.position;
         if (this.skyDome) this.skyDome.position.copy(camPos);
         if (this.sunBody) {
-          this.sunBody.position.copy(camPos).addScaledVector(DayCycle.sunDir, 138);
-          this.sunBody.lookAt(camPos);
           this.sunBody.visible = DayCycle.sunDir.y > -0.18;
+          if (this.sunBody.visible) {
+            this.sunBody.position.copy(camPos).addScaledVector(DayCycle.sunDir, 138);
+            this.sunBody.lookAt(camPos);
+          }
         }
         if (this.moonBody) {
-          this.moonBody.position.copy(camPos).addScaledVector(DayCycle.sunDir, -138);
-          this.moonBody.lookAt(camPos);
           this.moonBody.visible = DayCycle.sunDir.y < 0.22;
+          if (this.moonBody.visible) {
+            this.moonBody.position.copy(camPos).addScaledVector(DayCycle.sunDir, -138);
+            this.moonBody.lookAt(camPos);
+          }
         }
 
-        // Dynamic Directional Sun/Moon Shadow Orbit centered on Player!
-        const focus = Game.mode === 'menu' ? new THREE.Vector3(0, 2, -2) : Player.pos;
-        const lightDir = DayCycle.sunDir.y >= 0.02
-          ? DayCycle.sunDir.clone()
-          : DayCycle.sunDir.clone().negate();
-        lightDir.y = Math.max(0.28, lightDir.y);
-        lightDir.normalize();
-        this.sunLight.position.copy(focus).addScaledVector(lightDir, 62);
-        this.sunLight.target.position.copy(focus);
-        this.sunLight.color.lerp(targetSunCol, t);
+        // Dynamic Directional Sun/Moon Shadow Orbit centered on Player (snapped to reduce shadow shimmer & work!)
+        const focus = Game.mode === 'menu' ? this._vMenuFocus : Player.pos;
+        this._vLightDir.copy(DayCycle.sunDir);
+        if (DayCycle.sunDir.y < 0.02) this._vLightDir.negate();
+        this._vLightDir.y = Math.max(0.28, this._vLightDir.y);
+        this._vLightDir.normalize();
+        if (
+          this._lastSunFocus.distanceToSquared(focus) > 2.25 ||
+          this._lastSunDir.distanceToSquared(this._vLightDir) > 0.0004
+        ) {
+          this._lastSunFocus.copy(focus);
+          this._lastSunDir.copy(this._vLightDir);
+          this.sunLight.position.copy(focus).addScaledVector(this._vLightDir, 56);
+          this.sunLight.target.position.copy(focus);
+        }
+        this.sunLight.color.lerp(this._cSun, t);
         this.sunLight.intensity += (targetSunInt - this.sunLight.intensity) * t;
 
-        // Hemisphere & Cloud tinting
-        const targetHemiSky = b.hemiSky.clone().lerp(new THREE.Color(0xffb485), sf * 0.5).lerp(new THREE.Color(0x283e6e), nf * 0.85);
-        const targetHemiGnd = b.hemiGnd.clone().lerp(new THREE.Color(0x111827), nf * 0.85);
-        this.hemiLight.color.lerp(targetHemiSky, t);
-        this.hemiLight.groundColor.lerp(targetHemiGnd, t);
+        // Hemisphere & Cloud tinting (zero allocations)
+        this._cHSky.copy(b.hemiSky).lerp(this._cHemiSunset, sf * 0.5).lerp(this._cHemiNight, nf * 0.85);
+        this._cHGnd.copy(b.hemiGnd).lerp(this._cGndNight, nf * 0.85);
+        this.hemiLight.color.lerp(this._cHSky, t);
+        this.hemiLight.groundColor.lerp(this._cHGnd, t);
         this.hemiLight.intensity = 0.36 + df * 0.48;
 
         if (this.cloudMat) {
-          const cloudTarget = new THREE.Color(0xffffff).lerp(new THREE.Color(0xffbfa0), sf * 0.78).lerp(new THREE.Color(0x334155), nf * 0.82);
-          this.cloudMat.color.lerp(cloudTarget, t);
+          this._cCloud.copy(this._cWhite).lerp(this._cCloudSun, sf * 0.78).lerp(this._cCloudNight, nf * 0.82);
+          this.cloudMat.color.lerp(this._cCloud, t);
         }
 
-        // Dynamic Held Lantern / Crystal Light & Cozy Night Village Lights!
+        // Dynamic Held Lantern / Crystal Light & Single Pooled Nearest-Region Light!
         if (this.playerLight) {
           const held = HOTBAR_KEYS[Game.hotbarIdx];
           if (Game.mode === 'playing' && (held === 'glowstone' || held === 'crystal')) {
@@ -3705,20 +4086,32 @@
             this.playerLight.intensity = 0;
           }
         }
-        if (this.accentLights) {
+        if (this.regionLight && this.accentSpots) {
+          let best = this.accentSpots[0], bestD = 1e9;
+          for (let i = 0; i < this.accentSpots.length; i++) {
+            const s = this.accentSpots[i];
+            const dx = focus.x - s.pos[0], dy = focus.y - s.pos[1], dz = focus.z - s.pos[2];
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < bestD) { bestD = d2; best = s; }
+          }
           const nowT = Game.clock ? Game.clock.elapsedTime : 0;
-          this.accentLights.forEach(a => {
-            const flk = a.flicker ? (0.88 + Math.sin(nowT * 13) * 0.14) : 1;
-            a.light.intensity = a.baseInt * (0.32 + nf * 1.25) * flk;
-          });
+          const flk = best.flicker ? (0.88 + Math.sin(nowT * 13) * 0.14) : 1;
+          this.regionLight.position.set(best.pos[0], best.pos[1], best.pos[2]);
+          this.regionLight.color.setHex(best.col);
+          this.regionLight.distance = best.dist;
+          this.regionLight.intensity = best.baseInt * (0.32 + nf * 1.25) * flk;
         }
       },
 
       spawnBreakParticles(x, y, z, colorHex, count = 9) {
-        const mat = new THREE.MeshLambertMaterial({ color: colorHex });
-        const geo = new THREE.BoxGeometry(0.19, 0.19, 0.19);
+        if (Settings.data.quality === 'low') count = Math.min(4, count);
+        let mat = this._particleMats[colorHex];
+        if (!mat) {
+          mat = new THREE.MeshLambertMaterial({ color: colorHex });
+          this._particleMats[colorHex] = mat;
+        }
         for (let i = 0; i < count; i++) {
-          const p = new THREE.Mesh(geo, mat);
+          const p = new THREE.Mesh(this._particleGeo, mat);
           p.position.set(x + 0.3 + Math.random() * 0.4, y + 0.3 + Math.random() * 0.4, z + 0.3 + Math.random() * 0.4);
           this.scene.add(p);
           this.particles.push({
@@ -3731,6 +4124,11 @@
       },
 
       updateAnimations(dt, time) {
+        const dmy = this._dummy;
+        const px = Game.mode === 'menu' ? 0 : Player.pos.x;
+        const pz = Game.mode === 'menu' ? -2 : Player.pos.z;
+        const lowQ = Settings.data.quality === 'low';
+
         for (let i = this.particles.length - 1; i >= 0; i--) {
           const p = this.particles[i];
           p.life -= dt;
@@ -3746,40 +4144,88 @@
             this.particles.splice(i, 1);
           }
         }
-        this.clouds.forEach(c => {
-          c.position.x += dt * 0.55;
-          if (c.position.x > 75) c.position.x = -50;
-        });
-        this.butterflies.forEach(b => {
-          b.grp.position.x = b.bx + Math.sin(time * 1.1 + b.phase) * 2.2;
-          b.grp.position.y = b.by + Math.sin(time * 2.8 + b.phase) * 0.45;
-          b.grp.position.z = b.bz + Math.cos(time * 0.9 + b.phase) * 2.2;
-          const flap = Math.sin(time * 18 + b.phase) * 0.7;
-          b.wl.rotation.z = flap;
-          b.wr.rotation.z = -flap;
-        });
-        this.fountainDrops.forEach(d => {
-          const p = (time * 0.9 + d.phase) % 1;
-          const r = p * 1.15;
-          d.mesh.position.set(0.5 + Math.cos(d.angle) * r, 3.6 + p * 1.3 - p * p * 2.7, -1.5 + Math.sin(d.angle) * r);
-        });
-        this.snowflakes.forEach(s => {
-          s.mesh.position.y -= s.speed * dt;
-          if (s.mesh.position.y < 1) s.mesh.position.y = 19;
-        });
-        this.animatedProps.forEach(p => {
+
+        // Clouds (single InstancedMesh)
+        this.updateCloudsMesh(dt);
+
+        // Greenfield local effects (only animate when near Greenfield!)
+        const nearGreen = (px < 22 && pz > -22 && pz < 22);
+        if (nearGreen) {
+          for (let i = 0; i < this.butterflies.length; i++) {
+            const b = this.butterflies[i];
+            b.grp.position.x = b.bx + Math.sin(time * 1.1 + b.phase) * 2.2;
+            b.grp.position.y = b.by + Math.sin(time * 2.8 + b.phase) * 0.45;
+            b.grp.position.z = b.bz + Math.cos(time * 0.9 + b.phase) * 2.2;
+            const flap = Math.sin(time * 18 + b.phase) * 0.7;
+            b.wl.rotation.z = flap;
+            b.wr.rotation.z = -flap;
+          }
+          if (this.fountainMesh) {
+            dmy.rotation.set(0, 0, 0);
+            dmy.scale.set(1, 1, 1);
+            for (let i = 0; i < this.fountainDrops.length; i++) {
+              const d = this.fountainDrops[i];
+              const p = (time * 0.9 + d.phase) % 1;
+              const r = p * 1.15;
+              dmy.position.set(0.5 + Math.cos(d.angle) * r, 3.6 + p * 1.3 - p * p * 2.7, -1.5 + Math.sin(d.angle) * r);
+              dmy.updateMatrix();
+              this.fountainMesh.setMatrixAt(i, dmy.matrix);
+            }
+            this.fountainMesh.instanceMatrix.needsUpdate = true;
+          }
+          if (this.sakuraMesh) {
+            this.sakuraMesh.visible = !lowQ;
+            if (!lowQ) {
+              dmy.scale.set(1, 1, 1);
+              for (let i = 0; i < this.sakuraPetals.length; i++) {
+                const p = this.sakuraPetals[i];
+                p.y -= p.speed * dt;
+                if (p.y < 1.05) p.y = 7.6;
+                dmy.position.set(p.bx + Math.sin(time * 1.3 + p.phase) * 0.85, p.y, p.bz + Math.cos(time * 1.1 + p.phase) * 0.85);
+                dmy.rotation.set(0, time * 1.8 + p.phase, 0);
+                dmy.updateMatrix();
+                this.sakuraMesh.setMatrixAt(i, dmy.matrix);
+              }
+              this.sakuraMesh.instanceMatrix.needsUpdate = true;
+            }
+          }
+        }
+
+        // Snowfall in Frostbound Peak (only visible & updated near Frostbound!)
+        if (this.snowMesh) {
+          const nearFrost = pz < -6 && !lowQ;
+          this.snowMesh.visible = nearFrost;
+          if (nearFrost) {
+            dmy.rotation.set(0, 0, 0);
+            dmy.scale.set(1, 1, 1);
+            for (let i = 0; i < this.snowflakes.length; i++) {
+              const s = this.snowflakes[i];
+              s.y -= s.speed * dt;
+              if (s.y < 1) s.y = 19;
+              dmy.position.set(s.x, s.y, s.z);
+              dmy.updateMatrix();
+              this.snowMesh.setMatrixAt(i, dmy.matrix);
+            }
+            this.snowMesh.instanceMatrix.needsUpdate = true;
+          }
+        }
+
+        // Animated Props & NPCs
+        for (let i = 0; i < this.animatedProps.length; i++) {
+          const p = this.animatedProps[i];
           if (p.type === 'float') {
+            if (!p.mesh.visible) continue;
             p.mesh.rotation.y += p.spin * dt;
             p.mesh.position.y = p.baseY + Math.sin(time * p.speed) * 0.22;
           } else if (p.type === 'npc' && Game.mode === 'playing') {
-            // NPCs smoothly turn to face the player when nearby!
             const dx = Player.pos.x - p.mesh.position.x;
             const dz = Player.pos.z - p.mesh.position.z;
             if (dx * dx + dz * dz < 64) {
               p.mesh.rotation.y = Math.atan2(dx, dz);
             }
           }
-        });
+        }
+
         if (this.materials.water) {
           this.materials.water.opacity = 0.72 + Math.sin(time * 2.5) * 0.06;
         }
@@ -3787,7 +4233,7 @@
           this.waterTex.offset.y = (time * 0.18) % 1;
           this.waterTex.offset.x = Math.sin(time * 0.4) * 0.06;
         }
-        if (this.windmillWheel) {
+        if (this.windmillWheel && nearGreen) {
           this.windmillWheel.rotation.x -= dt * 0.55;
         }
         if (this.questBeacon && typeof LearningPath !== 'undefined') {
@@ -3804,31 +4250,39 @@
             this.questBeacon.group.visible = false;
           }
         }
-        if (this.sakuraPetals) {
-          this.sakuraPetals.forEach(p => {
-            p.mesh.position.y -= p.speed * dt;
-            p.mesh.position.x = p.bx + Math.sin(time * 1.3 + p.phase) * 0.85;
-            p.mesh.position.z = p.bz + Math.cos(time * 1.1 + p.phase) * 0.85;
-            p.mesh.rotation.y += dt * 1.8;
-            if (p.mesh.position.y < 1.05) p.mesh.position.y = 7.6;
-          });
+
+        // Chimney Smoke (single InstancedMesh)
+        if (this.smokeMesh) {
+          this.smokeMesh.visible = !lowQ;
+          if (!lowQ) {
+            dmy.rotation.set(0, 0, 0);
+            for (let i = 0; i < this.smokePuffs.length; i++) {
+              const s = this.smokePuffs[i];
+              const p = (time * 0.28 + s.phase) % 1;
+              dmy.position.set(s.cx + Math.sin(time + s.phase * 6) * 0.25, s.cy + p * 3.6, s.cz + p * 0.6);
+              dmy.scale.setScalar(0.5 + p * 1.2);
+              dmy.updateMatrix();
+              this.smokeMesh.setMatrixAt(i, dmy.matrix);
+            }
+            this.smokeMesh.instanceMatrix.needsUpdate = true;
+          }
         }
-        if (this.smokePuffs) {
-          this.smokePuffs.forEach(s => {
-            const p = (time * 0.28 + s.phase) % 1;
-            s.mesh.position.set(s.cx + Math.sin(time + s.phase * 6) * 0.25, s.cy + p * 3.6, s.cz + p * 0.6);
-            s.mesh.scale.setScalar(0.5 + p * 1.2);
-          });
-        }
-        if (this.campfireFlames) {
-          this.campfireFlames.forEach(f => {
+
+        if (this.campfireFlames && pz < -6) {
+          for (let i = 0; i < this.campfireFlames.length; i++) {
+            const f = this.campfireFlames[i];
             const flick = 0.8 + Math.sin(time * 14 + f.phase) * 0.25;
             f.mesh.scale.set(1, flick, 1);
             f.mesh.position.y = f.baseY + (flick - 1) * 0.16;
-          });
+          }
         }
+
         if (this.mobs) {
-          this.mobs.forEach(m => {
+          for (let i = 0; i < this.mobs.length; i++) {
+            const m = this.mobs[i];
+            // Skip animating distant mobs (> 45 blocks away)
+            const mdx = px - m.cx, mdz = pz - m.cz;
+            if (mdx * mdx + mdz * mdz > 2025) continue;
             const a = time * m.speed + m.phase;
             if (m.kind === 'walker') {
               const nx = m.cx + Math.cos(a) * m.r;
@@ -3841,35 +4295,46 @@
               m.grp.position.set(m.cx + Math.cos(a) * m.r, m.cy + Math.sin(time * 2.2 + m.phase) * 0.7, m.cz + Math.sin(a) * m.r);
               m.grp.rotation.y += dt * 2.2;
             }
-          });
+          }
         }
+
         const skyMode = Game.currentRegion === 'THE SKY TEMPLE';
         const frostMode = Game.currentRegion === 'FROSTBOUND PEAK';
         const nightAmt = skyMode ? 0.95 : DayCycle.nightFactor;
         if (this.starField) {
           const targetOp = Math.max(nightAmt * 0.95, frostMode ? 0.32 : 0.0);
           this.starField.material.opacity += (targetOp - this.starField.material.opacity) * Math.min(1, dt * 2);
-          this.starField.rotation.y += dt * 0.012;
+          this.starField.visible = this.starField.material.opacity > 0.01;
+          if (this.starField.visible) this.starField.rotation.y += dt * 0.012;
         }
         if (this.auroraBands) {
-          this.auroraBands.forEach(ab => {
-            const showAurora = skyMode || frostMode || nightAmt > 0.55;
+          const showAurora = skyMode || frostMode || nightAmt > 0.55;
+          for (let i = 0; i < this.auroraBands.length; i++) {
+            const ab = this.auroraBands[i];
             const targetOp = showAurora ? ((0.14 + Math.sin(time * 1.4 + ab.phase) * 0.06) * Math.max(0.5, nightAmt)) : 0.0;
             ab.mesh.material.opacity += (targetOp - ab.mesh.material.opacity) * Math.min(1, dt * 2);
-            ab.mesh.position.y = ab.baseY + Math.sin(time * 0.7 + ab.phase) * 1.2;
-          });
+            ab.mesh.visible = ab.mesh.material.opacity > 0.01;
+            if (ab.mesh.visible) ab.mesh.position.y = ab.baseY + Math.sin(time * 0.7 + ab.phase) * 1.2;
+          }
         }
-        if (this.fireflies && this.fireflies.length) {
-          const ffOp = nightAmt > 0.25 ? Math.min(0.95, (nightAmt - 0.25) * 1.3) : 0.0;
-          this.fireflies[0].mesh.material.opacity = ffOp;
-          if (ffOp > 0.01) {
-            this.fireflies.forEach(f => {
-              f.mesh.position.set(
+        if (this.fireflyMesh && this.fireflyMat) {
+          const ffOp = (nightAmt > 0.25 && nearGreen && !lowQ) ? Math.min(0.95, (nightAmt - 0.25) * 1.3) : 0.0;
+          this.fireflyMat.opacity = ffOp;
+          this.fireflyMesh.visible = ffOp > 0.01;
+          if (this.fireflyMesh.visible) {
+            dmy.rotation.set(0, 0, 0);
+            dmy.scale.set(1, 1, 1);
+            for (let i = 0; i < this.fireflies.length; i++) {
+              const f = this.fireflies[i];
+              dmy.position.set(
                 f.bx + Math.sin(time * 0.9 + f.phase) * 1.4,
                 f.by + Math.sin(time * 1.8 + f.phase * 1.3) * 0.55,
                 f.bz + Math.cos(time * 0.8 + f.phase) * 1.4
               );
-            });
+              dmy.updateMatrix();
+              this.fireflyMesh.setMatrixAt(i, dmy.matrix);
+            }
+            this.fireflyMesh.instanceMatrix.needsUpdate = true;
           }
         }
       }
@@ -3972,9 +4437,13 @@
         World.scene.add(this.ghostMesh);
       },
 
+      _rayDir: new THREE.Vector3(),
+      _rayEuler: new THREE.Euler(0, 0, 0, 'YXZ'),
+
       raycastDDA() {
         const ox = Player.pos.x, oy = Player.pos.y + Player.curEyeHeight, oz = Player.pos.z;
-        const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(Player.pitch, Player.yaw, 0, 'YXZ')).normalize();
+        this._rayEuler.set(Player.pitch, Player.yaw, 0, 'YXZ');
+        const dir = this._rayDir.set(0, 0, -1).applyEuler(this._rayEuler).normalize();
         const dx = dir.x, dy = dir.y, dz = dir.z;
 
         let x = Math.floor(ox), y = Math.floor(oy), z = Math.floor(oz);
@@ -4082,10 +4551,16 @@
         World.rebuildDirtyMeshes();
         World.spawnBreakParticles(bx, by, bz, BLOCK_DEFS[t].color, 10);
         Progress.data.blockDiffs[World.key(bx, by, bz)] = null;
-        const drop = (t === 'log') ? 'planks' : t;
+        const drop = (t === 'log' || t === 'darklog') ? 'planks' : (t === 'cobble' ? 'stone' : (t === 'redsand' ? 'sand' : t));
         if (HOTBAR_KEYS.includes(drop)) {
-          Game.inventory[drop] = (Game.inventory[drop] || 0) + 1;
-          UI.renderHotbar();
+          if (Game.creativeMode) {
+            // Creative mode: instant clean break without littering drops
+          } else if (typeof Drops !== 'undefined') {
+            Drops.spawn(bx + 0.5, by + 0.45, bz + 0.5, drop);
+          } else {
+            Game.inventory[drop] = (Game.inventory[drop] || 0) + 1;
+            UI.renderHotbar();
+          }
         }
         SaveSystem.saveDebounced();
       },
@@ -4096,7 +4571,7 @@
         const [nx, ny, nz] = this.targeted.normal;
         const tx = bx + nx, ty = by + ny, tz = bz + nz;
         const type = HOTBAR_KEYS[Game.hotbarIdx];
-        if ((Game.inventory[type] || 0) <= 0) {
+        if (!Game.creativeMode && (Game.inventory[type] || 0) <= 0) {
           if (!silent) {
             AudioFX.playError();
             UI.toast('Stok blok ini habis! Buka Tas [E] untuk isi ulang atau pilih slot lain.');
@@ -4116,7 +4591,7 @@
         World.rebuildDirtyMeshes();
         World.spawnBreakParticles(tx, ty, tz, BLOCK_DEFS[type].color, 4);
         Progress.data.blockDiffs[World.key(tx, ty, tz)] = type;
-        Game.inventory[type]--;
+        if (!Game.creativeMode) Game.inventory[type]--;
         UI.renderHotbar();
         SaveSystem.saveDebounced();
       }
@@ -4141,10 +4616,19 @@
         { label: 'BL', deg: 315 }
       ],
 
-      update() {
+      _lastMs: 0,
+      _lastKey: '',
+
+      update(force = false) {
+        const now = performance.now();
+        if (!force && now - this._lastMs < 75) return;
+        this._lastMs = now;
         const track = document.getElementById('compass-track');
         if (!track) return;
         let heading = ((-Player.yaw * 180 / Math.PI) % 360 + 360) % 360;
+        const k = `${Math.round(heading * 2)},${Math.round(Player.pos.x * 2)},${Math.round(Player.pos.y * 2)},${Math.round(Player.pos.z * 2)},${LearningPath._lastStepId}`;
+        if (!force && k === this._lastKey) return;
+        this._lastKey = k;
         const fovDeg = 130;
         const normDiff = (a, b) => ((a - b + 540) % 360) - 180;
 
@@ -4230,6 +4714,8 @@
       eyeHeight: 1.56,
       curEyeHeight: 1.56,
       isCrouching: false,
+      isFlying: false,
+      lastSpaceTap: 0,
       mobileCrouch: false,
       isSprinting: false,
       doubleTapW: false,
@@ -4270,7 +4756,7 @@
       },
 
       takeDamage(amount, cause = 'Kamu terluka parah') {
-        if (this.dead || amount <= 0) return;
+        if (this.dead || amount <= 0 || Game.creativeMode) return;
         this.hp = Math.max(0, this.hp - amount);
         this.hurtTilt = 0.16;
         const fl = document.getElementById('damage-flash');
@@ -4329,20 +4815,44 @@
           const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
           if (e.code === 'Escape') {
             if (this.dead) return;
+            if (typeof Chat !== 'undefined' && Chat.isOpen) { Chat.close(); return; }
             if (UI.hasOpenModal()) UI.closeAllModals();
             else if (Game.mode === 'playing') Game.pauseGame();
             return;
           }
           if (typing || Game.mode !== 'playing' || UI.hasOpenModal() || this.dead) return;
+          if (e.key === '/' || e.code === 'Slash') {
+            e.preventDefault();
+            if (typeof Chat !== 'undefined') Chat.open('/');
+            return;
+          }
+          if (e.code === 'Enter') {
+            e.preventDefault();
+            if (typeof Chat !== 'undefined') Chat.open('');
+            return;
+          }
           if (e.code === 'KeyW' && !this.keys.KeyW) {
             const now = performance.now();
             if (now - this.lastWTap < 280) this.doubleTapW = true;
             this.lastWTap = now;
           }
+          if (e.code === 'Space' && !this.keys.Space && Game.creativeMode) {
+            const now = performance.now();
+            if (now - this.lastSpaceTap < 300) {
+              this.isFlying = !this.isFlying;
+              this.vel.y = 0;
+              this.fallPeakY = this.pos.y;
+              UI.toast(this.isFlying ? '🕊 Mode Terbang Aktif (Spasi naik • Shift turun)' : 'Mode Terbang Nonaktif');
+            }
+            this.lastSpaceTap = now;
+          }
           this.keys[e.code] = true;
           if (e.code === 'Space') e.preventDefault();
           if (e.code === 'KeyF') { e.preventDefault(); Interact.triggerCurrent(); }
           if (e.code === 'KeyM') { e.preventDefault(); LearningPath.openRoadmap(); }
+          if (e.code === 'KeyH') { e.preventDefault(); SurvivalGear.eatGoldenApple(); }
+          if (e.code === 'KeyR') { e.preventDefault(); SurvivalGear.useWaterBucket(); }
+          if (e.code === 'KeyX') { e.preventDefault(); VectorTape.markPoint(); }
           if (e.code === 'KeyJ') { e.preventDefault(); Journal.open(0); }
           if (e.code === 'KeyG') { e.preventDefault(); VectorLab.open(); }
           if (e.code === 'KeyE') { e.preventDefault(); UI.openInventory(); }
@@ -4539,11 +5049,14 @@
         if (len > 1) { forward /= len; strafe /= len; }
 
         // Real Minecraft controls: Shift/C = Crouch (Safe Bridging!), Ctrl or Double-Tap W = Sprint
+        const prevCrouch = this.isCrouching;
         this.isCrouching = !!(this.keys.ShiftLeft || this.keys.ShiftRight || this.keys.KeyC || this.mobileCrouch);
         const wantSprint = !!(this.keys.ControlLeft || this.keys.ControlRight || this.doubleTapW) && forward > 0.2;
         this.isSprinting = wantSprint && !this.isCrouching && this.hunger > 4;
 
-        document.getElementById('sneak-badge').classList.toggle('show', this.isCrouching);
+        if (this.isCrouching !== prevCrouch) {
+          document.getElementById('sneak-badge').classList.toggle('show', this.isCrouching);
+        }
 
         // Smooth eye height & FOV transitions like real Minecraft
         const targetEye = this.isCrouching ? 1.22 : this.eyeHeight;
@@ -4559,9 +5072,15 @@
         const mx = (-sinY * forward + cosY * strafe) * speed;
         const mz = (-cosY * forward - sinY * strafe) * speed;
 
-        // Water detection (cancels fall damage & allows swimming!)
+        // Water detection (cancels fall damage & allows swimming!) + Creative Flight
         const inWater = World.getBlock(this.pos.x, this.pos.y + 0.15, this.pos.z) === 'water';
-        if (inWater) {
+        if (this.isFlying && Game.creativeMode) {
+          this.fallPeakY = this.pos.y;
+          let fy = 0;
+          if (this.keys.Space) fy += 7.5;
+          if (this.keys.ShiftLeft || this.keys.ShiftRight || this.keys.KeyC) fy -= 7.5;
+          this.vel.y = fy;
+        } else if (inWater) {
           this.fallPeakY = this.pos.y;
           if (this.keys.Space) this.vel.y = 4.2;
           else this.vel.y = Math.max(-3.5, this.vel.y - 7.5 * dt);
@@ -4690,7 +5209,11 @@
         Interact.update();
         Interact.checkCrystals();
 
-        document.getElementById('hud-coords').textContent = `XYZ: ${Math.floor(this.pos.x)} / ${Math.floor(this.pos.y)} / ${Math.floor(this.pos.z)}`;
+        const cx = Math.floor(this.pos.x), cy = Math.floor(this.pos.y), cz = Math.floor(this.pos.z);
+        if (cx !== this._lastCX || cy !== this._lastCY || cz !== this._lastCZ) {
+          this._lastCX = cx; this._lastCY = cy; this._lastCZ = cz;
+          document.getElementById('hud-coords').textContent = `XYZ: ${cx} / ${cy} / ${cz}`;
+        }
         const reg = World.getRegionName(this.pos.x, this.pos.y, this.pos.z);
         if (Game.currentRegion !== reg) {
           Game.currentRegion = reg;
@@ -4707,6 +5230,7 @@
     const BADGE_DEFS = [
       { id: 'first_steps',         name: 'First Steps',         icon: '🌱', desc: 'Memulai petualangan & berbicara dengan Pak Bima di Greenfield.' },
       { id: 'crystal_explorer',    name: 'Crystal Explorer',    icon: '💎', desc: 'Mengumpulkan seluruh 8 Kristal Vektor di 4 wilayah.' },
+      { id: 'treasure_hunter',     name: 'Treasure Hunter',     icon: '🎁', desc: 'Menemukan & membuka seluruh 6 Peti Harta Vektor tersembunyi.' },
       { id: 'vector_apprentice',   name: 'Vector Apprentice',   icon: '📐', desc: 'Menyelesaikan ≥3 puzzle vektor 3D & ≥6 jawaban benar Evaluasi.' },
       { id: 'geometry_master',     name: 'Geometry Master',     icon: '👑', desc: 'Menyelesaikan 5/5 puzzle 3D & ≥10/12 jawaban benar Evaluasi.' },
       { id: 'dimensional_pioneer', name: 'Dimensional Pioneer', icon: '🌌', desc: 'Mengalahkan The Dimensional Guardian & membuka Portal Dimensi.' }
@@ -4719,6 +5243,7 @@
           talkedNPCs: [],
           solvedPuzzles: [],
           crystals: [],
+          chests: [],
           quizResults: {},
           bossStages: [],
           bossDefeated: false,
@@ -4764,6 +5289,7 @@
       evaluateBadges() {
         if (this.data.talkedNPCs.includes('bima')) this.unlockBadge('first_steps');
         if (this.data.crystals.length >= 8) this.unlockBadge('crystal_explorer');
+        if ((this.data.chests || []).length >= 6) this.unlockBadge('treasure_hunter');
         const pCount = this.data.solvedPuzzles.length;
         const qOk = this.getCorrectQuizCount();
         if (pCount >= 3 && qOk >= 6) this.unlockBadge('vector_apprentice');
@@ -5079,11 +5605,18 @@
 
       save(notify = false) {
         const payload = {
-          v: 3,
+          v: 4,
           savedAt: new Date().toISOString(),
           player: {
             x: Player.pos.x, y: Player.pos.y, z: Player.pos.z,
-            yaw: Player.yaw, region: Game.currentRegion
+            yaw: Player.yaw, region: Game.currentRegion,
+            hp: Player.hp, hunger: Player.hunger
+          },
+          worldTime: DayCycle.time,
+          creativeMode: !!Game.creativeMode,
+          gear: {
+            apples: typeof SurvivalGear !== 'undefined' ? SurvivalGear.apples : 3,
+            hasWater: typeof SurvivalGear !== 'undefined' ? SurvivalGear.hasWater : true
           },
           hotbarIdx: Game.hotbarIdx,
           inventory: Game.inventory,
@@ -5104,14 +5637,24 @@
           const s = JSON.parse(raw);
           if (!s || !s.progress) return false;
           Progress.data = Object.assign(Progress.defaultData(), s.progress);
+          Progress.data.chests = Array.isArray(s.progress.chests) ? s.progress.chests : [];
           Progress.data.reflection = Object.assign(Progress.defaultData().reflection, s.progress.reflection || {});
           Progress.data.blockDiffs = s.progress.blockDiffs || {};
           Progress.data.quizResults = s.progress.quizResults || {};
           if (s.inventory) Game.inventory = Object.assign({}, Game.defaultInventory(), s.inventory);
           if (typeof s.hotbarIdx === 'number') Game.hotbarIdx = s.hotbarIdx;
+          if (typeof s.worldTime === 'number') { DayCycle.time = s.worldTime; DayCycle.updateClockUI(true); }
+          Game.creativeMode = !!s.creativeMode;
+          if (s.gear && typeof SurvivalGear !== 'undefined') {
+            SurvivalGear.apples = typeof s.gear.apples === 'number' ? s.gear.apples : 3;
+            SurvivalGear.hasWater = typeof s.gear.hasWater === 'boolean' ? s.gear.hasWater : true;
+            SurvivalGear.renderUI();
+          }
           if (s.player) {
             Player.teleport(s.player.x, s.player.y, s.player.z, s.player.yaw || 0);
             Game.currentRegion = s.player.region || World.getRegionName(s.player.x, s.player.y, s.player.z);
+            if (typeof s.player.hp === 'number' && s.player.hp > 0) Player.hp = Math.min(Player.maxHp, s.player.hp);
+            if (typeof s.player.hunger === 'number') Player.hunger = Math.max(4, Math.min(20, s.player.hunger));
           }
           World.buildWorld();
           World.rebuildAllMeshes();
@@ -5149,6 +5692,13 @@
       resetAll() {
         SafeStore.remove(SAVE_KEY);
         Progress.init();
+        LearningPath._lastStepId = null;
+        Game.creativeMode = false;
+        Player.isFlying = false;
+        if (typeof SurvivalGear !== 'undefined') SurvivalGear.reset();
+        if (typeof VectorTape !== 'undefined') VectorTape.clear(true);
+        if (typeof Drops !== 'undefined') Drops.clear();
+        if (typeof BossFight !== 'undefined') BossFight.clearOrbs();
         Game.inventory = Game.defaultInventory();
         Game.hotbarIdx = 0;
         Game.currentRegion = 'GREENFIELD';
@@ -5233,6 +5783,726 @@
             SaveSystem.saveDebounced();
           }
         });
+      }
+    };
+
+    /* =========================================================================
+       7B. SURVIVAL DROPS, GEAR (GOLDEN APPLE + MLG WATER), 3D VECTOR TAPE,
+           ACTION BOSS BATTLE, 6 ANIMATED CHESTS & MINECRAFT SLASH COMMANDS
+       ========================================================================= */
+    const Drops = {
+      items: [],
+      geo: null,
+
+      init() {
+        this.geo = new THREE.BoxGeometry(0.30, 0.30, 0.30);
+      },
+
+      spawn(x, y, z, type) {
+        if (!this.geo || !World.materials[type]) return;
+        const m = new THREE.Mesh(this.geo, World.materials[type]);
+        m.position.set(x, y, z);
+        World.scene.add(m);
+        this.items.push({
+          mesh: m, type,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: 2.6 + Math.random() * 1.2,
+          vz: (Math.random() - 0.5) * 1.8,
+          age: 0
+        });
+        if (this.items.length > 40) {
+          const old = this.items.shift();
+          World.scene.remove(old.mesh);
+        }
+      },
+
+      clear() {
+        for (let i = 0; i < this.items.length; i++) World.scene.remove(this.items[i].mesh);
+        this.items.length = 0;
+      },
+
+      update(dt, time) {
+        if (!this.items.length) return;
+        const px = Player.pos.x, py = Player.pos.y + 0.9, pz = Player.pos.z;
+        for (let i = this.items.length - 1; i >= 0; i--) {
+          const d = this.items[i];
+          d.age += dt;
+          if (d.age > 45) {
+            World.scene.remove(d.mesh);
+            this.items.splice(i, 1);
+            continue;
+          }
+          const dx = px - d.mesh.position.x;
+          const dy = py - d.mesh.position.y;
+          const dz = pz - d.mesh.position.z;
+          const dist2 = dx * dx + dy * dy + dz * dz;
+
+          if (d.age > 0.22 && dist2 < 8.0 && Game.mode === 'playing' && !Player.dead) {
+            // Magnetic pull toward player!
+            const pull = Math.min(1, dt * 11.5);
+            d.mesh.position.x += dx * pull;
+            d.mesh.position.y += dy * pull;
+            d.mesh.position.z += dz * pull;
+            if (dist2 < 0.42) {
+              Game.inventory[d.type] = (Game.inventory[d.type] || 0) + 1;
+              UI.renderHotbar();
+              AudioFX.playPickup();
+              World.scene.remove(d.mesh);
+              this.items.splice(i, 1);
+              continue;
+            }
+          } else {
+            d.vy = Math.max(-14, d.vy - 18 * dt);
+            const ny = d.mesh.position.y + d.vy * dt;
+            if (World.isSolid(d.mesh.position.x, ny - 0.16, d.mesh.position.z)) {
+              d.vy = 0;
+              d.vx *= 0.78;
+              d.vz *= 0.78;
+              d.mesh.position.y = Math.floor(ny - 0.16) + 1.24 + Math.sin(time * 4 + i) * 0.05;
+            } else {
+              d.mesh.position.y = ny;
+            }
+            d.mesh.position.x += d.vx * dt;
+            d.mesh.position.z += d.vz * dt;
+          }
+          d.mesh.rotation.y += dt * 2.6;
+        }
+      }
+    };
+
+    const SurvivalGear = {
+      apples: 3,
+      hasWater: true,
+
+      reset() {
+        this.apples = 3;
+        this.hasWater = true;
+        this.renderUI();
+      },
+
+      renderUI() {
+        const aq = document.getElementById('gad-apple-qty');
+        const ab = document.getElementById('gad-apple');
+        if (aq) aq.textContent = Game.creativeMode ? '∞' : String(this.apples);
+        if (ab) ab.classList.toggle('empty', !Game.creativeMode && this.apples <= 0);
+        const wl = document.getElementById('gad-water-lbl');
+        const wb = document.getElementById('gad-water');
+        if (wl) wl.textContent = this.hasWater ? 'Air' : 'Kosong';
+        if (wb) wb.classList.toggle('empty', !this.hasWater);
+      },
+
+      eatGoldenApple() {
+        if (Player.dead || Game.mode !== 'playing') return;
+        if (!Game.creativeMode && this.apples <= 0) {
+          AudioFX.playError();
+          UI.toast('Apel Emas habis! Temukan Peti Harta 🎁 atau ketik /heal di Chat!');
+          return;
+        }
+        if (Player.hp >= Player.maxHp && Player.hunger >= 20) {
+          AudioFX.playClick();
+          UI.toast('Darah & Stamina sudah penuh!');
+          return;
+        }
+        if (!Game.creativeMode) this.apples--;
+        Player.hp = Math.min(Player.maxHp, Player.hp + 8);
+        Player.hunger = Math.min(20, Player.hunger + 8);
+        AudioFX.playEat();
+        UI.renderSurvivalBars();
+        this.renderUI();
+        const hf = document.getElementById('heal-flash');
+        if (hf) {
+          hf.classList.add('show');
+          clearTimeout(this._ht);
+          this._ht = setTimeout(() => hf.classList.remove('show'), 280);
+        }
+        UI.toast('🍎 Apel Emas dimakan! +4 ❤️ & +4 Stamina!');
+        Chat.log('🍎 Memakan Apel Emas (+8 HP, +8 Stamina).', 'good');
+        SaveSystem.saveDebounced();
+      },
+
+      useWaterBucket() {
+        if (Player.dead || Game.mode !== 'playing') return;
+        Viewmodel.triggerSwing();
+        if (this.hasWater) {
+          // Place water at targeted face, or directly under feet mid-fall for authentic MLG Water Clutch!
+          let tx, ty, tz;
+          if (Builder.targeted) {
+            const [bx, by, bz] = Builder.targeted.block;
+            const [nx, ny, nz] = Builder.targeted.normal;
+            tx = bx + nx; ty = by + ny; tz = bz + nz;
+          } else {
+            tx = Math.floor(Player.pos.x);
+            ty = Math.floor(Player.pos.y - 0.8);
+            tz = Math.floor(Player.pos.z);
+          }
+          if (World.getBlock(tx, ty, tz)) {
+            AudioFX.playError();
+            UI.toast('Tidak ada ruang kosong untuk menuang air di sini!');
+            return;
+          }
+          World.setBlock(tx, ty, tz, 'water', true);
+          World.rebuildDirtyMeshes();
+          Progress.data.blockDiffs[World.key(tx, ty, tz)] = 'water';
+          this.hasWater = false;
+          AudioFX.playSplash();
+          World.spawnBreakParticles(tx, ty, tz, '#38bdf8', 8);
+          this.renderUI();
+          UI.toast('🪣 Air dituangkan! (Tekan [R] lagi di dekat air untuk mengambilnya)');
+          SaveSystem.saveDebounced();
+        } else {
+          // Scoop nearest water block within 4 blocks
+          const px = Math.floor(Player.pos.x), py = Math.floor(Player.pos.y), pz = Math.floor(Player.pos.z);
+          let found = null, bestD = 999;
+          for (let dx = -3; dx <= 3; dx++) {
+            for (let dy = -2; dy <= 2; dy++) {
+              for (let dz = -3; dz <= 3; dz++) {
+                if (World.getBlock(px + dx, py + dy, pz + dz) === 'water') {
+                  const d = dx * dx + dy * dy + dz * dz;
+                  if (d < bestD) { bestD = d; found = [px + dx, py + dy, pz + dz]; }
+                }
+              }
+            }
+          }
+          if (!found) {
+            AudioFX.playError();
+            UI.toast('Dekati air lalu tekan [R] untuk mengisi Ember Air!');
+            return;
+          }
+          const [wx, wy, wz] = found;
+          World.setBlock(wx, wy, wz, null, true);
+          World.rebuildDirtyMeshes();
+          Progress.data.blockDiffs[World.key(wx, wy, wz)] = null;
+          this.hasWater = true;
+          AudioFX.playSplash();
+          this.renderUI();
+          UI.toast('🪣 Ember Air terisi penuh kembali!');
+          SaveSystem.saveDebounced();
+        }
+      }
+    };
+
+    const VectorTape = {
+      group: null,
+      customGroup: null,
+      pointA: null,
+      pointB: null,
+
+      init() {
+        this.group = new THREE.Group();
+        this.customGroup = new THREE.Group();
+        World.scene.add(this.group, this.customGroup);
+      },
+
+      clearGroup(grp) {
+        if (!grp) return;
+        while (grp.children.length) grp.remove(grp.children[0]);
+      },
+
+      clear(silent = false) {
+        this.pointA = null;
+        this.pointB = null;
+        this.clearGroup(this.group);
+        const card = document.getElementById('measure-card');
+        if (card) card.classList.remove('show');
+        const btn = document.getElementById('gad-tape');
+        if (btn) btn.classList.remove('active');
+        if (!silent) {
+          AudioFX.playClick();
+          UI.toast('📏 Pengukur Vektor 3D dibersihkan.');
+        }
+      },
+
+      markPoint() {
+        if (Player.dead || Game.mode !== 'playing') return;
+        let pt;
+        if (Builder.targeted) {
+          const [bx, by, bz] = Builder.targeted.block;
+          pt = [bx, by + 1, bz];
+        } else {
+          pt = [Math.floor(Player.pos.x), Math.floor(Player.pos.y), Math.floor(Player.pos.z)];
+        }
+        AudioFX.playClick();
+        const card = document.getElementById('measure-card');
+        const body = document.getElementById('measure-card-body');
+        const btn = document.getElementById('gad-tape');
+
+        if (!this.pointA || (this.pointA && this.pointB)) {
+          this.pointA = pt;
+          this.pointB = null;
+          this.clearGroup(this.group);
+          const mkA = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+          mkA.position.set(pt[0] + 0.5, pt[1] + 0.35, pt[2] + 0.5);
+          this.group.add(mkA);
+          if (card) card.classList.add('show');
+          if (btn) btn.classList.add('active');
+          if (body) body.innerHTML = `<span style="color:#38bdf8;">Titik A = ${VecMath.fmtVec(pt)}</span><br/>Arahkan ke titik kedua &amp; tekan <strong>[X]</strong> untuk mengukur <strong>AB = B − A</strong>!`;
+          UI.toast(`📏 Titik A ditandai di ${VecMath.fmtVec(pt)}! Tekan [X] lagi untuk Titik B.`);
+        } else {
+          this.pointB = pt;
+          const v = VecMath.sub(this.pointB, this.pointA);
+          const mag = VecMath.mag(v);
+          const u = VecMath.unit(v);
+          const pA = [this.pointA[0] + 0.5, this.pointA[1] + 0.35, this.pointA[2] + 0.5];
+          const pB = [this.pointB[0] + 0.5, this.pointB[1] + 0.35, this.pointB[2] + 0.5];
+
+          const mkB = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          mkB.position.set(pB[0], pB[1], pB[2]);
+          this.group.add(mkB);
+          // 3D Vector Arrow AB + RGB Component Lines (Δx Red, Δy Green, Δz Blue)!
+          if (mag > 0.05) {
+            this.group.add(World.createVectorArrow(pA, v, 0x34d399, 0.09));
+            const px = [pB[0], pA[1], pA[2]];
+            const pxy = [pB[0], pB[1], pA[2]];
+            this.group.add(World.createDashedLine(pA, px, 0xf87171));
+            this.group.add(World.createDashedLine(px, pxy, 0x4ade80));
+            this.group.add(World.createDashedLine(pxy, pB, 0x60a5fa));
+          }
+          AudioFX.playSuccess();
+          if (body) {
+            body.innerHTML = `
+              <span style="color:#38bdf8;">A = ${VecMath.fmtVec(this.pointA)}</span> • <span style="color:#fde047;">B = ${VecMath.fmtVec(this.pointB)}</span><br/>
+              <strong style="color:#4ade80;">AB = B − A = ${VecMath.fmtVec(v)}</strong><br/>
+              <strong>|AB| = ${VecMath.fmtNum(mag)} blok</strong><br/>
+              <span style="color:#cbd5e1;">û = ${VecMath.fmtVec(u)}</span><br/>
+              <button class="vbtn vbtn-sm vbtn-violet" style="margin-top:6px;padding:3px 7px;font-size:10px;" onclick="VectorLab.openPreset('add',${JSON.stringify(v)},[0,0,0])">🧪 Lihat di Lab 3D</button>
+            `;
+          }
+          Chat.log(`📏 Ukur Vektor 3D: A${VecMath.fmtVec(this.pointA)} → B${VecMath.fmtVec(this.pointB)} ⇒ AB = ${VecMath.fmtVec(v)}, |AB| = ${VecMath.fmtNum(mag)}`, 'math');
+        }
+      },
+
+      spawnCustomVector(vx, vy, vz) {
+        const origin = [Player.pos.x, Player.pos.y + 1.1, Player.pos.z];
+        const vec = [vx, vy, vz];
+        const mag = VecMath.mag(vec);
+        if (mag < 0.05) {
+          Chat.log('⚠ Vektor nol (0, 0, 0) tidak memiliki panjang.', 'warn');
+          return;
+        }
+        this.customGroup.add(World.createVectorArrow(origin, vec, 0x38bdf8, 0.1));
+        const end = [origin[0] + vx, origin[1] + vy, origin[2] + vz];
+        const lbl = World.createSignSprite(`v = ${VecMath.fmtVec(vec)} | |v|=${VecMath.fmtNum(mag)}`, '#38bdf8');
+        lbl.scale.set(2.8, 0.55, 1);
+        lbl.position.set(end[0], end[1] + 0.55, end[2]);
+        this.customGroup.add(lbl);
+        AudioFX.playCrystal();
+        Chat.log(`✦ Vektor 3D v = ${VecMath.fmtVec(vec)} dibuat! Panjang |v| = ${VecMath.fmtNum(mag)}, satuan û = ${VecMath.fmtVec(VecMath.unit(vec))}`, 'math');
+      },
+
+      clearCustom() {
+        this.clearGroup(this.customGroup);
+        Chat.log('✦ Semua panah /vector kustom telah dibersihkan.', 'sys');
+      }
+    };
+
+    const BossFight = {
+      orbs: [],
+      orbGeo: null,
+      orbMat: null,
+      fireCooldown: 2.0,
+      fireworks: [],
+
+      init() {
+        this.orbGeo = new THREE.SphereGeometry(0.42, 10, 8);
+        this.orbMat = new THREE.MeshBasicMaterial({ color: 0xe879f9 });
+      },
+
+      clearOrbs() {
+        for (let i = 0; i < this.orbs.length; i++) World.scene.remove(this.orbs[i].mesh);
+        this.orbs.length = 0;
+      },
+
+      syncBar() {
+        const wrap = document.getElementById('boss-bar-wrap');
+        if (!wrap) return;
+        const inArena = Game.mode === 'playing' && !Player.dead && Player.pos.y >= 9 && Player.pos.z >= 44 && !Progress.data.bossDefeated;
+        wrap.classList.toggle('show', inArena);
+        if (!inArena) return;
+        const rem = Math.max(0, 3 - (Progress.data.bossStages || []).length);
+        const fill = document.getElementById('boss-bar-fill');
+        const title = document.getElementById('boss-bar-title');
+        if (fill) fill.style.width = `${Math.round((rem / 3) * 100)}%`;
+        if (title) title.textContent = `⚔ THE DIMENSIONAL GUARDIAN (${rem}/3 PERISAI)`;
+      },
+
+      launchFireworks() {
+        this.clearOrbs();
+        const cols = ['#fde047', '#38bdf8', '#f472b6', '#34d399', '#c084fc'];
+        for (let k = 0; k < 6; k++) {
+          setTimeout(() => {
+            const fx = -5 + Math.random() * 11;
+            const fy = 18 + Math.random() * 5;
+            const fz = 50 + Math.random() * 7;
+            World.spawnBreakParticles(fx, fy, fz, cols[k % cols.length], 16);
+            AudioFX.playFirework();
+          }, k * 340);
+        }
+      },
+
+      update(dt) {
+        this.syncBar();
+        const active = Game.mode === 'playing' && !Player.dead && !UI.hasOpenModal() && !Progress.data.bossDefeated && Player.pos.y >= 9 && Player.pos.z >= 46 && !Game.creativeMode;
+
+        if (active) {
+          this.fireCooldown -= dt;
+          if (this.fireCooldown <= 0) {
+            const stagesLeft = Math.max(1, 3 - (Progress.data.bossStages || []).length);
+            this.fireCooldown = 1.65 + stagesLeft * 0.35; // Faster as shields shatter!
+            const ox = 0.5, oy = 17.0, oz = 52.5;
+            const dx = Player.pos.x - ox;
+            const dy = (Player.pos.y + 1.0) - oy;
+            const dz = Player.pos.z - oz;
+            const d = Math.hypot(dx, dy, dz) || 1;
+            const spd = 8.8;
+            const m = new THREE.Mesh(this.orbGeo, this.orbMat);
+            m.position.set(ox, oy, oz);
+            World.scene.add(m);
+            this.orbs.push({ mesh: m, vx: (dx / d) * spd, vy: (dy / d) * spd, vz: (dz / d) * spd, life: 4.0 });
+            AudioFX.playOrb();
+          }
+        }
+
+        // Update flying Violet Energy Orbs
+        for (let i = this.orbs.length - 1; i >= 0; i--) {
+          const o = this.orbs[i];
+          o.life -= dt;
+          o.mesh.position.x += o.vx * dt;
+          o.mesh.position.y += o.vy * dt;
+          o.mesh.position.z += o.vz * dt;
+          o.mesh.rotation.y += dt * 4;
+          const ox = o.mesh.position.x, oy = o.mesh.position.y, oz = o.mesh.position.z;
+
+          // Shatter on solid cover blocks built by the player!
+          if (World.isSolid(ox, oy, oz)) {
+            World.spawnBreakParticles(Math.floor(ox), Math.floor(oy), Math.floor(oz), '#e879f9', 6);
+            World.scene.remove(o.mesh);
+            this.orbs.splice(i, 1);
+            continue;
+          }
+          // Hit player!
+          const pdx = ox - Player.pos.x, pdy = oy - (Player.pos.y + 0.9), pdz = oz - Player.pos.z;
+          if (!Game.creativeMode && !Player.dead && (pdx * pdx + pdy * pdy + pdz * pdz) < 0.72) {
+            World.spawnBreakParticles(ox, oy, oz, '#f43f5e', 10);
+            Player.takeDamage(2, 'Kamu terkena Bola Energi The Dimensional Guardian');
+            Player.vel.y = Math.max(Player.vel.y, 4.2);
+            World.scene.remove(o.mesh);
+            this.orbs.splice(i, 1);
+            continue;
+          }
+          if (o.life <= 0) {
+            World.scene.remove(o.mesh);
+            this.orbs.splice(i, 1);
+          }
+        }
+      }
+    };
+
+    const Chests = {
+      defs: [
+        {
+          id: 'ch1', name: 'Peti Air Terjun Greenfield', pos: [-9, 1, -14], rotY: 0,
+          loot: { apples: 2, blocks: { glowstone: 16 }, xp: 40 },
+          fact: 'Fakta Vektor: Air terjun mengalir searah vektor gravitasi g = (0, −9.8, 0)!'
+        },
+        {
+          id: 'ch2', name: 'Peti Rahasia Kincir Angin', pos: [-14, 1, -11], rotY: 0,
+          loot: { apples: 1, blocks: { planks: 16, roof: 16 }, xp: 40 },
+          fact: 'Fakta Vektor: Kincir angin berputar terhadap sumbu-X sehingga kecepatan ujung bilah selalu tegak lurus jari-jari (r · v = 0)!'
+        },
+        {
+          id: 'ch3', name: 'Peti Menara Pandang Canyon', pos: [21, 6, -9], rotY: Math.PI / 2,
+          loot: { apples: 1, blocks: { crystal: 16 }, xp: 50 },
+          fact: 'Fakta Vektor: Selisih dua vektor posisi u = b − a menyatakan vektor arah langsung dari titik A ke B!'
+        },
+        {
+          id: 'ch4', name: 'Peti Monolit Kristal Melayang', pos: [27, 6, 7], rotY: Math.PI,
+          loot: { apples: 2, blocks: { sand: 24 }, xp: 50 },
+          fact: 'Fakta Vektor: Vektor satuan û = u / |u| hanya menyimpan informasi ARAH dengan panjang selalu 1!'
+        },
+        {
+          id: 'ch5', name: 'Peti Gua Es Frostbound', pos: [-8, 1, -25], rotY: 0,
+          loot: { apples: 2, blocks: { ice: 16 }, xp: 60 },
+          fact: 'Fakta Vektor: Titik tengah ruas garis AB adalah kasus khusus pembagian internal m : n = 1 : 1 ⇒ M = (A + B) / 2!'
+        },
+        {
+          id: 'ch6', name: 'Peti Kuil Pulau Satelit', pos: [-14, 16, 28], rotY: Math.PI / 2,
+          loot: { apples: 3, blocks: { crystal: 16, glowstone: 16 }, xp: 80 },
+          fact: 'Fakta Vektor: Jika a · b = 0, maka proyeksi ortogonal a pada b adalah vektor nol 0 = (0, 0, 0)!'
+        }
+      ],
+      objs: {},
+
+      init() {
+        const woodMat = new THREE.MeshLambertMaterial({ color: 0x9a6229 });
+        const trimMat = new THREE.MeshLambertMaterial({ color: 0x3b2614 });
+        const goldMat = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
+        const sparkMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+
+        this.defs.forEach(def => {
+          const g = new THREE.Group();
+          const base = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.50, 0.84), woodMat);
+          base.position.y = 0.25;
+          base.castShadow = true;
+          const band = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.08, 0.88), trimMat);
+          band.position.y = 0.46;
+
+          const lidPivot = new THREE.Group();
+          lidPivot.position.set(0, 0.50, -0.42);
+          const lid = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.26, 0.84), woodMat);
+          lid.position.set(0, 0.13, 0.42);
+          lid.castShadow = true;
+          const latch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.20, 0.10), goldMat);
+          latch.position.set(0, 0.02, 0.85);
+          lidPivot.add(lid, latch);
+
+          const spark = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), sparkMat);
+          spark.position.y = 1.25;
+
+          g.add(base, band, lidPivot, spark);
+          g.position.set(def.pos[0] + 0.5, def.pos[1], def.pos[2] + 0.5);
+          g.rotation.y = def.rotY || 0;
+          World.scene.add(g);
+          this.objs[def.id] = { group: g, lidPivot, spark, targetOpen: 0 };
+
+          // Register into Interact system!
+          Interact.items.push({
+            id: 'chest_' + def.id,
+            label: `Buka ${def.name} 🎁`,
+            pos: [def.pos[0] + 0.5, def.pos[1] + 0.8, def.pos[2] + 0.5],
+            range: 3.8,
+            cond: () => !(Progress.data.chests || []).includes(def.id),
+            fn: () => Chests.open(def.id)
+          });
+        });
+      },
+
+      syncState() {
+        const opened = Progress.data.chests || [];
+        this.defs.forEach(def => {
+          const obj = this.objs[def.id];
+          if (!obj) return;
+          const isOpen = opened.includes(def.id);
+          obj.targetOpen = isOpen ? -1.35 : 0;
+          obj.lidPivot.rotation.x = obj.targetOpen;
+          obj.spark.visible = !isOpen;
+        });
+      },
+
+      open(id) {
+        const def = this.defs.find(c => c.id === id);
+        if (!def) return;
+        if (!Progress.data.chests) Progress.data.chests = [];
+        if (Progress.data.chests.includes(id)) return;
+        Progress.data.chests.push(id);
+        const obj = this.objs[id];
+        if (obj) { obj.targetOpen = -1.35; obj.spark.visible = false; }
+
+        AudioFX.playChest();
+        World.spawnBreakParticles(def.pos[0], def.pos[1] + 0.8, def.pos[2], '#fde047', 16);
+
+        const rewards = [];
+        if (def.loot.apples) {
+          SurvivalGear.apples += def.loot.apples;
+          SurvivalGear.renderUI();
+          rewards.push(`+${def.loot.apples} Apel Emas`);
+        }
+        if (def.loot.blocks) {
+          Object.keys(def.loot.blocks).forEach(k => {
+            const qty = def.loot.blocks[k];
+            Game.inventory[k] = (Game.inventory[k] || 0) + qty;
+            rewards.push(`+${qty} ${BLOCK_DEFS[k].name}`);
+          });
+          UI.renderHotbar();
+        }
+        Progress.addXP(def.loot.xp || 40);
+        rewards.push(`+${def.loot.xp || 40} XP`);
+        UI.toast(`🎁 ${def.name} dibuka! (${Progress.data.chests.length}/6) ${rewards.join(' • ')}`);
+        Chat.log(`🎁 Membuka ${def.name}: ${rewards.join(', ')}`, 'good');
+        Chat.log(`💡 ${def.fact}`, 'math');
+        SaveSystem.save(false);
+      },
+
+      update(dt, time) {
+        for (const id in this.objs) {
+          const o = this.objs[id];
+          if (Math.abs(o.lidPivot.rotation.x - o.targetOpen) > 0.01) {
+            o.lidPivot.rotation.x += (o.targetOpen - o.lidPivot.rotation.x) * Math.min(1, dt * 8);
+          }
+          if (o.spark.visible) {
+            o.spark.rotation.y += dt * 2.2;
+            o.spark.position.y = 1.25 + Math.sin(time * 3.5) * 0.14;
+          }
+        }
+      }
+    };
+
+    const Chat = {
+      isOpen: false,
+      fadeTimer: null,
+
+      init() {
+        const inp = document.getElementById('mc-chat-input');
+        if (!inp) return;
+        inp.addEventListener('keydown', (e) => {
+          if (e.code === 'Enter') {
+            e.preventDefault();
+            this.submitInput();
+          } else if (e.code === 'Escape') {
+            e.preventDefault();
+            this.close();
+          }
+        });
+      },
+
+      log(msg, kind = 'sys') {
+        const logEl = document.getElementById('mc-chat-log');
+        if (!logEl) return;
+        const div = document.createElement('div');
+        div.className = 'chat-line ' + kind;
+        div.textContent = msg;
+        logEl.appendChild(div);
+        while (logEl.children.length > 14) logEl.removeChild(logEl.firstChild);
+        logEl.scrollTop = logEl.scrollHeight;
+        logEl.classList.remove('faded');
+        clearTimeout(this.fadeTimer);
+        if (!this.isOpen) {
+          this.fadeTimer = setTimeout(() => {
+            if (!this.isOpen) logEl.classList.add('faded');
+          }, 7500);
+        }
+      },
+
+      open(prefill = '') {
+        if (Game.mode !== 'playing' || Player.dead) return;
+        if (document.pointerLockElement) document.exitPointerLock();
+        Player.keys = {};
+        Player.rightHeld = false;
+        this.isOpen = true;
+        const wrap = document.getElementById('mc-chat-wrap');
+        const logEl = document.getElementById('mc-chat-log');
+        const inp = document.getElementById('mc-chat-input');
+        if (wrap) wrap.classList.add('open');
+        if (logEl) logEl.classList.remove('faded');
+        if (inp) {
+          inp.value = prefill;
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      },
+
+      close() {
+        this.isOpen = false;
+        const wrap = document.getElementById('mc-chat-wrap');
+        const inp = document.getElementById('mc-chat-input');
+        if (wrap) wrap.classList.remove('open');
+        if (inp) inp.blur();
+        clearTimeout(this.fadeTimer);
+        this.fadeTimer = setTimeout(() => {
+          const logEl = document.getElementById('mc-chat-log');
+          if (!this.isOpen && logEl) logEl.classList.add('faded');
+        }, 5000);
+      },
+
+      submitInput() {
+        const inp = document.getElementById('mc-chat-input');
+        if (!inp) return;
+        const raw = inp.value.trim();
+        inp.value = '';
+        this.close();
+        if (!raw) return;
+        if (raw.startsWith('/')) this.execCommand(raw);
+        else this.log(`<Petualang> ${raw}`, 'sys');
+      },
+
+      execCommand(raw) {
+        const parts = raw.slice(1).trim().split(/\s+/);
+        const cmd = (parts[0] || '').toLowerCase();
+        const a1 = (parts[1] || '').toLowerCase();
+
+        if (cmd === 'help') {
+          this.log('📜 Perintah VECTORIA:', 'sys');
+          this.log('• /vector x y z  (buat panah vektor 3D) | /vector clear', 'math');
+          this.log('• /measure  (ukur vektor AB antar 2 blok — hotkey [X])', 'math');
+          this.log('• /gamemode creative | survival  (terbang 2×Spasi!)', 'good');
+          this.log('• /time day | noon | sunset | night', 'sys');
+          this.log('• /heal  (pulihkan HP, Stamina & Apel Emas)', 'good');
+          this.log('• /tp greenfield | canyon | frost | sky', 'sys');
+          return;
+        }
+        if (cmd === 'gamemode' || cmd === 'gm') {
+          if (a1 === 'creative' || a1 === 'c' || a1 === '1') {
+            Game.creativeMode = true;
+            Player.hp = Player.maxHp;
+            Player.hunger = 20;
+            UI.renderSurvivalBars();
+            SurvivalGear.renderUI();
+            AudioFX.playSuccess();
+            this.log('🕊 Mode KREATIF aktif! Tekan 2×Spasi untuk terbang, blok tak terbatas & kebal damage.', 'good');
+            SaveSystem.saveDebounced();
+          } else if (a1 === 'survival' || a1 === 's' || a1 === '0') {
+            Game.creativeMode = false;
+            Player.isFlying = false;
+            SurvivalGear.renderUI();
+            AudioFX.playClick();
+            this.log('⚔ Mode SURVIVAL aktif kembali!', 'sys');
+            SaveSystem.saveDebounced();
+          } else {
+            this.log('Gunakan: /gamemode creative atau /gamemode survival', 'warn');
+          }
+          return;
+        }
+        if (cmd === 'vector' || cmd === 'vec') {
+          if (a1 === 'clear') { VectorTape.clearCustom(); return; }
+          const vx = parseFloat(parts[1]), vy = parseFloat(parts[2]), vz = parseFloat(parts[3]);
+          if (isNaN(vx) || isNaN(vy) || isNaN(vz)) {
+            this.log('Format salah! Contoh: /vector 3 4 0', 'warn');
+            return;
+          }
+          VectorTape.spawnCustomVector(vx, vy, vz);
+          return;
+        }
+        if (cmd === 'measure') {
+          VectorTape.markPoint();
+          return;
+        }
+        if (cmd === 'time') {
+          const map = { day: 8.5, pagi: 8.5, noon: 12.5, siang: 12.5, sunset: 17.75, senja: 17.75, night: 22.5, malam: 22.5 };
+          if (map[a1] !== undefined) {
+            DayCycle.setTime(map[a1]);
+            this.log(`☀ Waktu diubah ke ${a1}.`, 'sys');
+          } else {
+            this.log('Gunakan: /time day | noon | sunset | night', 'warn');
+          }
+          return;
+        }
+        if (cmd === 'heal') {
+          Player.hp = Player.maxHp;
+          Player.hunger = 20;
+          SurvivalGear.apples = Math.max(SurvivalGear.apples, 3);
+          UI.renderSurvivalBars();
+          SurvivalGear.renderUI();
+          AudioFX.playEat();
+          this.log('❤️ Darah & Stamina pulih penuh (20/20) + Apel Emas terisi!', 'good');
+          return;
+        }
+        if (cmd === 'tp') {
+          const dests = {
+            greenfield: [0.5, 2.2, 4.2, 0],
+            canyon: [20.5, 2.2, 0.5, -Math.PI / 2],
+            frost: [0.5, 2.2, -21.5, 0],
+            sky: [0.5, 14.5, 25.5, Math.PI]
+          };
+          if (!dests[a1]) { this.log('Gunakan: /tp greenfield | canyon | frost | sky', 'warn'); return; }
+          if (a1 === 'sky' && !Game.creativeMode && Progress.getCoreCount() < 2) {
+            this.log('🔒 Sky Temple butuh 2 Vector Core (atau gunakan /gamemode creative).', 'warn');
+            return;
+          }
+          const p = dests[a1];
+          Game.travelTo(p[0], p[1], p[2], p[3]);
+          this.log(`✦ Teleport ke ${a1.toUpperCase()}!`, 'good');
+          return;
+        }
+        this.log(`⚠ Perintah tidak dikenal: /${cmd}. Ketik /help untuk daftar perintah.`, 'warn');
       }
     };
 
@@ -6771,7 +8041,13 @@
             if (World.finalPortalCurtain) World.finalPortalCurtain.visible = true;
             Progress.evaluateBadges();
             AudioFX.playFanfare();
+            BossFight.launchFireworks();
+            Chat.log('🏆 THE DIMENSIONAL GUARDIAN DIKALAHKAN! Portal Dimensi terbuka!', 'good');
+          } else {
+            BossFight.clearOrbs();
+            Chat.log(`⚔ Perisai ${st.stage} Guardian hancur! (+80 XP)`, 'good');
           }
+          BossFight.syncBar();
           this.bossSelected = null;
           this.bossFeedback = `<div class="explain-box"><strong>✓ PERISAI ${st.stage} HANCUR!</strong><br/>${st.explain}</div>`;
           UI.updateHUD();
@@ -6942,7 +8218,7 @@
           </div>
 
           <div class="subcard">
-            <h4>Lencana Pencapaian (${Progress.data.badges.length}/5)</h4>
+            <h4>Lencana Pencapaian (${Progress.data.badges.length}/${BADGE_DEFS.length})</h4>
             <div class="badge-grid">
               ${BADGE_DEFS.map(b => {
                 const ok = Progress.data.badges.includes(b.id);
@@ -7047,7 +8323,7 @@
         // Badges & Boss status
         ctx.fillStyle = '#fde68a';
         ctx.font = 'bold 20px sans-serif';
-        ctx.fillText(`Boss Guardian: ${Progress.data.bossDefeated ? 'DIKALAHKAN ✓' : 'Belum Selesai'}   |   Lencana Terbuka (${Progress.data.badges.length}/5):`, 70, 646);
+        ctx.fillText(`Boss Guardian: ${Progress.data.bossDefeated ? 'DIKALAHKAN ✓' : 'Belum Selesai'}   |   Lencana Terbuka (${Progress.data.badges.length}/${BADGE_DEFS.length}):`, 70, 646);
         const badgeLine = BADGE_DEFS.filter(b => Progress.data.badges.includes(b.id)).map(b => `${b.icon} ${b.name}`).join('   •   ') || 'Belum ada lencana';
         ctx.fillStyle = '#bae6fd';
         ctx.font = '17px sans-serif';
@@ -7083,6 +8359,7 @@
     const UI = {
       hasOpenModal() { return !!document.querySelector('.modal-bg.open'); },
       openModal(id) {
+        if (typeof Chat !== 'undefined' && Chat.isOpen) Chat.close();
         if (document.pointerLockElement) document.exitPointerLock();
         document.querySelectorAll('.modal-bg').forEach(m => { if (m.id !== id) m.classList.remove('open'); });
         document.getElementById(id).classList.add('open');
@@ -7261,7 +8538,7 @@
           <div class="subcard">
             <h4>Koleksi Petualangan &amp; Progres Vektor</h4>
             <p style="font-size:13px;color:#e2e8f0;">
-              <strong>Vector Cores:</strong> ${cores}/3 &nbsp;•&nbsp; <strong>Kristal Vektor:</strong> ${Progress.data.crystals.length}/8 &nbsp;•&nbsp; <strong>Puzzle 3D:</strong> ${Progress.data.solvedPuzzles.length}/5 &nbsp;•&nbsp; <strong>Evaluasi PG:</strong> ${Progress.getCorrectQuizCount()}/12 &nbsp;•&nbsp; <strong>Total XP:</strong> ${Progress.data.xp}
+              <strong>Vector Cores:</strong> ${cores}/3 &nbsp;•&nbsp; <strong>Kristal Vektor:</strong> ${Progress.data.crystals.length}/8 &nbsp;•&nbsp; <strong>Peti Harta:</strong> ${(Progress.data.chests || []).length}/6 &nbsp;•&nbsp; <strong>Puzzle 3D:</strong> ${Progress.data.solvedPuzzles.length}/5 &nbsp;•&nbsp; <strong>Evaluasi PG:</strong> ${Progress.getCorrectQuizCount()}/12 &nbsp;•&nbsp; <strong>Total XP:</strong> ${Progress.data.xp}
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
               <button class="vbtn vbtn-sm vbtn-cyan" onclick="Journal.open(0)">📘 Buka Jurnal Vektor</button>
@@ -7270,7 +8547,7 @@
             </div>
           </div>
           <div class="subcard">
-            <h4>Lencana Pencapaian (${Progress.data.badges.length}/5)</h4>
+            <h4>Lencana Pencapaian (${Progress.data.badges.length}/${BADGE_DEFS.length})</h4>
             <div class="badge-grid">
               ${BADGE_DEFS.map(b => {
                 const ok = Progress.data.badges.includes(b.id);
@@ -7305,6 +8582,7 @@
 
     const Game = {
       mode: 'menu',
+      creativeMode: false,
       currentRegion: 'GREENFIELD',
       hotbarIdx: 0,
       inventory: null,
@@ -7362,6 +8640,12 @@
         AudioFX.playFanfare();
         Progress.init();
         LearningPath._lastStepId = null;
+        this.creativeMode = false;
+        Player.isFlying = false;
+        SurvivalGear.reset();
+        VectorTape.clear(true);
+        Drops.clear();
+        BossFight.clearOrbs();
         this.inventory = this.defaultInventory();
         this.hotbarIdx = 0;
         this.currentRegion = 'GREENFIELD';
@@ -7375,16 +8659,21 @@
         Settings.apply();
         Player.teleport(0.5, 2.2, 4.2, 0);
         Player.resetVitals();
+        SurvivalGear.renderUI();
         UI.renderHotbar();
         UI.updateHUD();
         SaveSystem.save(false);
         UI.toast('Ikuti Cahaya Emas ke Pak Bima [F], atau tekan [M] untuk Peta Belajar!');
+        Chat.log('✦ Selamat datang di VECTORIA! Tekan [M] Peta Belajar, [X] Ukur Vektor 3D, atau ketik /help di Chat [/].', 'sys');
       },
 
       continueAdventure() {
         AudioFX.ensure();
         AudioFX.playClick();
         LearningPath._lastStepId = null;
+        Drops.clear();
+        BossFight.clearOrbs();
+        VectorTape.clear(true);
         if (!SaveSystem.load()) {
           this.openObjectivesBeforeStart();
           return;
@@ -7392,12 +8681,18 @@
         UI.closeAllModals();
         document.getElementById('screen-menu').classList.add('hidden');
         document.getElementById('hud').classList.add('active');
-        Player.resetVitals();
+        Player.dead = false;
+        Player.isCrouching = false;
+        Player.isFlying = false;
+        document.getElementById('screen-death').classList.remove('open');
         this.mode = 'playing';
         Settings.apply();
+        SurvivalGear.renderUI();
+        UI.renderSurvivalBars();
         document.getElementById('hud-region').textContent = this.currentRegion;
         document.getElementById('hud-biome-desc').textContent = (BIOMES[this.currentRegion] || BIOMES.GREENFIELD).desc;
         UI.toast('Petualangan dilanjutkan dari data tersimpan!');
+        Chat.log('💾 Dunia tersimpan dimuat! Ketik /help untuk perintah slash.', 'sys');
       },
 
       travelTo(x, y, z, yaw) {
@@ -7428,6 +8723,11 @@
       returnToMenu() {
         AudioFX.playClick();
         SaveSystem.save(false);
+        if (typeof Chat !== 'undefined') Chat.close();
+        if (typeof BossFight !== 'undefined') BossFight.clearOrbs();
+        if (typeof Drops !== 'undefined') Drops.clear();
+        const bb = document.getElementById('boss-bar-wrap');
+        if (bb) bb.classList.remove('show');
         UI.closeAllModals();
         Player.resetVitals();
         if (document.pointerLockElement) document.exitPointerLock();
@@ -7440,16 +8740,38 @@
         UI.refreshMenuSaveBanner();
       },
 
+      _fpsFrames: 0,
+      _fpsLast: 0,
+
       loop() {
         requestAnimationFrame(() => this.loop());
         const dt = Math.min(0.05, this.clock.getDelta());
+
+        // Pause heavy 3D world rendering when a full modal (Journal, Quiz, Lab 3D, Roadmap) is open!
+        if (this.mode === 'playing' && UI.hasOpenModal()) return;
+
         const t = this.clock.elapsedTime;
+        if (Settings.data.showFps) {
+          this._fpsFrames++;
+          const now = performance.now();
+          if (now - this._fpsLast >= 500) {
+            const fps = Math.round((this._fpsFrames * 1000) / Math.max(1, now - this._fpsLast));
+            const el = document.getElementById('hud-fps');
+            if (el) el.textContent = `${fps} FPS`;
+            this._fpsFrames = 0;
+            this._fpsLast = now;
+          }
+        }
 
         World.updateAnimations(dt, t);
-        if (World.bossRings) {
-          World.bossRings.forEach((r, i) => {
+        Drops.update(dt, t);
+        Chests.update(dt, t);
+        BossFight.update(dt);
+        if (World.bossRings && (this.mode === 'menu' || Player.pos.y >= 8)) {
+          for (let i = 0; i < World.bossRings.length; i++) {
+            const r = World.bossRings[i];
             if (r.visible) { r.rotation.x += dt * (0.9 + i * 0.3); r.rotation.y += dt * (1.1 - i * 0.2); }
-          });
+          }
         }
         if (World.finalPortalCurtain && World.finalPortalCurtain.visible) {
           World.finalPortalCurtain.material.opacity = 0.55 + Math.sin(t * 4) * 0.2;
@@ -7464,7 +8786,7 @@
             Math.sin(this.menuAngle) * 24 - 2
           );
           World.camera.lookAt(0, 2.5, -2);
-        } else if (this.mode === 'playing' && !UI.hasOpenModal()) {
+        } else if (this.mode === 'playing') {
           Player.update(dt);
         }
 
